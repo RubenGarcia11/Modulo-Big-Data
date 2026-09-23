@@ -157,40 +157,6 @@ Laboratorios y proyectos enfocados en la arquitectura, integración y analítica
 
 ---
 
-## 🚀 Puesta en Marcha
-
-Para clonar y explorar este repositorio localmente:
-
-```bash
-# Clonar el repositorio
-git clone https://github.com/RubenGarcia11/Modulo-Big-Data.git
-
-# Acceder al directorio
-cd Modulo-Big-Data
-```
-
-### Ejecución de Prácticas de Python
-```bash
-cd "practicas/Practica 3 Python"
-python -m venv .venv
-# En Windows:
-.venv\Scripts\activate
-# En Linux/macOS:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-jupyter lab
-```
-
-### Ejecución de Prácticas de Scala
-```bash
-cd "practicas/Practica 1 Scala"
-# Se requiere JDK 17 y sbt instalado
-# Abrir el directorio en VS Code con la extensión Metals o en IntelliJ IDEA
-```
-
----
-
 ## 👤 Autor
 
 - **Alumno:** Rubén García Hernández
