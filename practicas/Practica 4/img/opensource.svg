@@ -1,0 +1,33 @@
+<svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .box { fill: #eafaf1; stroke: #27ae60; stroke-width: 2; rx: 8; }
+    .text-title { font-family: Arial, sans-serif; font-weight: bold; font-size: 14px; fill: #2c3e50; text-anchor: middle; }
+    .text-desc { font-family: Arial, sans-serif; font-size: 12px; fill: #34495e; text-anchor: middle; }
+    .arrow { stroke: #7f8c8d; stroke-width: 2; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7f8c8d" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="20" y="50" width="120" height="100" />
+  <text class="text-title" x="80" y="90">Fuentes</text>
+  <text class="text-desc" x="80" y="110">APIs / DBs</text>
+  <line class="arrow" x1="140" y1="100" x2="190" y2="100" />
+
+  <rect class="box" x="200" y="50" width="120" height="100" />
+  <text class="text-title" x="260" y="90">Ingesta</text>
+  <text class="text-desc" x="260" y="110">Apache Kafka</text>
+  <line class="arrow" x1="320" y1="100" x2="370" y2="100" />
+
+  <rect class="box" x="380" y="50" width="150" height="100" />
+  <text class="text-title" x="455" y="80">Almacenamiento</text>
+  <text class="text-title" x="455" y="100">y Proceso</text>
+  <text class="text-desc" x="455" y="120">MinIO / Spark</text>
+  <line class="arrow" x1="530" y1="100" x2="580" y2="100" />
+
+  <rect class="box" x="590" y="50" width="120" height="100" />
+  <text class="text-title" x="650" y="90">Consumo / BI</text>
+  <text class="text-desc" x="650" y="110">Trino / Superset</text>
+</svg>
