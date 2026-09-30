@@ -280,3 +280,176 @@ INNER JOIN SonoraDB.dbo.generos g ON c.genero_id = g.genero_id
 GROUP BY g.nombre
 HAVING COUNT(*) > 3
 ORDER BY reproducciones_validas DESC;   
+
+/*Ejercicio 28*/
+
+SELECT pais FROM SonoraDB.dbo.artistas
+UNION
+SELECT pais FROM SonoraDB.dbo.usuarios
+ORDER BY pais ASC;
+
+/*Ejercicio 29*/
+
+CREATE TABLE SonoraDB.dbo.playlists (
+    playlist_id     int            IDENTITY(1,1) NOT NULL,
+    usuario_id      int            NOT NULL,
+    nombre          nvarchar(100)  NOT NULL,
+    es_publica      bit            NOT NULL CONSTRAINT DF_playlists_es_publica DEFAULT 0,
+    fecha_creacion  datetime2(0)   NOT NULL CONSTRAINT DF_playlists_fecha_creacion DEFAULT SYSDATETIME(),
+    CONSTRAINT PK_playlists PRIMARY KEY (playlist_id),
+    CONSTRAINT FK_playlists_usuarios FOREIGN KEY (usuario_id)
+        REFERENCES SonoraDB.dbo.usuarios (usuario_id),
+    CONSTRAINT UQ_playlists_usuario_nombre UNIQUE (usuario_id, nombre)
+);
+
+/*Ejercicio 30*/
+
+CREATE TABLE SonoraDB.dbo.playlist_canciones (
+    playlist_id     int           NOT NULL,
+    cancion_id      int           NOT NULL,
+    fecha_agregada  datetime2(0)  NOT NULL CONSTRAINT DF_playlist_canciones_fecha_agregada DEFAULT SYSDATETIME(),
+    CONSTRAINT PK_playlist_canciones PRIMARY KEY (playlist_id, cancion_id),
+    CONSTRAINT FK_playlist_canciones_playlists FOREIGN KEY (playlist_id)
+        REFERENCES SonoraDB.dbo.playlists (playlist_id),
+    CONSTRAINT FK_playlist_canciones_canciones FOREIGN KEY (cancion_id)
+        REFERENCES SonoraDB.dbo.canciones (cancion_id)
+);
+
+/*Ejercicio 31*/
+
+ALTER TABLE SonoraDB.dbo.playlists
+ADD descripcion nvarchar(200) NULL;
+
+ALTER TABLE SonoraDB.dbo.playlists
+ADD CONSTRAINT CK_playlists_nombre CHECK (LEN(nombre) >= 3);
+
+SELECT 
+    COLUMN_NAME,
+    DATA_TYPE,
+    IS_NULLABLE
+FROM SonoraDB.INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'playlists'
+ORDER BY ORDINAL_POSITION;
+
+/*Ejercicio 32*/
+
+INSERT INTO SonoraDB.dbo.playlists (usuario_id, nombre) VALUES
+(1, 'Perreo Mañanero'),
+(2, 'Rock para currar'),
+(3, 'Code & Techno');
+
+SELECT 
+    playlist_id,
+    usuario_id,
+    nombre,
+    es_publica,
+    descripcion
+FROM SonoraDB.dbo.playlists;
+
+/*Ejercicio 33*/
+
+/*Playlist 1*/
+INSERT INTO SonoraDB.dbo.playlist_canciones (playlist_id, cancion_id) VALUES
+(1, 103),
+(1, 104),
+(1, 113);
+
+SELECT * FROM SonoraDB.dbo.playlist_canciones WHERE playlist_id = 1 ORDER BY cancion_id ASC;
+
+/*Playlist 2*/
+INSERT INTO SonoraDB.dbo.playlist_canciones (playlist_id, cancion_id) VALUES
+(2, 106),
+(2, 107),
+(2, 110);
+
+SELECT * FROM SonoraDB.dbo.playlist_canciones WHERE playlist_id = 2 ORDER BY cancion_id ASC;
+
+/*Playlist 3 JOIN*/
+INSERT INTO SonoraDB.dbo.playlist_canciones (playlist_id, cancion_id)
+SELECT 3, c.cancion_id
+FROM SonoraDB.dbo.canciones c
+INNER JOIN SonoraDB.dbo.generos g ON c.genero_id = g.genero_id
+WHERE g.nombre IN (N'House', N'Techno');
+
+SELECT * FROM SonoraDB.dbo.playlist_canciones WHERE playlist_id = 3 ORDER BY cancion_id ASC;
+
+/*Ejercicio 34*/
+
+-- Error 1
+INSERT INTO SonoraDB.dbo.playlist_canciones (playlist_id, cancion_id) VALUES (1, 103);
+
+-- Error 2
+INSERT INTO SonoraDB.dbo.playlist_canciones (playlist_id, cancion_id) VALUES (1, 999);
+
+-- Error 3
+
+INSERT INTO SonoraDB.dbo.playlists (usuario_id, nombre) VALUES (1, 'AB');
+
+-- Error 4
+
+INSERT INTO SonoraDB.dbo.playlists (usuario_id, nombre) VALUES (1, 'Perreo Mañanero');
+
+/*Ejercicio 35*/
+
+UPDATE SonoraDB.dbo.playlists
+SET descripcion = 'Guitarras para la oficina'
+WHERE playlist_id = 2;
+
+UPDATE p
+SET p.es_publica = 1
+FROM SonoraDB.dbo.playlists p
+INNER JOIN SonoraDB.dbo.usuarios u ON p.usuario_id = u.usuario_id
+WHERE u.plan_suscripcion = 'Premium';
+
+/*Ejercicio 36*/
+
+SELECT p.playlist_id, u.nombre_usuario, p.nombre, p.es_publica, COUNT(pc.cancion_id) AS num_canciones
+FROM SonoraDB.dbo.playlists p
+INNER JOIN SonoraDB.dbo.usuarios u ON p.usuario_id = u.usuario_id
+LEFT JOIN SonoraDB.dbo.playlist_canciones pc ON p.playlist_id = pc.playlist_id
+GROUP BY 
+    p.playlist_id,
+    u.nombre_usuario,
+    p.nombre,
+    p.es_publica
+ORDER BY p.playlist_id ASC;
+
+/*Ejercicio 37*/
+
+DELETE FROM SonoraDB.dbo.playlist_canciones
+WHERE playlist_id = 2 AND cancion_id = 110;
+
+DELETE FROM SonoraDB.dbo.playlists WHERE playlist_id = 3;
+
+DELETE FROM SonoraDB.dbo.playlist_canciones
+WHERE playlist_id = 3;
+
+DELETE FROM SonoraDB.dbo.playlists
+WHERE playlist_id = 3;
+
+/*Ejercicio 38*/
+
+BEGIN TRANSACTION;
+
+UPDATE SonoraDB.dbo.usuarios
+SET plan_suscripcion = 'Premium'
+WHERE usuario_id = 2;
+
+SELECT 
+    plan_suscripcion
+FROM SonoraDB.dbo.usuarios
+WHERE usuario_id = 2;
+
+ROLLBACK TRANSACTION;
+
+SELECT 
+    plan_suscripcion
+FROM SonoraDB.dbo.usuarios
+WHERE usuario_id = 2;
+
+/*Ejercicio 39*/
+
+DROP TABLE IF EXISTS SonoraDB.dbo.playlist_canciones;
+DROP TABLE IF EXISTS SonoraDB.dbo.playlists;
+
+SELECT name FROM SonoraDB.sys.tables ORDER BY name ASC;
