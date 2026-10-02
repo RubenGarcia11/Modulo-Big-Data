@@ -1,7 +1,5 @@
 # Entrega de Práctica 7: SonoraDB
 
-**Alumno:** Rubén
-
 A continuación, presento la resolución de los ejercicios correspondientes a la Práctica 7 sobre la base de datos SonoraDB.
 
 ---
