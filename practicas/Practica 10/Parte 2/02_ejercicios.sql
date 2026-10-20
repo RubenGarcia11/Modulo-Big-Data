@@ -39,7 +39,7 @@ GO
 /* EJERCICIO 3. Llamadas con parámetros (una por lote para ver cada error) */
 EXEC dbo.usp_top_canciones '2026-09-16';
 GO
-EXEC dbo.usp_top_canciones @plan = N'Familiar', @hasta = '2026-09-23', @desde = '2026-09-16';
+EXEC dbo.usp_top_canciones @plan = 'Familiar', @hasta = '2026-09-23', @desde = '2026-09-16';
 GO
 EXEC dbo.usp_top_canciones '2026-09-16', '2026-09-23', N'Free';
 GO
@@ -82,7 +82,7 @@ BEGIN
     FROM dbo.reproducciones AS r
     JOIN dbo.usuarios AS u ON u.usuario_id = r.usuario_id
     WHERE u.nombre_usuario = @nombre_usuario
-      AND r.tipo_contenido = N'Canción'
+      AND r.tipo_contenido = 'Canción'
       AND r.segundos_escuchados >= 30;
 END;
 GO
