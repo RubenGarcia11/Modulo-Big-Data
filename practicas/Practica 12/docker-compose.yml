@@ -1,0 +1,21 @@
+# SQL Server en Docker para macOS (Intel o Apple Silicon).
+# Uso:  docker compose up -d     (desde esta carpeta)
+# Conexión (SSMS no existe en Mac: usa Azure Data Studio o la extensión "SQL Server (mssql)" de VS Code):
+#   Servidor: localhost,1433   Usuario: sa   Contraseña: la de abajo
+# Los CSV van en ./datasets y se ven dentro del contenedor en /var/opt/mssql/datasets
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64          # en Apple Silicon se emula (activa Rosetta en Docker Desktop)
+    container_name: dwh-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "DwhPractica12!"
+      MSSQL_AGENT_ENABLED: "true"  # necesario para job_carga_diaria.sql
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./datasets:/var/opt/mssql/datasets:ro
+      - sqldata:/var/opt/mssql
+volumes:
+  sqldata:
