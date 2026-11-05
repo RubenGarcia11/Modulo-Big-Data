@@ -1,0 +1,2 @@
+# El simulador solo usa la biblioteca estándar de Python (>= 3.10).
+# Las pruebas usan unittest, también de la biblioteca estándar.

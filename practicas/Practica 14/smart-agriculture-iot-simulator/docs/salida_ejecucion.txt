@@ -1,0 +1,6 @@
+Eventos generados: 1314 -> data/
+  sensor_reading    805
+  weather_reading   81
+  irrigation_event  405
+  alert             23
+OK: 1314 eventos, 0 problemas
