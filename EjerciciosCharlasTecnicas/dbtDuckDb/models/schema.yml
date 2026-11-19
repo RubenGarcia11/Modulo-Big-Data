@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_streams
+    columns:
+      - name: play_id
+        data_tests:
+          - unique
+          - not_null
+      - name: artist
+        data_tests:
+          - not_null
+      - name: device
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - mobile
+                  - desktop
+                  - tv
+                  - unknown
+
+  - name: artist_metrics
+    columns:
+      - name: artist
+        data_tests:
+          - unique
+          - not_null

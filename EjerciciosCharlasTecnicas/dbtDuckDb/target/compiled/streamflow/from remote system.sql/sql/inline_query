@@ -1,0 +1,1 @@
+select play_id, artist, track, played_seconds, track_duration_s, completion_pct from "streamflow"."main"."int_valid_streams"

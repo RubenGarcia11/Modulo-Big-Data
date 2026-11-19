@@ -1,0 +1,1952 @@
+[0m10:33:52.272758 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a6f9550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bd1b750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bd1b890>]}
+
+
+============================== 10:33:52.275910 | 69adfbf5-7b12-4b9c-aa1c-c71c5a59fa56 ==============================
+[0m10:33:52.275910 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:33:52.276252 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'debug': 'False', 'log_path': 'logs', 'hints_enabled': 'True', 'introspect': 'True', 'no_print': 'None', 'invocation_command': 'dbt debug --project-dir . --profiles-dir .', 'version_check': 'True', 'warn_error': 'None', 'log_cache_events': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'partial_parse': 'True', 'indirect_selection': 'eager', 'cache_selected_only': 'False', 'write_json': 'True', 'send_anonymous_usage_stats': 'True', 'maximum_seed_size_mib': '1', 'use_colors': 'True', 'quiet': 'False', 'target_path': 'None', 'log_format': 'default', 'use_experimental_parser': 'False', 'static_parser': 'True', 'printer_width': '80', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m10:33:52.287193 [info ] [MainThread]: dbt version: 1.12.7
+[0m10:33:52.287501 [info ] [MainThread]: python version: 3.13.5
+[0m10:33:52.287661 [info ] [MainThread]: python path: /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/.venv/bin/python3.13
+[0m10:33:52.287810 [info ] [MainThread]: os info: macOS-26.6.2-arm64-arm-64bit-Mach-O
+[0m10:33:52.386535 [info ] [MainThread]: Using profiles dir at .
+[0m10:33:52.386829 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m10:33:52.386985 [info ] [MainThread]: Using dbt_project.yml file at ./dbt_project.yml
+[0m10:33:52.388351 [info ] [MainThread]: adapter type: duckdb
+[0m10:33:52.388550 [info ] [MainThread]: adapter version: 1.11.1
+[0m10:33:52.485233 [info ] [MainThread]: Configuration:
+[0m10:33:52.485536 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m10:33:52.485695 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m10:33:52.485842 [info ] [MainThread]: Required dependencies:
+[0m10:33:52.486067 [debug] [MainThread]: Executing "git --help"
+[0m10:33:52.511383 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m10:33:52.512035 [debug] [MainThread]: STDERR: "b''"
+[0m10:33:52.512244 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m10:33:52.512430 [info ] [MainThread]: Connection:
+[0m10:33:52.512722 [info ] [MainThread]:   database: streamflow
+[0m10:33:52.512887 [info ] [MainThread]:   schema: main
+[0m10:33:52.513058 [info ] [MainThread]:   path: ./streamflow.duckdb
+[0m10:33:52.513203 [info ] [MainThread]:   config_options: None
+[0m10:33:52.513342 [info ] [MainThread]:   extensions: None
+[0m10:33:52.513475 [info ] [MainThread]:   settings: {}
+[0m10:33:52.513690 [info ] [MainThread]:   external_root: .
+[0m10:33:52.513859 [info ] [MainThread]:   use_credential_provider: None
+[0m10:33:52.513994 [info ] [MainThread]:   attach: None
+[0m10:33:52.514121 [info ] [MainThread]:   filesystems: None
+[0m10:33:52.514247 [info ] [MainThread]:   remote: None
+[0m10:33:52.514372 [info ] [MainThread]:   plugins: None
+[0m10:33:52.514500 [info ] [MainThread]:   disable_transactions: False
+[0m10:33:52.514914 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:33:52.596988 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m10:33:52.627139 [debug] [MainThread]: Using duckdb connection "debug"
+[0m10:33:52.627420 [debug] [MainThread]: On debug: select 1 as id
+[0m10:33:52.627580 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:33:52.709355 [debug] [MainThread]: SQL status: OK in 0.082 seconds
+[0m10:33:52.710023 [debug] [MainThread]: On debug: Close
+[0m10:33:52.710711 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m10:33:52.710957 [info ] [MainThread]: [32mAll checks passed![0m
+[0m10:33:52.729472 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.51335555, "process_in_blocks": "0", "process_kernel_time": 0.246939, "process_mem_max_rss": "157155328", "process_out_blocks": "0", "process_user_time": 1.025759}
+[0m10:33:52.729936 [debug] [MainThread]: Command `dbt debug` succeeded at 10:33:52.729862 after 0.51 seconds
+[0m10:33:52.730203 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m10:33:52.730542 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c079f30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c199010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c129e10>]}
+[0m10:33:52.730857 [debug] [MainThread]: Flushing usage events
+[0m10:33:53.724714 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:34:45.845183 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108881550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109f07890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109f07750>]}
+
+
+============================== 10:34:45.848796 | f484c74a-33e9-42e2-b1a0-96375b917f4c ==============================
+[0m10:34:45.848796 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:34:45.849166 [debug] [MainThread]: running dbt with arguments {'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'quiet': 'False', 'target_path': 'None', 'invocation_command': 'dbt seed --profiles-dir .', 'static_parser': 'True', 'use_colors': 'True', 'maximum_seed_size_mib': '1', 'no_print': 'None', 'use_experimental_parser': 'False', 'introspect': 'True', 'empty': 'False', 'log_format': 'default', 'partial_parse': 'True', 'fail_fast': 'False', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'write_json': 'True', 'version_check': 'True', 'warn_error': 'None', 'cache_selected_only': 'False', 'debug': 'False', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'printer_width': '80'}
+[0m10:34:46.481146 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d5e520>]}
+[0m10:34:46.513597 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109f2c270>]}
+[0m10:34:46.515271 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:34:46.585434 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:34:46.586078 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m10:34:46.586314 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a185350>]}
+[0m10:34:47.135212 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.streamflow
+[0m10:34:47.137501 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a08f4d0>]}
+[0m10:34:47.175720 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:34:47.177925 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:34:47.189389 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:34:47.196838 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a88f850>]}
+[0m10:34:47.197168 [info ] [MainThread]: Found 1 seed, 512 macros
+[0m10:34:47.197351 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a5b1160>]}
+[0m10:34:47.198412 [info ] [MainThread]: 
+[0m10:34:47.198610 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:34:47.198754 [info ] [MainThread]: 
+[0m10:34:47.199032 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:34:47.199495 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow'
+[0m10:34:47.238514 [debug] [ThreadPool]: Using duckdb connection "list_streamflow"
+[0m10:34:47.238782 [debug] [ThreadPool]: On list_streamflow: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"streamflow"'
+    
+  
+  
+[0m10:34:47.238950 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:34:47.263689 [debug] [ThreadPool]: SQL status: OK in 0.025 seconds
+[0m10:34:47.264629 [debug] [ThreadPool]: On list_streamflow: Close
+[0m10:34:47.265082 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_streamflow, now create_streamflow_main)
+[0m10:34:47.265341 [debug] [ThreadPool]: Creating schema "database: "streamflow"
+schema: "main"
+"
+[0m10:34:47.269923 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:34:47.270210 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='streamflow'
+        and type != 'duckdb'
+    
+  
+[0m10:34:47.270368 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:34:47.271225 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:34:47.272017 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:34:47.272306 [debug] [ThreadPool]: On create_streamflow_main: BEGIN
+[0m10:34:47.273056 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:34:47.274211 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:34:47.275024 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+    
+        create schema if not exists "streamflow"."main"
+    
+[0m10:34:47.275791 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:34:47.276418 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:34:47.276599 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:34:47.276749 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:34:47.277063 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:34:47.277303 [debug] [ThreadPool]: On create_streamflow_main: Close
+[0m10:34:47.278140 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_streamflow_main, now list_streamflow_main)
+[0m10:34:47.280891 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:34:47.281173 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:34:47.281343 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:34:47.281783 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:34:47.281941 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:34:47.282091 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:34:47.291916 [debug] [ThreadPool]: SQL status: OK in 0.009 seconds
+[0m10:34:47.293029 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:34:47.293670 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:34:47.294149 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aa7c350>]}
+[0m10:34:47.294450 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:34:47.294609 [debug] [MainThread]: On master: BEGIN
+[0m10:34:47.294771 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:34:47.295204 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:34:47.295425 [debug] [MainThread]: On master: COMMIT
+[0m10:34:47.295607 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:34:47.295799 [debug] [MainThread]: On master: COMMIT
+[0m10:34:47.296204 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:34:47.296387 [debug] [MainThread]: On master: Close
+[0m10:34:47.300899 [debug] [Thread-1 (]: Began running node seed.streamflow.raw_streams
+[0m10:34:47.301307 [info ] [Thread-1 (]: 1 of 1 START seed file main.raw_streams ........................................ [RUN]
+[0m10:34:47.302062 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now seed.streamflow.raw_streams)
+[0m10:34:47.302273 [debug] [Thread-1 (]: Began compiling node seed.streamflow.raw_streams
+[0m10:34:47.302459 [debug] [Thread-1 (]: Began executing node seed.streamflow.raw_streams
+[0m10:34:47.303143 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:34:47.303331 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "seed.streamflow.raw_streams"} */
+select database_name, type from duckdb_databases()
+[0m10:34:47.303500 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:34:47.304157 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:34:47.305095 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:34:47.305296 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "seed.streamflow.raw_streams"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('streamflow')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m10:34:47.307646 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m10:34:47.339443 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:34:47.339836 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: BEGIN
+[0m10:34:47.340569 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:34:47.340950 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:34:47.341655 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "seed.streamflow.raw_streams"} */
+
+    create table "streamflow"."main"."raw_streams" ("play_id" text,"user_id" text,"track_id" text,"artist" text,"track" text,"track_duration_s" integer,"played_seconds" integer,"country" text,"device" text,"played_at" timestamp without time zone)
+  
+[0m10:34:47.343837 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m10:34:47.368982 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:34:47.369381 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: 
+          COPY "streamflow"."main"."raw_streams" FROM '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/seeds/raw_streams.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        ...
+[0m10:34:47.386119 [debug] [Thread-1 (]: SQL status: OK in 0.016 seconds
+[0m10:34:47.396670 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.streamflow.raw_streams"
+[0m10:34:47.448862 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: COMMIT
+[0m10:34:47.449262 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:34:47.449469 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: COMMIT
+[0m10:34:47.450640 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:34:47.453956 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: Close
+[0m10:34:47.460845 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f484c74a-33e9-42e2-b1a0-96375b917f4c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aa49020>]}
+[0m10:34:47.461766 [info ] [Thread-1 (]: 1 of 1 OK loaded seed file main.raw_streams .................................... [[32mINSERT 13[0m in 0.15s]
+[0m10:34:47.462471 [debug] [Thread-1 (]: Finished running node seed.streamflow.raw_streams
+[0m10:34:47.464009 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:34:47.465560 [debug] [MainThread]: On master: BEGIN
+[0m10:34:47.466612 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m10:34:47.468441 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m10:34:47.469418 [debug] [MainThread]: On master: COMMIT
+[0m10:34:47.469652 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:34:47.469812 [debug] [MainThread]: On master: COMMIT
+[0m10:34:47.470850 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m10:34:47.472482 [debug] [MainThread]: On master: Close
+[0m10:34:47.472908 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:34:47.473087 [debug] [MainThread]: Connection 'seed.streamflow.raw_streams' was properly closed.
+[0m10:34:47.473808 [info ] [MainThread]: 
+[0m10:34:47.474183 [info ] [MainThread]: Finished running 1 seed in 0 hours 0 minutes and 0.27 seconds (0.27s).
+[0m10:34:47.474803 [debug] [MainThread]: Command end result
+[0m10:34:47.519520 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:34:47.523860 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:34:47.529135 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:34:47.535203 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:34:47.535653 [info ] [MainThread]: 
+[0m10:34:47.536594 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:34:47.536966 [info ] [MainThread]: 
+[0m10:34:47.537204 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m10:34:47.541419 [debug] [MainThread]: Resource report: {"command_name": "seed", "command_success": true, "command_wall_clock_time": 1.7509193, "process_in_blocks": "0", "process_kernel_time": 0.299059, "process_mem_max_rss": "167018496", "process_out_blocks": "0", "process_user_time": 1.840164}
+[0m10:34:47.542295 [debug] [MainThread]: Command `dbt seed` succeeded at 10:34:47.542187 after 1.75 seconds
+[0m10:34:47.543354 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ab5ecb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a886210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a807850>]}
+[0m10:34:47.544386 [debug] [MainThread]: Flushing usage events
+[0m10:34:48.260446 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:35:08.239702 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108f15550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a59b890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a59b750>]}
+
+
+============================== 10:35:08.243012 | fd53a0fc-3282-443d-9b52-317f9c13fb59 ==============================
+[0m10:35:08.243012 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:35:08.243420 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'version_check': 'True', 'target_path': 'None', 'quiet': 'False', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'printer_width': '80', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'warn_error': 'None', 'empty': 'None', 'invocation_command': 'dbt show --select raw_streams --profiles-dir . --limit -1', 'cache_selected_only': 'False', 'hints_enabled': 'True', 'static_parser': 'True', 'profiles_dir': '.', 'maximum_seed_size_mib': '1', 'use_experimental_parser': 'False', 'introspect': 'True', 'partial_parse': 'True', 'indirect_selection': 'eager', 'no_print': 'None', 'write_json': 'True', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False'}
+[0m10:35:08.445023 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'fd53a0fc-3282-443d-9b52-317f9c13fb59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1093ea520>]}
+[0m10:35:08.479702 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'fd53a0fc-3282-443d-9b52-317f9c13fb59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a5bc270>]}
+[0m10:35:08.488193 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:35:08.565598 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:35:08.624007 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m10:35:08.624306 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m10:35:08.624467 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m10:35:08.628104 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.streamflow
+[0m10:35:08.630695 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'fd53a0fc-3282-443d-9b52-317f9c13fb59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a81b150>]}
+[0m10:35:08.678188 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:35:08.679968 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:35:08.691151 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:35:08.692916 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'fd53a0fc-3282-443d-9b52-317f9c13fb59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ae3eb70>]}
+[0m10:35:08.693178 [info ] [MainThread]: Found 1 seed, 512 macros
+[0m10:35:08.693364 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'fd53a0fc-3282-443d-9b52-317f9c13fb59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ac8f070>]}
+[0m10:35:08.694196 [info ] [MainThread]: 
+[0m10:35:08.694387 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:35:08.694535 [info ] [MainThread]: 
+[0m10:35:08.694815 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:35:08.695272 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow_main'
+[0m10:35:08.730452 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:35:08.730742 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:35:08.730904 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:35:08.810599 [debug] [ThreadPool]: SQL status: OK in 0.080 seconds
+[0m10:35:08.810910 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:35:08.811082 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:35:08.842239 [debug] [ThreadPool]: SQL status: OK in 0.031 seconds
+[0m10:35:08.843480 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:35:08.844029 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:35:08.844828 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'fd53a0fc-3282-443d-9b52-317f9c13fb59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ac82410>]}
+[0m10:35:08.846545 [debug] [Thread-1 (]: Began running node seed.streamflow.raw_streams
+[0m10:35:08.846890 [info ] [Thread-1 (]: 1 of 1 START seed file main.raw_streams ........................................ [RUN]
+[0m10:35:08.847172 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now seed.streamflow.raw_streams)
+[0m10:35:08.847367 [debug] [Thread-1 (]: Began compiling node seed.streamflow.raw_streams
+[0m10:35:08.847550 [debug] [Thread-1 (]: Began executing node seed.streamflow.raw_streams
+[0m10:35:08.848189 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:35:08.848373 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "seed.streamflow.raw_streams"} */
+select database_name, type from duckdb_databases()
+[0m10:35:08.848540 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:35:08.849128 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:35:08.849878 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:35:08.850086 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "seed.streamflow.raw_streams"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('streamflow')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m10:35:08.850814 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:35:08.868534 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:35:08.868814 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: BEGIN
+[0m10:35:08.869199 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:35:08.869407 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:35:08.869587 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "seed.streamflow.raw_streams"} */
+truncate table "streamflow"."main"."raw_streams"
+[0m10:35:08.872358 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m10:35:08.879957 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:35:08.880305 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: 
+          COPY "streamflow"."main"."raw_streams" FROM '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/seeds/raw_streams.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        ...
+[0m10:35:08.888023 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m10:35:08.891434 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.streamflow.raw_streams"
+[0m10:35:08.901046 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: COMMIT
+[0m10:35:08.901345 [debug] [Thread-1 (]: Using duckdb connection "seed.streamflow.raw_streams"
+[0m10:35:08.901530 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: COMMIT
+[0m10:35:08.902547 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:35:08.903526 [debug] [Thread-1 (]: On seed.streamflow.raw_streams: Close
+[0m10:35:08.904761 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'fd53a0fc-3282-443d-9b52-317f9c13fb59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ac7af90>]}
+[0m10:35:08.905113 [info ] [Thread-1 (]: 1 of 1 OK loaded seed file main.raw_streams .................................... [[32mINSERT 13[0m in 0.06s]
+[0m10:35:08.905494 [debug] [Thread-1 (]: Finished running node seed.streamflow.raw_streams
+[0m10:35:08.906113 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:35:08.906306 [debug] [MainThread]: Connection 'seed.streamflow.raw_streams' was properly closed.
+[0m10:35:08.906680 [debug] [MainThread]: Command end result
+[0m10:35:08.928777 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:35:08.930387 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:35:08.932418 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:35:08.936423 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:35:08.937066 [info ] [MainThread]: Previewing node 'raw_streams':
+| play_id | user_id | track_id | artist      | track            | track_duration_s | ... |
+| ------- | ------- | -------- | ----------- | ---------------- | ---------------- | --- |
+| P001    | U001    | T01      |  Nova Echo  | Midnight Signal  |              210 | ... |
+| P002    | U002    | T02      | Luma        | Glass City       |              184 | ... |
+| P003    | U003    | T03      | Atlas Run   | Satellite Heart  |              240 | ... |
+| P004    | U001    | T04      | Nova Echo   | Afterlight       |              200 | ... |
+| P005    | U004    | T05      | Mar Azul    | Kilometro Cero   |              198 | ... |
+| P006    | U005    | T02      | Luma        | Glass City       |              184 | ... |
+| P007    | U006    | T06      | Atlas Run   | Northbound       |              230 | ... |
+| P008    | U003    | T03      | Atlas Run   | Satellite Heart  |              240 | ... |
+| P009    | U007    | T05      | Mar Azul    | Kilometro Cero   |              198 | ... |
+| P010    | U008    | T01      | Nova Echo   | Midnight Signal  |              210 | ... |
+| P011    | U009    | T07      | Luma        | Silver Lines     |              176 | ... |
+| P012    | U010    | T08      | Mar Azul    | Brujula          |              205 | ... |
+| P013    | U011    | T09      |             | Horizonte        |              190 | ... |
+
+[0m10:35:08.939717 [debug] [MainThread]: Resource report: {"command_name": "show", "command_success": true, "command_wall_clock_time": 0.75214374, "process_in_blocks": "0", "process_kernel_time": 0.285981, "process_mem_max_rss": "173490176", "process_out_blocks": "0", "process_user_time": 1.286504}
+[0m10:35:08.940074 [debug] [MainThread]: Command `dbt show` succeeded at 10:35:08.940025 after 0.75 seconds
+[0m10:35:08.940378 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b128aa0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b0fb890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b0fafd0>]}
+[0m10:35:08.940727 [debug] [MainThread]: Flushing usage events
+[0m10:35:09.763971 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:36:12.067136 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10abfd550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c283890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c283750>]}
+
+
+============================== 10:36:12.070605 | 066c7d8d-7d20-4375-a9d7-5466099a97e2 ==============================
+[0m10:36:12.070605 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:36:12.070992 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'profiles_dir': '.', 'log_cache_events': 'False', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'version_check': 'True', 'introspect': 'True', 'cache_selected_only': 'False', 'no_print': 'None', 'static_parser': 'True', 'quiet': 'False', 'debug': 'False', 'printer_width': '80', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'invocation_command': 'dbt run --select stg_streams --profiles-dir .', 'hints_enabled': 'True', 'maximum_seed_size_mib': '1', 'send_anonymous_usage_stats': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'write_json': 'True', 'target_path': 'None', 'use_colors': 'True', 'warn_error': 'None', 'indirect_selection': 'eager', 'empty': 'False'}
+[0m10:36:12.304976 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '066c7d8d-7d20-4375-a9d7-5466099a97e2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b0be520>]}
+[0m10:36:12.339415 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '066c7d8d-7d20-4375-a9d7-5466099a97e2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c2a8270>]}
+[0m10:36:12.341279 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:36:12.412561 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:36:12.472542 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m10:36:12.472889 [debug] [MainThread]: Partial parsing: added file: streamflow://models/staging/stg_streams.sql
+[0m10:36:12.642189 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '066c7d8d-7d20-4375-a9d7-5466099a97e2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ca3c950>]}
+[0m10:36:12.692183 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:36:12.694028 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:36:12.705644 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:36:12.713487 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '066c7d8d-7d20-4375-a9d7-5466099a97e2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cbb7110>]}
+[0m10:36:12.713917 [info ] [MainThread]: Found 1 seed, 1 model, 512 macros
+[0m10:36:12.714127 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '066c7d8d-7d20-4375-a9d7-5466099a97e2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cc373f0>]}
+[0m10:36:12.715111 [info ] [MainThread]: 
+[0m10:36:12.715342 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:36:12.715495 [info ] [MainThread]: 
+[0m10:36:12.715780 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:36:12.716364 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow'
+[0m10:36:12.755437 [debug] [ThreadPool]: Using duckdb connection "list_streamflow"
+[0m10:36:12.755738 [debug] [ThreadPool]: On list_streamflow: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"streamflow"'
+    
+  
+  
+[0m10:36:12.755916 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:36:12.848261 [debug] [ThreadPool]: SQL status: OK in 0.092 seconds
+[0m10:36:12.849526 [debug] [ThreadPool]: On list_streamflow: Close
+[0m10:36:12.849992 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_streamflow, now create_streamflow_main)
+[0m10:36:12.850258 [debug] [ThreadPool]: Creating schema "database: "streamflow"
+schema: "main"
+"
+[0m10:36:12.854363 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:36:12.854634 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='streamflow'
+        and type != 'duckdb'
+    
+  
+[0m10:36:12.854790 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:36:12.856155 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:36:12.857021 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:36:12.857209 [debug] [ThreadPool]: On create_streamflow_main: BEGIN
+[0m10:36:12.858024 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:36:12.858190 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:36:12.858330 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+    
+        create schema if not exists "streamflow"."main"
+    
+[0m10:36:12.858844 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:36:12.859376 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:36:12.859556 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:36:12.859701 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:36:12.859922 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:36:12.860067 [debug] [ThreadPool]: On create_streamflow_main: Close
+[0m10:36:12.862882 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_streamflow_main, now list_streamflow_main)
+[0m10:36:12.865654 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:36:12.865870 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:36:12.866007 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:36:12.866350 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:36:12.866492 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:36:12.866635 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:36:12.878795 [debug] [ThreadPool]: SQL status: OK in 0.012 seconds
+[0m10:36:12.879953 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:36:12.880350 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:36:12.880874 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '066c7d8d-7d20-4375-a9d7-5466099a97e2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ceb1640>]}
+[0m10:36:12.881167 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:36:12.881329 [debug] [MainThread]: On master: BEGIN
+[0m10:36:12.881469 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:36:12.881765 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:36:12.881907 [debug] [MainThread]: On master: COMMIT
+[0m10:36:12.882041 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:36:12.882166 [debug] [MainThread]: On master: COMMIT
+[0m10:36:12.882362 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:36:12.882493 [debug] [MainThread]: On master: Close
+[0m10:36:12.884034 [debug] [Thread-1 (]: Began running node model.streamflow.stg_streams
+[0m10:36:12.884336 [info ] [Thread-1 (]: 1 of 1 START sql view model main.stg_streams ................................... [RUN]
+[0m10:36:12.884588 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now model.streamflow.stg_streams)
+[0m10:36:12.884768 [debug] [Thread-1 (]: Began compiling node model.streamflow.stg_streams
+[0m10:36:12.888197 [debug] [Thread-1 (]: Writing injected SQL for node "model.streamflow.stg_streams"
+[0m10:36:12.888845 [debug] [Thread-1 (]: Began executing node model.streamflow.stg_streams
+[0m10:36:12.891752 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:12.892028 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+select database_name, type from duckdb_databases()
+[0m10:36:12.892200 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:36:12.892775 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:36:12.893510 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:12.893691 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('streamflow')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m10:36:12.894379 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:36:12.910296 [debug] [Thread-1 (]: Writing runtime sql for node "model.streamflow.stg_streams"
+[0m10:36:12.911193 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:12.911407 [debug] [Thread-1 (]: On model.streamflow.stg_streams: BEGIN
+[0m10:36:12.911766 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:36:12.911925 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:12.912099 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+
+  
+  create view "streamflow"."main"."stg_streams__dbt_tmp" as (
+    
+
+select
+    trim(play_id) as play_id,
+    trim(user_id) as user_id,
+    trim(track_id) as track_id,
+    trim(artist) as artist,
+    trim(track) as track,
+    cast(track_duration_s as integer) as track_duration_s,
+    cast(played_seconds as integer) as played_seconds,
+    coalesce(nullif(upper(trim(country)), ''), 'UNKNOWN') as country,
+    coalesce(nullif(lower(trim(device)), ''), 'unknown') as device,
+    cast(played_at as timestamp) as played_at
+from "streamflow"."main"."raw_streams"
+where artist is not null
+  and trim(artist) <> ''
+  );
+
+[0m10:36:12.913495 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:36:12.916845 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:12.917115 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+alter view "streamflow"."main"."stg_streams__dbt_tmp" rename to "stg_streams"
+[0m10:36:12.918173 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:36:12.924476 [debug] [Thread-1 (]: On model.streamflow.stg_streams: COMMIT
+[0m10:36:12.924726 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:12.924910 [debug] [Thread-1 (]: On model.streamflow.stg_streams: COMMIT
+[0m10:36:12.926318 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:36:12.929386 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:12.929633 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+
+      drop view if exists "streamflow"."main"."stg_streams__dbt_backup" cascade
+    
+[0m10:36:12.930465 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:36:12.931893 [debug] [Thread-1 (]: On model.streamflow.stg_streams: Close
+[0m10:36:12.933023 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '066c7d8d-7d20-4375-a9d7-5466099a97e2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cbfef90>]}
+[0m10:36:12.933396 [info ] [Thread-1 (]: 1 of 1 OK created sql view model main.stg_streams .............................. [[32mOK[0m in 0.05s]
+[0m10:36:12.933710 [debug] [Thread-1 (]: Finished running node model.streamflow.stg_streams
+[0m10:36:12.934411 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:36:12.934568 [debug] [MainThread]: On master: BEGIN
+[0m10:36:12.934699 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m10:36:12.935068 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:36:12.935203 [debug] [MainThread]: On master: COMMIT
+[0m10:36:12.935334 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:36:12.935460 [debug] [MainThread]: On master: COMMIT
+[0m10:36:12.935653 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:36:12.935790 [debug] [MainThread]: On master: Close
+[0m10:36:12.935977 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:36:12.936106 [debug] [MainThread]: Connection 'model.streamflow.stg_streams' was properly closed.
+[0m10:36:12.936246 [info ] [MainThread]: 
+[0m10:36:12.936392 [info ] [MainThread]: Finished running 1 view model in 0 hours 0 minutes and 0.22 seconds (0.22s).
+[0m10:36:12.936717 [debug] [MainThread]: Command end result
+[0m10:36:12.956181 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:36:12.957483 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:36:12.958529 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:36:12.962157 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:36:12.962363 [info ] [MainThread]: 
+[0m10:36:12.962575 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:36:12.962728 [info ] [MainThread]: 
+[0m10:36:12.962902 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m10:36:12.965518 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.9624288, "process_in_blocks": "0", "process_kernel_time": 0.308131, "process_mem_max_rss": "172441600", "process_out_blocks": "0", "process_user_time": 1.513501}
+[0m10:36:12.965930 [debug] [MainThread]: Command `dbt run` succeeded at 10:36:12.965875 after 0.96 seconds
+[0m10:36:12.966170 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cc06e60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cc61a90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cc62490>]}
+[0m10:36:12.966376 [debug] [MainThread]: Flushing usage events
+[0m10:36:13.649250 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:36:35.902307 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a345550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9cb890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9cb750>]}
+
+
+============================== 10:36:35.905553 | 60ff1070-19fd-4aa5-bd36-4c4756f37b83 ==============================
+[0m10:36:35.905553 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:36:35.905894 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'maximum_seed_size_mib': '1', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'use_experimental_parser': 'False', 'cache_selected_only': 'False', 'target_path': 'None', 'hints_enabled': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'write_json': 'True', 'introspect': 'True', 'warn_error': 'None', 'quiet': 'False', 'partial_parse': 'True', 'debug': 'False', 'static_parser': 'True', 'version_check': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'no_print': 'None', 'empty': 'None', 'printer_width': '80', 'invocation_command': 'dbt show --select stg_streams --profiles-dir . --limit -1'}
+[0m10:36:36.100386 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '60ff1070-19fd-4aa5-bd36-4c4756f37b83', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a822520>]}
+[0m10:36:36.132244 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '60ff1070-19fd-4aa5-bd36-4c4756f37b83', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9f0270>]}
+[0m10:36:36.139500 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:36:36.202416 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:36:36.282977 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m10:36:36.283254 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m10:36:36.283414 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m10:36:36.288900 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '60ff1070-19fd-4aa5-bd36-4c4756f37b83', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c05ed50>]}
+[0m10:36:36.347988 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:36:36.352121 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:36:36.362420 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:36:36.363619 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '60ff1070-19fd-4aa5-bd36-4c4756f37b83', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1a2b70>]}
+[0m10:36:36.363892 [info ] [MainThread]: Found 1 seed, 1 model, 512 macros
+[0m10:36:36.364076 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '60ff1070-19fd-4aa5-bd36-4c4756f37b83', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c0dea50>]}
+[0m10:36:36.364868 [info ] [MainThread]: 
+[0m10:36:36.365041 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:36:36.365182 [info ] [MainThread]: 
+[0m10:36:36.365463 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:36:36.367882 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow_main'
+[0m10:36:36.401625 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:36:36.401881 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:36:36.402035 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:36:36.487540 [debug] [ThreadPool]: SQL status: OK in 0.085 seconds
+[0m10:36:36.487822 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:36:36.487988 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:36:36.506964 [debug] [ThreadPool]: SQL status: OK in 0.019 seconds
+[0m10:36:36.508242 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:36:36.508555 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:36:36.509117 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '60ff1070-19fd-4aa5-bd36-4c4756f37b83', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c2d0390>]}
+[0m10:36:36.510851 [debug] [Thread-1 (]: Began running node model.streamflow.stg_streams
+[0m10:36:36.511147 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now model.streamflow.stg_streams)
+[0m10:36:36.511342 [debug] [Thread-1 (]: Began compiling node model.streamflow.stg_streams
+[0m10:36:36.514993 [debug] [Thread-1 (]: Writing injected SQL for node "model.streamflow.stg_streams"
+[0m10:36:36.515429 [debug] [Thread-1 (]: Began executing node model.streamflow.stg_streams
+[0m10:36:36.519333 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:36:36.519565 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+
+  
+  
+
+select
+    trim(play_id) as play_id,
+    trim(user_id) as user_id,
+    trim(track_id) as track_id,
+    trim(artist) as artist,
+    trim(track) as track,
+    cast(track_duration_s as integer) as track_duration_s,
+    cast(played_seconds as integer) as played_seconds,
+    coalesce(nullif(upper(trim(country)), ''), 'UNKNOWN') as country,
+    coalesce(nullif(lower(trim(device)), ''), 'unknown') as device,
+    cast(played_at as timestamp) as played_at
+from "streamflow"."main"."raw_streams"
+where artist is not null
+  and trim(artist) <> ''
+  
+
+[0m10:36:36.519753 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:36:36.524842 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m10:36:36.526467 [debug] [Thread-1 (]: On model.streamflow.stg_streams: Close
+[0m10:36:36.526920 [debug] [Thread-1 (]: Finished running node model.streamflow.stg_streams
+[0m10:36:36.527526 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:36:36.527727 [debug] [MainThread]: Connection 'model.streamflow.stg_streams' was properly closed.
+[0m10:36:36.528110 [debug] [MainThread]: Command end result
+[0m10:36:36.546963 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:36:36.548172 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:36:36.549194 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:36:36.553041 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:36:36.553345 [info ] [MainThread]: Previewing node 'stg_streams':
+| play_id | user_id | track_id | artist    | track           | track_duration_s | ... |
+| ------- | ------- | -------- | --------- | --------------- | ---------------- | --- |
+| P001    | U001    | T01      | Nova Echo | Midnight Signal |              210 | ... |
+| P002    | U002    | T02      | Luma      | Glass City      |              184 | ... |
+| P003    | U003    | T03      | Atlas Run | Satellite Heart |              240 | ... |
+| P004    | U001    | T04      | Nova Echo | Afterlight      |              200 | ... |
+| P005    | U004    | T05      | Mar Azul  | Kilometro Cero  |              198 | ... |
+| P006    | U005    | T02      | Luma      | Glass City      |              184 | ... |
+| P007    | U006    | T06      | Atlas Run | Northbound      |              230 | ... |
+| P008    | U003    | T03      | Atlas Run | Satellite Heart |              240 | ... |
+| P009    | U007    | T05      | Mar Azul  | Kilometro Cero  |              198 | ... |
+| P010    | U008    | T01      | Nova Echo | Midnight Signal |              210 | ... |
+| P011    | U009    | T07      | Luma      | Silver Lines    |              176 | ... |
+| P012    | U010    | T08      | Mar Azul  | Brujula         |              205 | ... |
+
+[0m10:36:36.555731 [debug] [MainThread]: Resource report: {"command_name": "show", "command_success": true, "command_wall_clock_time": 0.7059301, "process_in_blocks": "0", "process_kernel_time": 0.264976, "process_mem_max_rss": "169099264", "process_out_blocks": "0", "process_user_time": 1.276237}
+[0m10:36:36.556037 [debug] [MainThread]: Command `dbt show` succeeded at 10:36:36.555990 after 0.71 seconds
+[0m10:36:36.556254 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9468d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c0daa40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c0daaf0>]}
+[0m10:36:36.556440 [debug] [MainThread]: Flushing usage events
+[0m10:36:37.202733 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:37:19.873763 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cad9550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e15f890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e15f750>]}
+
+
+============================== 10:37:19.877107 | 87bdf523-1dd6-47fb-87de-38dece488e70 ==============================
+[0m10:37:19.877107 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:37:19.877450 [debug] [MainThread]: running dbt with arguments {'send_anonymous_usage_stats': 'True', 'partial_parse': 'True', 'write_json': 'True', 'log_cache_events': 'False', 'profiles_dir': '.', 'quiet': 'False', 'printer_width': '80', 'hints_enabled': 'True', 'empty': 'False', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'invocation_command': 'dbt run --select int_valid_streams --profiles-dir .', 'indirect_selection': 'eager', 'log_format': 'default', 'no_print': 'None', 'cache_selected_only': 'False', 'introspect': 'True', 'use_experimental_parser': 'False', 'debug': 'False', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'version_check': 'True', 'fail_fast': 'False', 'maximum_seed_size_mib': '1', 'static_parser': 'True', 'warn_error': 'None'}
+[0m10:37:20.077226 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '87bdf523-1dd6-47fb-87de-38dece488e70', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cf9e520>]}
+[0m10:37:20.109401 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '87bdf523-1dd6-47fb-87de-38dece488e70', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e184270>]}
+[0m10:37:20.111143 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:37:20.185633 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:37:20.252801 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m10:37:20.253165 [debug] [MainThread]: Partial parsing: added file: streamflow://models/intermediate/int_valid_streams.sql
+[0m10:37:20.392442 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '87bdf523-1dd6-47fb-87de-38dece488e70', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e964d50>]}
+[0m10:37:20.435314 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:37:20.436985 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:37:20.448318 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:37:20.454761 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '87bdf523-1dd6-47fb-87de-38dece488e70', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ead3020>]}
+[0m10:37:20.455061 [info ] [MainThread]: Found 1 seed, 2 models, 512 macros
+[0m10:37:20.455244 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '87bdf523-1dd6-47fb-87de-38dece488e70', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10eafaf90>]}
+[0m10:37:20.456047 [info ] [MainThread]: 
+[0m10:37:20.456235 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:37:20.456380 [info ] [MainThread]: 
+[0m10:37:20.456654 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:37:20.457080 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow'
+[0m10:37:20.490364 [debug] [ThreadPool]: Using duckdb connection "list_streamflow"
+[0m10:37:20.490628 [debug] [ThreadPool]: On list_streamflow: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"streamflow"'
+    
+  
+  
+[0m10:37:20.490793 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:37:20.584612 [debug] [ThreadPool]: SQL status: OK in 0.094 seconds
+[0m10:37:20.585729 [debug] [ThreadPool]: On list_streamflow: Close
+[0m10:37:20.586180 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_streamflow, now create_streamflow_main)
+[0m10:37:20.586493 [debug] [ThreadPool]: Creating schema "database: "streamflow"
+schema: "main"
+"
+[0m10:37:20.590464 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:37:20.590683 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='streamflow'
+        and type != 'duckdb'
+    
+  
+[0m10:37:20.590830 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:37:20.592011 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:37:20.592677 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:37:20.592827 [debug] [ThreadPool]: On create_streamflow_main: BEGIN
+[0m10:37:20.593718 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:37:20.593884 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:37:20.594045 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+    
+        create schema if not exists "streamflow"."main"
+    
+[0m10:37:20.594738 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:37:20.595210 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:37:20.595373 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:37:20.595506 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:37:20.595717 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:37:20.595857 [debug] [ThreadPool]: On create_streamflow_main: Close
+[0m10:37:20.598795 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_streamflow_main, now list_streamflow_main)
+[0m10:37:20.601364 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:37:20.601544 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:37:20.601677 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:37:20.601984 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:37:20.602120 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:37:20.602261 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:37:20.612437 [debug] [ThreadPool]: SQL status: OK in 0.010 seconds
+[0m10:37:20.613539 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:37:20.613863 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:37:20.614366 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '87bdf523-1dd6-47fb-87de-38dece488e70', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ed813d0>]}
+[0m10:37:20.614618 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:37:20.614766 [debug] [MainThread]: On master: BEGIN
+[0m10:37:20.614899 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:37:20.615136 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:37:20.615275 [debug] [MainThread]: On master: COMMIT
+[0m10:37:20.615406 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:37:20.615531 [debug] [MainThread]: On master: COMMIT
+[0m10:37:20.615711 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:37:20.615841 [debug] [MainThread]: On master: Close
+[0m10:37:20.617363 [debug] [Thread-1 (]: Began running node model.streamflow.int_valid_streams
+[0m10:37:20.617642 [info ] [Thread-1 (]: 1 of 1 START sql view model main.int_valid_streams ............................. [RUN]
+[0m10:37:20.617888 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now model.streamflow.int_valid_streams)
+[0m10:37:20.618066 [debug] [Thread-1 (]: Began compiling node model.streamflow.int_valid_streams
+[0m10:37:20.621496 [debug] [Thread-1 (]: Writing injected SQL for node "model.streamflow.int_valid_streams"
+[0m10:37:20.622040 [debug] [Thread-1 (]: Began executing node model.streamflow.int_valid_streams
+[0m10:37:20.625065 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:37:20.625362 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+select database_name, type from duckdb_databases()
+[0m10:37:20.625540 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:37:20.626129 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:37:20.627146 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:37:20.627411 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('streamflow')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m10:37:20.628544 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:37:20.644693 [debug] [Thread-1 (]: Writing runtime sql for node "model.streamflow.int_valid_streams"
+[0m10:37:20.645332 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:37:20.645521 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: BEGIN
+[0m10:37:20.645874 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:37:20.646034 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:37:20.646198 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+
+  
+  create view "streamflow"."main"."int_valid_streams__dbt_tmp" as (
+    
+
+select
+    *,
+    round(
+        100.0 * played_seconds / track_duration_s,
+        1
+    ) as completion_pct
+from "streamflow"."main"."stg_streams"
+where played_seconds >= 30
+  and played_seconds <= track_duration_s
+  );
+
+[0m10:37:20.648027 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m10:37:20.650976 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:37:20.651193 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+alter view "streamflow"."main"."int_valid_streams__dbt_tmp" rename to "int_valid_streams"
+[0m10:37:20.651939 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:37:20.658258 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: COMMIT
+[0m10:37:20.658561 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:37:20.658746 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: COMMIT
+[0m10:37:20.659837 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:37:20.662955 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:37:20.663221 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+
+      drop view if exists "streamflow"."main"."int_valid_streams__dbt_backup" cascade
+    
+[0m10:37:20.664297 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:37:20.665650 [debug] [Thread-1 (]: On model.streamflow.int_valid_streams: Close
+[0m10:37:20.666737 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '87bdf523-1dd6-47fb-87de-38dece488e70', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10eadb4d0>]}
+[0m10:37:20.667086 [info ] [Thread-1 (]: 1 of 1 OK created sql view model main.int_valid_streams ........................ [[32mOK[0m in 0.05s]
+[0m10:37:20.667399 [debug] [Thread-1 (]: Finished running node model.streamflow.int_valid_streams
+[0m10:37:20.668026 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:37:20.668185 [debug] [MainThread]: On master: BEGIN
+[0m10:37:20.668317 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m10:37:20.668601 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:37:20.668736 [debug] [MainThread]: On master: COMMIT
+[0m10:37:20.668865 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:37:20.668988 [debug] [MainThread]: On master: COMMIT
+[0m10:37:20.669214 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:37:20.669413 [debug] [MainThread]: On master: Close
+[0m10:37:20.669635 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:37:20.669779 [debug] [MainThread]: Connection 'model.streamflow.int_valid_streams' was properly closed.
+[0m10:37:20.669924 [info ] [MainThread]: 
+[0m10:37:20.670080 [info ] [MainThread]: Finished running 1 view model in 0 hours 0 minutes and 0.21 seconds (0.21s).
+[0m10:37:20.670410 [debug] [MainThread]: Command end result
+[0m10:37:20.689768 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:37:20.691139 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:37:20.692296 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:37:20.696411 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:37:20.696679 [info ] [MainThread]: 
+[0m10:37:20.696916 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:37:20.697125 [info ] [MainThread]: 
+[0m10:37:20.697398 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m10:37:20.699427 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.87933093, "process_in_blocks": "0", "process_kernel_time": 0.27708, "process_mem_max_rss": "172310528", "process_out_blocks": "0", "process_user_time": 1.428517}
+[0m10:37:20.699714 [debug] [MainThread]: Command `dbt run` succeeded at 10:37:20.699669 after 0.88 seconds
+[0m10:37:20.699925 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10eae2990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10eb3cf50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10eb3f250>]}
+[0m10:37:20.700113 [debug] [MainThread]: Flushing usage events
+[0m10:37:21.480020 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:37:36.540761 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ab45550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1cb890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1cb750>]}
+
+
+============================== 10:37:36.544092 | 6f91263d-2be1-4116-b099-b517d8c8d0e8 ==============================
+[0m10:37:36.544092 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:37:36.544456 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'log_format': 'default', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'profiles_dir': '.', 'introspect': 'True', 'log_cache_events': 'False', 'hints_enabled': 'True', 'empty': 'None', 'maximum_seed_size_mib': '1', 'cache_selected_only': 'False', 'printer_width': '80', 'quiet': 'False', 'target_path': 'None', 'use_experimental_parser': 'False', 'warn_error': 'None', 'invocation_command': "dbt show --inline select play_id, artist, track, played_seconds, track_duration_s, completion_pct from {{ ref('int_valid_streams') }} --profiles-dir . --limit -1", 'debug': 'False', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'static_parser': 'True', 'indirect_selection': 'eager', 'write_json': 'True', 'fail_fast': 'False', 'partial_parse': 'True'}
+[0m10:37:36.741721 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '6f91263d-2be1-4116-b099-b517d8c8d0e8', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b006520>]}
+[0m10:37:36.773958 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '6f91263d-2be1-4116-b099-b517d8c8d0e8', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1f0270>]}
+[0m10:37:36.782221 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:37:36.850891 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:37:36.918431 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m10:37:36.918700 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m10:37:36.918858 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m10:37:36.924545 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '6f91263d-2be1-4116-b099-b517d8c8d0e8', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c852d50>]}
+[0m10:37:36.984983 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:37:36.986684 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:37:36.996764 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:37:37.078081 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '6f91263d-2be1-4116-b099-b517d8c8d0e8', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c9a3020>]}
+[0m10:37:37.078386 [info ] [MainThread]: Found 1 seed, 2 models, 1 sql operation, 512 macros
+[0m10:37:37.078572 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6f91263d-2be1-4116-b099-b517d8c8d0e8', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cb920b0>]}
+[0m10:37:37.079486 [info ] [MainThread]: 
+[0m10:37:37.079668 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:37:37.079923 [info ] [MainThread]: 
+[0m10:37:37.080251 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:37:37.082672 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow_main'
+[0m10:37:37.114591 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:37:37.114882 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:37:37.115037 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:37:37.191085 [debug] [ThreadPool]: SQL status: OK in 0.076 seconds
+[0m10:37:37.191402 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:37:37.191581 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:37:37.215801 [debug] [ThreadPool]: SQL status: OK in 0.024 seconds
+[0m10:37:37.217047 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:37:37.217380 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:37:37.218058 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6f91263d-2be1-4116-b099-b517d8c8d0e8', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cacfd40>]}
+[0m10:37:37.219594 [debug] [Thread-1 (]: Began running node sql_operation.streamflow.inline_query
+[0m10:37:37.219832 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now sql_operation.streamflow.inline_query)
+[0m10:37:37.220007 [debug] [Thread-1 (]: Began compiling node sql_operation.streamflow.inline_query
+[0m10:37:37.223475 [debug] [Thread-1 (]: Writing injected SQL for node "sql_operation.streamflow.inline_query"
+[0m10:37:37.224176 [debug] [Thread-1 (]: Began executing node sql_operation.streamflow.inline_query
+[0m10:37:37.227847 [debug] [Thread-1 (]: Using duckdb connection "sql_operation.streamflow.inline_query"
+[0m10:37:37.228094 [debug] [Thread-1 (]: On sql_operation.streamflow.inline_query: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "sql_operation.streamflow.inline_query"} */
+
+  
+  select play_id, artist, track, played_seconds, track_duration_s, completion_pct from "streamflow"."main"."int_valid_streams"
+  
+
+[0m10:37:37.228277 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:37:37.235458 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m10:37:37.237712 [debug] [Thread-1 (]: On sql_operation.streamflow.inline_query: Close
+[0m10:37:37.238207 [debug] [Thread-1 (]: Finished running node sql_operation.streamflow.inline_query
+[0m10:37:37.238790 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:37:37.238946 [debug] [MainThread]: Connection 'sql_operation.streamflow.inline_query' was properly closed.
+[0m10:37:37.239279 [debug] [MainThread]: Command end result
+[0m10:37:37.258893 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:37:37.260177 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:37:37.261207 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:37:37.265099 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:37:37.265674 [info ] [MainThread]: Previewing inline node:
+| play_id | artist    | track           | played_seconds | track_duration_s | completion_pct |
+| ------- | --------- | --------------- | -------------- | ---------------- | -------------- |
+| P001    | Nova Echo | Midnight Signal |            205 |              210 |           97.6 |
+| P003    | Atlas Run | Satellite Heart |            239 |              240 |           99.6 |
+| P004    | Nova Echo | Afterlight      |             72 |              200 |           36.0 |
+| P005    | Mar Azul  | Kilometro Cero  |            198 |              198 |          100.0 |
+| P006    | Luma      | Glass City      |            160 |              184 |           87.0 |
+| P008    | Atlas Run | Satellite Heart |            220 |              240 |           91.7 |
+| P009    | Mar Azul  | Kilometro Cero  |             96 |              198 |           48.5 |
+| P010    | Nova Echo | Midnight Signal |            210 |              210 |          100.0 |
+| P011    | Luma      | Silver Lines    |             90 |              176 |           51.1 |
+| P012    | Mar Azul  | Brujula         |             34 |              205 |           16.6 |
+
+[0m10:37:37.267804 [debug] [MainThread]: Resource report: {"command_name": "show", "command_success": true, "command_wall_clock_time": 0.7783457, "process_in_blocks": "0", "process_kernel_time": 0.265808, "process_mem_max_rss": "171950080", "process_out_blocks": "0", "process_user_time": 1.349018}
+[0m10:37:37.268085 [debug] [MainThread]: Command `dbt show` succeeded at 10:37:37.268039 after 0.78 seconds
+[0m10:37:37.268301 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1468d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cae6d00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cae7750>]}
+[0m10:37:37.268491 [debug] [MainThread]: Flushing usage events
+[0m10:37:37.943279 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:38:23.158582 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1089a1550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a027890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a027750>]}
+
+
+============================== 10:38:23.162158 | 26da305f-a0e9-4162-9591-5ec209d9a7ae ==============================
+[0m10:38:23.162158 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:38:23.162531 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '.', 'introspect': 'True', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'log_cache_events': 'False', 'debug': 'False', 'use_experimental_parser': 'False', 'static_parser': 'True', 'log_format': 'default', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'target_path': 'None', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'fail_fast': 'False', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'partial_parse': 'True', 'invocation_command': 'dbt run --select artist_metrics --profiles-dir .', 'write_json': 'True', 'empty': 'False', 'maximum_seed_size_mib': '1', 'cache_selected_only': 'False', 'quiet': 'False'}
+[0m10:38:23.365657 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '26da305f-a0e9-4162-9591-5ec209d9a7ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108e76520>]}
+[0m10:38:23.396256 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '26da305f-a0e9-4162-9591-5ec209d9a7ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a04c270>]}
+[0m10:38:23.397946 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:38:23.465233 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:38:23.535578 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m10:38:23.535923 [debug] [MainThread]: Partial parsing: added file: streamflow://models/marts/artist_metrics.sql
+[0m10:38:23.673684 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '26da305f-a0e9-4162-9591-5ec209d9a7ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a814d50>]}
+[0m10:38:23.718448 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:38:23.720127 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:38:23.731894 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:38:23.738770 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '26da305f-a0e9-4162-9591-5ec209d9a7ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a99b020>]}
+[0m10:38:23.739069 [info ] [MainThread]: Found 1 seed, 3 models, 512 macros
+[0m10:38:23.739250 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '26da305f-a0e9-4162-9591-5ec209d9a7ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a9deeb0>]}
+[0m10:38:23.740062 [info ] [MainThread]: 
+[0m10:38:23.740244 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:38:23.740380 [info ] [MainThread]: 
+[0m10:38:23.740650 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:38:23.741115 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow'
+[0m10:38:23.776299 [debug] [ThreadPool]: Using duckdb connection "list_streamflow"
+[0m10:38:23.776658 [debug] [ThreadPool]: On list_streamflow: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"streamflow"'
+    
+  
+  
+[0m10:38:23.776846 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:38:23.867160 [debug] [ThreadPool]: SQL status: OK in 0.090 seconds
+[0m10:38:23.868360 [debug] [ThreadPool]: On list_streamflow: Close
+[0m10:38:23.868784 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_streamflow, now create_streamflow_main)
+[0m10:38:23.869064 [debug] [ThreadPool]: Creating schema "database: "streamflow"
+schema: "main"
+"
+[0m10:38:23.872819 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:23.873009 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='streamflow'
+        and type != 'duckdb'
+    
+  
+[0m10:38:23.873158 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:38:23.874202 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:38:23.874885 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:23.875048 [debug] [ThreadPool]: On create_streamflow_main: BEGIN
+[0m10:38:23.875643 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:38:23.875818 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:23.875967 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+    
+        create schema if not exists "streamflow"."main"
+    
+[0m10:38:23.876614 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:38:23.877109 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:38:23.877291 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:23.877438 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:38:23.877690 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:38:23.877835 [debug] [ThreadPool]: On create_streamflow_main: Close
+[0m10:38:23.880704 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_streamflow_main, now list_streamflow_main)
+[0m10:38:23.883270 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:38:23.883463 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:38:23.883609 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:38:23.883922 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:38:23.884065 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:38:23.884209 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:38:23.896115 [debug] [ThreadPool]: SQL status: OK in 0.012 seconds
+[0m10:38:23.897201 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:38:23.897514 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:38:23.898125 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '26da305f-a0e9-4162-9591-5ec209d9a7ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ac4d710>]}
+[0m10:38:23.898392 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:23.898555 [debug] [MainThread]: On master: BEGIN
+[0m10:38:23.898691 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:38:23.898944 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:23.899083 [debug] [MainThread]: On master: COMMIT
+[0m10:38:23.899212 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:23.899336 [debug] [MainThread]: On master: COMMIT
+[0m10:38:23.899520 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:23.899656 [debug] [MainThread]: On master: Close
+[0m10:38:23.901108 [debug] [Thread-1 (]: Began running node model.streamflow.artist_metrics
+[0m10:38:23.901395 [info ] [Thread-1 (]: 1 of 1 START sql table model main.artist_metrics ............................... [RUN]
+[0m10:38:23.901641 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now model.streamflow.artist_metrics)
+[0m10:38:23.901821 [debug] [Thread-1 (]: Began compiling node model.streamflow.artist_metrics
+[0m10:38:23.905232 [debug] [Thread-1 (]: Writing injected SQL for node "model.streamflow.artist_metrics"
+[0m10:38:23.905727 [debug] [Thread-1 (]: Began executing node model.streamflow.artist_metrics
+[0m10:38:23.908424 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:23.908709 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+select database_name, type from duckdb_databases()
+[0m10:38:23.908961 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:38:23.909598 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:23.910354 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:23.911062 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('streamflow')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m10:38:23.912310 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:23.944453 [debug] [Thread-1 (]: Writing runtime sql for node "model.streamflow.artist_metrics"
+[0m10:38:23.945083 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:23.945268 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: BEGIN
+[0m10:38:23.945646 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:38:23.945846 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:23.946025 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+
+    
+
+    create  table
+      "streamflow"."main"."artist_metrics__dbt_tmp"
+  
+    
+    as (
+      
+
+select
+    artist,
+    count(*) as valid_plays,
+    count(distinct user_id) as unique_listeners,
+    round(sum(played_seconds) / 60.0, 2) as total_listening_minutes,
+    round(avg(completion_pct), 1) as avg_completion_pct
+from "streamflow"."main"."int_valid_streams"
+group by artist
+order by valid_plays desc, artist
+    );
+    
+  
+[0m10:38:23.961918 [debug] [Thread-1 (]: SQL status: OK in 0.016 seconds
+[0m10:38:23.965001 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:23.965219 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+alter table "streamflow"."main"."artist_metrics__dbt_tmp" rename to "artist_metrics"
+[0m10:38:23.966363 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:23.975228 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: COMMIT
+[0m10:38:23.975463 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:23.975636 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: COMMIT
+[0m10:38:23.976878 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:23.979527 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:23.979767 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+
+      drop table if exists "streamflow"."main"."artist_metrics__dbt_backup" cascade
+    
+[0m10:38:23.980576 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:23.981924 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: Close
+[0m10:38:23.983062 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '26da305f-a0e9-4162-9591-5ec209d9a7ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a9a2e10>]}
+[0m10:38:23.983414 [info ] [Thread-1 (]: 1 of 1 OK created sql table model main.artist_metrics .......................... [[32mOK[0m in 0.08s]
+[0m10:38:23.983768 [debug] [Thread-1 (]: Finished running node model.streamflow.artist_metrics
+[0m10:38:23.984456 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:23.984626 [debug] [MainThread]: On master: BEGIN
+[0m10:38:23.984755 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m10:38:23.985108 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:23.985272 [debug] [MainThread]: On master: COMMIT
+[0m10:38:23.985415 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:23.985548 [debug] [MainThread]: On master: COMMIT
+[0m10:38:23.985762 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:23.985900 [debug] [MainThread]: On master: Close
+[0m10:38:23.986098 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:38:23.986225 [debug] [MainThread]: Connection 'model.streamflow.artist_metrics' was properly closed.
+[0m10:38:23.986373 [info ] [MainThread]: 
+[0m10:38:23.986531 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 0.25 seconds (0.25s).
+[0m10:38:23.986863 [debug] [MainThread]: Command end result
+[0m10:38:24.007224 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:38:24.008611 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:38:24.009666 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:38:24.013293 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:38:24.013498 [info ] [MainThread]: 
+[0m10:38:24.013746 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:38:24.013923 [info ] [MainThread]: 
+[0m10:38:24.014099 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m10:38:24.016410 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.90966654, "process_in_blocks": "0", "process_kernel_time": 0.275925, "process_mem_max_rss": "181485568", "process_out_blocks": "0", "process_user_time": 1.446259}
+[0m10:38:24.016675 [debug] [MainThread]: Command `dbt run` succeeded at 10:38:24.016630 after 0.91 seconds
+[0m10:38:24.016876 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a9c2830>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ad659f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ad65bd0>]}
+[0m10:38:24.017056 [debug] [MainThread]: Flushing usage events
+[0m10:38:24.749293 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:38:31.438415 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ae39550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c4bf890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c4bf750>]}
+
+
+============================== 10:38:31.441663 | 0f33815f-085b-4608-8b32-e0448ef38ae5 ==============================
+[0m10:38:31.441663 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:38:31.442013 [debug] [MainThread]: running dbt with arguments {'debug': 'False', 'warn_error': 'None', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'target_path': 'None', 'partial_parse': 'True', 'profiles_dir': '.', 'write_json': 'True', 'cache_selected_only': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_cache_events': 'False', 'empty': 'None', 'printer_width': '80', 'introspect': 'True', 'quiet': 'False', 'send_anonymous_usage_stats': 'True', 'version_check': 'True', 'log_format': 'default', 'maximum_seed_size_mib': '1', 'indirect_selection': 'eager', 'invocation_command': 'dbt show --select artist_metrics --profiles-dir . --limit -1', 'static_parser': 'True', 'hints_enabled': 'True', 'fail_fast': 'False'}
+[0m10:38:31.624912 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '0f33815f-085b-4608-8b32-e0448ef38ae5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b2fa520>]}
+[0m10:38:31.656731 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '0f33815f-085b-4608-8b32-e0448ef38ae5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c4e4270>]}
+[0m10:38:31.668674 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:38:31.742867 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:38:31.817442 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m10:38:31.817722 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m10:38:31.817876 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m10:38:31.823765 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '0f33815f-085b-4608-8b32-e0448ef38ae5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cb42d50>]}
+[0m10:38:31.889741 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:38:31.891727 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:38:31.903278 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:38:31.904544 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '0f33815f-085b-4608-8b32-e0448ef38ae5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cc96b70>]}
+[0m10:38:31.904826 [info ] [MainThread]: Found 1 seed, 3 models, 512 macros
+[0m10:38:31.905012 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '0f33815f-085b-4608-8b32-e0448ef38ae5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cbc2a50>]}
+[0m10:38:31.905865 [info ] [MainThread]: 
+[0m10:38:31.906048 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:38:31.906191 [info ] [MainThread]: 
+[0m10:38:31.906480 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:38:31.909128 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow_main'
+[0m10:38:31.944912 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:38:31.945197 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:38:31.945362 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:38:31.960960 [debug] [ThreadPool]: SQL status: OK in 0.016 seconds
+[0m10:38:31.961258 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:38:31.961429 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:38:31.970506 [debug] [ThreadPool]: SQL status: OK in 0.009 seconds
+[0m10:38:31.971606 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:38:31.971932 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:38:31.972615 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '0f33815f-085b-4608-8b32-e0448ef38ae5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cdcc390>]}
+[0m10:38:31.974424 [debug] [Thread-1 (]: Began running node model.streamflow.artist_metrics
+[0m10:38:31.974720 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now model.streamflow.artist_metrics)
+[0m10:38:31.974916 [debug] [Thread-1 (]: Began compiling node model.streamflow.artist_metrics
+[0m10:38:31.978544 [debug] [Thread-1 (]: Writing injected SQL for node "model.streamflow.artist_metrics"
+[0m10:38:31.979027 [debug] [Thread-1 (]: Began executing node model.streamflow.artist_metrics
+[0m10:38:31.983237 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:31.983519 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+
+  
+  
+
+select
+    artist,
+    count(*) as valid_plays,
+    count(distinct user_id) as unique_listeners,
+    round(sum(played_seconds) / 60.0, 2) as total_listening_minutes,
+    round(avg(completion_pct), 1) as avg_completion_pct
+from "streamflow"."main"."int_valid_streams"
+group by artist
+order by valid_plays desc, artist
+  
+
+[0m10:38:31.983719 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:38:31.987302 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m10:38:31.988862 [debug] [Thread-1 (]: On model.streamflow.artist_metrics: Close
+[0m10:38:31.989362 [debug] [Thread-1 (]: Finished running node model.streamflow.artist_metrics
+[0m10:38:31.989975 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:38:31.990143 [debug] [MainThread]: Connection 'model.streamflow.artist_metrics' was properly closed.
+[0m10:38:31.990488 [debug] [MainThread]: Command end result
+[0m10:38:32.009971 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:38:32.011351 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:38:32.012400 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:38:32.016482 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:38:32.017050 [info ] [MainThread]: Previewing node 'artist_metrics':
+| artist    | valid_plays | unique_listeners | total_listening_m... | avg_completion_pct |
+| --------- | ----------- | ---------------- | -------------------- | ------------------ |
+| Mar Azul  |           3 |                3 |                 5.47 |               55.0 |
+| Nova Echo |           3 |                2 |                 8.12 |               77.9 |
+| Atlas Run |           2 |                1 |                 7.65 |               95.7 |
+| Luma      |           2 |                2 |                 4.17 |               69.1 |
+
+[0m10:38:32.018985 [debug] [MainThread]: Resource report: {"command_name": "show", "command_success": true, "command_wall_clock_time": 0.6317869, "process_in_blocks": "0", "process_kernel_time": 0.236961, "process_mem_max_rss": "175144960", "process_out_blocks": "0", "process_user_time": 1.279565}
+[0m10:38:32.019283 [debug] [MainThread]: Command `dbt show` succeeded at 10:38:32.019235 after 0.63 seconds
+[0m10:38:32.019506 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c43a8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cddaaf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cddaba0>]}
+[0m10:38:32.019701 [debug] [MainThread]: Flushing usage events
+[0m10:38:32.738051 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:38:45.874270 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108f69550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a5ef890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a5ef750>]}
+
+
+============================== 10:38:45.877570 | 4c84a6a7-c818-489a-af63-90b4f27d5ced ==============================
+[0m10:38:45.877570 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:38:45.877911 [debug] [MainThread]: running dbt with arguments {'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'fail_fast': 'False', 'profiles_dir': '.', 'hints_enabled': 'True', 'log_cache_events': 'False', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'use_colors': 'True', 'target_path': 'None', 'quiet': 'False', 'warn_error': 'None', 'debug': 'False', 'version_check': 'True', 'write_json': 'True', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'printer_width': '80', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'invocation_command': 'dbt run --profiles-dir .', 'empty': 'False', 'partial_parse': 'True', 'introspect': 'True', 'log_format': 'default'}
+[0m10:38:46.074286 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10943e520>]}
+[0m10:38:46.106489 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a614270>]}
+[0m10:38:46.108263 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:38:46.170926 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:38:46.237988 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m10:38:46.238251 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m10:38:46.238403 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m10:38:46.243980 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ade4950>]}
+[0m10:38:46.303313 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:38:46.305092 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:38:46.315276 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:38:46.323430 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ac663f0>]}
+[0m10:38:46.323739 [info ] [MainThread]: Found 1 seed, 3 models, 512 macros
+[0m10:38:46.323918 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aca2270>]}
+[0m10:38:46.324886 [info ] [MainThread]: 
+[0m10:38:46.325084 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:38:46.325231 [info ] [MainThread]: 
+[0m10:38:46.325501 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:38:46.327997 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow'
+[0m10:38:46.363825 [debug] [ThreadPool]: Using duckdb connection "list_streamflow"
+[0m10:38:46.364104 [debug] [ThreadPool]: On list_streamflow: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"streamflow"'
+    
+  
+  
+[0m10:38:46.364274 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:38:46.474948 [debug] [ThreadPool]: SQL status: OK in 0.111 seconds
+[0m10:38:46.476230 [debug] [ThreadPool]: On list_streamflow: Close
+[0m10:38:46.476649 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_streamflow, now create_streamflow_main)
+[0m10:38:46.476898 [debug] [ThreadPool]: Creating schema "database: "streamflow"
+schema: "main"
+"
+[0m10:38:46.480732 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:46.480920 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='streamflow'
+        and type != 'duckdb'
+    
+  
+[0m10:38:46.481067 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:38:46.482197 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:38:46.482845 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:46.482995 [debug] [ThreadPool]: On create_streamflow_main: BEGIN
+[0m10:38:46.483727 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m10:38:46.483929 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:46.484085 [debug] [ThreadPool]: On create_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "create_streamflow_main"} */
+
+    
+    
+        create schema if not exists "streamflow"."main"
+    
+[0m10:38:46.484666 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:38:46.485202 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:38:46.485385 [debug] [ThreadPool]: Using duckdb connection "create_streamflow_main"
+[0m10:38:46.485534 [debug] [ThreadPool]: On create_streamflow_main: COMMIT
+[0m10:38:46.485760 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:38:46.485908 [debug] [ThreadPool]: On create_streamflow_main: Close
+[0m10:38:46.486650 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_streamflow_main, now list_streamflow_main)
+[0m10:38:46.489113 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:38:46.489283 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:38:46.489416 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:38:46.489669 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m10:38:46.489806 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:38:46.489948 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:38:46.500886 [debug] [ThreadPool]: SQL status: OK in 0.011 seconds
+[0m10:38:46.503330 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:38:46.503659 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:38:46.504297 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b0b1cc0>]}
+[0m10:38:46.504553 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:46.504697 [debug] [MainThread]: On master: BEGIN
+[0m10:38:46.504825 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:38:46.505078 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:46.505235 [debug] [MainThread]: On master: COMMIT
+[0m10:38:46.505372 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:46.505500 [debug] [MainThread]: On master: COMMIT
+[0m10:38:46.505684 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:46.505818 [debug] [MainThread]: On master: Close
+[0m10:38:46.507267 [debug] [Thread-1 (]: Began running node model.streamflow.stg_streams
+[0m10:38:46.507535 [info ] [Thread-1 (]: 1 of 3 START sql view model main.stg_streams ................................... [RUN]
+[0m10:38:46.507771 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now model.streamflow.stg_streams)
+[0m10:38:46.507945 [debug] [Thread-1 (]: Began compiling node model.streamflow.stg_streams
+[0m10:38:46.511426 [debug] [Thread-1 (]: Writing injected SQL for node "model.streamflow.stg_streams"
+[0m10:38:46.512015 [debug] [Thread-1 (]: Began executing node model.streamflow.stg_streams
+[0m10:38:46.512536 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.512823 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+select database_name, type from duckdb_databases()
+[0m10:38:46.512982 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:38:46.513717 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:46.514905 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.515107 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('streamflow')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m10:38:46.515814 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:46.531296 [debug] [Thread-1 (]: Writing runtime sql for node "model.streamflow.stg_streams"
+[0m10:38:46.531856 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.532045 [debug] [Thread-1 (]: On model.streamflow.stg_streams: BEGIN
+[0m10:38:46.532703 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.532909 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.533167 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+
+  
+  create view "streamflow"."main"."stg_streams__dbt_tmp" as (
+    
+
+select
+    trim(play_id) as play_id,
+    trim(user_id) as user_id,
+    trim(track_id) as track_id,
+    trim(artist) as artist,
+    trim(track) as track,
+    cast(track_duration_s as integer) as track_duration_s,
+    cast(played_seconds as integer) as played_seconds,
+    coalesce(nullif(upper(trim(country)), ''), 'UNKNOWN') as country,
+    coalesce(nullif(lower(trim(device)), ''), 'unknown') as device,
+    cast(played_at as timestamp) as played_at
+from "streamflow"."main"."raw_streams"
+where artist is not null
+  and trim(artist) <> ''
+  );
+
+[0m10:38:46.534641 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:46.537650 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.537864 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+alter view "streamflow"."main"."stg_streams" rename to "stg_streams__dbt_backup"
+[0m10:38:46.538299 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.539377 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.539557 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+alter view "streamflow"."main"."stg_streams__dbt_tmp" rename to "stg_streams"
+[0m10:38:46.539862 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.547408 [debug] [Thread-1 (]: On model.streamflow.stg_streams: COMMIT
+[0m10:38:46.547681 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.547844 [debug] [Thread-1 (]: On model.streamflow.stg_streams: COMMIT
+[0m10:38:46.548963 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:46.551454 [debug] [Thread-1 (]: Using duckdb connection "model.streamflow.stg_streams"
+[0m10:38:46.551656 [debug] [Thread-1 (]: On model.streamflow.stg_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.stg_streams"} */
+
+      drop view if exists "streamflow"."main"."stg_streams__dbt_backup" cascade
+    
+[0m10:38:46.552449 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:38:46.553681 [debug] [Thread-1 (]: On model.streamflow.stg_streams: Close
+[0m10:38:46.554741 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ac17290>]}
+[0m10:38:46.555104 [info ] [Thread-1 (]: 1 of 3 OK created sql view model main.stg_streams .............................. [[32mOK[0m in 0.05s]
+[0m10:38:46.555411 [debug] [Thread-1 (]: Finished running node model.streamflow.stg_streams
+[0m10:38:46.555773 [debug] [Thread-2 (]: Began running node model.streamflow.int_valid_streams
+[0m10:38:46.556028 [info ] [Thread-2 (]: 2 of 3 START sql view model main.int_valid_streams ............................. [RUN]
+[0m10:38:46.556328 [debug] [Thread-2 (]: Acquiring new duckdb connection 'model.streamflow.int_valid_streams'
+[0m10:38:46.556505 [debug] [Thread-2 (]: Began compiling node model.streamflow.int_valid_streams
+[0m10:38:46.557562 [debug] [Thread-2 (]: Writing injected SQL for node "model.streamflow.int_valid_streams"
+[0m10:38:46.557958 [debug] [Thread-2 (]: Began executing node model.streamflow.int_valid_streams
+[0m10:38:46.559312 [debug] [Thread-2 (]: Writing runtime sql for node "model.streamflow.int_valid_streams"
+[0m10:38:46.559632 [debug] [Thread-2 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:38:46.559805 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: BEGIN
+[0m10:38:46.559963 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:38:46.560303 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.560460 [debug] [Thread-2 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:38:46.560622 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+
+  
+  create view "streamflow"."main"."int_valid_streams__dbt_tmp" as (
+    
+
+select
+    *,
+    round(
+        100.0 * played_seconds / track_duration_s,
+        1
+    ) as completion_pct
+from "streamflow"."main"."stg_streams"
+where played_seconds >= 30
+  and played_seconds <= track_duration_s
+  );
+
+[0m10:38:46.562454 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m10:38:46.563936 [debug] [Thread-2 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:38:46.564159 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+alter view "streamflow"."main"."int_valid_streams" rename to "int_valid_streams__dbt_backup"
+[0m10:38:46.564650 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.566231 [debug] [Thread-2 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:38:46.566487 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+alter view "streamflow"."main"."int_valid_streams__dbt_tmp" rename to "int_valid_streams"
+[0m10:38:46.567008 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.568300 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: COMMIT
+[0m10:38:46.568532 [debug] [Thread-2 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:38:46.568708 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: COMMIT
+[0m10:38:46.569268 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.570522 [debug] [Thread-2 (]: Using duckdb connection "model.streamflow.int_valid_streams"
+[0m10:38:46.570726 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.int_valid_streams"} */
+
+      drop view if exists "streamflow"."main"."int_valid_streams__dbt_backup" cascade
+    
+[0m10:38:46.571162 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.571878 [debug] [Thread-2 (]: On model.streamflow.int_valid_streams: Close
+[0m10:38:46.572217 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aee2780>]}
+[0m10:38:46.572542 [info ] [Thread-2 (]: 2 of 3 OK created sql view model main.int_valid_streams ........................ [[32mOK[0m in 0.02s]
+[0m10:38:46.572815 [debug] [Thread-2 (]: Finished running node model.streamflow.int_valid_streams
+[0m10:38:46.573209 [debug] [Thread-3 (]: Began running node model.streamflow.artist_metrics
+[0m10:38:46.573456 [info ] [Thread-3 (]: 3 of 3 START sql table model main.artist_metrics ............................... [RUN]
+[0m10:38:46.573792 [debug] [Thread-3 (]: Acquiring new duckdb connection 'model.streamflow.artist_metrics'
+[0m10:38:46.573999 [debug] [Thread-3 (]: Began compiling node model.streamflow.artist_metrics
+[0m10:38:46.575164 [debug] [Thread-3 (]: Writing injected SQL for node "model.streamflow.artist_metrics"
+[0m10:38:46.575717 [debug] [Thread-3 (]: Began executing node model.streamflow.artist_metrics
+[0m10:38:46.603057 [debug] [Thread-3 (]: Writing runtime sql for node "model.streamflow.artist_metrics"
+[0m10:38:46.603604 [debug] [Thread-3 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:46.603782 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: BEGIN
+[0m10:38:46.603939 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:38:46.604306 [debug] [Thread-3 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.604461 [debug] [Thread-3 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:46.604622 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+
+    
+
+    create  table
+      "streamflow"."main"."artist_metrics__dbt_tmp"
+  
+    
+    as (
+      
+
+select
+    artist,
+    count(*) as valid_plays,
+    count(distinct user_id) as unique_listeners,
+    round(sum(played_seconds) / 60.0, 2) as total_listening_minutes,
+    round(avg(completion_pct), 1) as avg_completion_pct
+from "streamflow"."main"."int_valid_streams"
+group by artist
+order by valid_plays desc, artist
+    );
+    
+  
+[0m10:38:46.621818 [debug] [Thread-3 (]: SQL status: OK in 0.017 seconds
+[0m10:38:46.624607 [debug] [Thread-3 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:46.624833 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+
+    SELECT index_name
+    FROM duckdb_indexes()
+    WHERE database_name = 'streamflow'
+      AND schema_name = 'main'
+      AND table_name = 'artist_metrics'
+  
+[0m10:38:46.625547 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m10:38:46.628554 [debug] [Thread-3 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:46.628765 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+alter table "streamflow"."main"."artist_metrics" rename to "artist_metrics__dbt_backup"
+[0m10:38:46.629383 [debug] [Thread-3 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.630546 [debug] [Thread-3 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:46.630741 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+alter table "streamflow"."main"."artist_metrics__dbt_tmp" rename to "artist_metrics"
+[0m10:38:46.631097 [debug] [Thread-3 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.634934 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: COMMIT
+[0m10:38:46.635147 [debug] [Thread-3 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:46.635310 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: COMMIT
+[0m10:38:46.636024 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m10:38:46.636819 [debug] [Thread-3 (]: Using duckdb connection "model.streamflow.artist_metrics"
+[0m10:38:46.636986 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "model.streamflow.artist_metrics"} */
+
+      drop table if exists "streamflow"."main"."artist_metrics__dbt_backup" cascade
+    
+[0m10:38:46.637416 [debug] [Thread-3 (]: SQL status: OK in 0.000 seconds
+[0m10:38:46.638097 [debug] [Thread-3 (]: On model.streamflow.artist_metrics: Close
+[0m10:38:46.638388 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4c84a6a7-c818-489a-af63-90b4f27d5ced', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b1377f0>]}
+[0m10:38:46.638690 [info ] [Thread-3 (]: 3 of 3 OK created sql table model main.artist_metrics .......................... [[32mOK[0m in 0.06s]
+[0m10:38:46.638961 [debug] [Thread-3 (]: Finished running node model.streamflow.artist_metrics
+[0m10:38:46.639570 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:46.639721 [debug] [MainThread]: On master: BEGIN
+[0m10:38:46.639848 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m10:38:46.640099 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:46.640229 [debug] [MainThread]: On master: COMMIT
+[0m10:38:46.640353 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:38:46.640476 [debug] [MainThread]: On master: COMMIT
+[0m10:38:46.640658 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:38:46.640785 [debug] [MainThread]: On master: Close
+[0m10:38:46.640963 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:38:46.641088 [debug] [MainThread]: Connection 'model.streamflow.stg_streams' was properly closed.
+[0m10:38:46.641200 [debug] [MainThread]: Connection 'model.streamflow.int_valid_streams' was properly closed.
+[0m10:38:46.641312 [debug] [MainThread]: Connection 'model.streamflow.artist_metrics' was properly closed.
+[0m10:38:46.641472 [info ] [MainThread]: 
+[0m10:38:46.641621 [info ] [MainThread]: Finished running 1 table model, 2 view models in 0 hours 0 minutes and 0.32 seconds (0.32s).
+[0m10:38:46.642043 [debug] [MainThread]: Command end result
+[0m10:38:46.662339 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:38:46.663866 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:38:46.665037 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:38:46.668624 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:38:46.668804 [info ] [MainThread]: 
+[0m10:38:46.668994 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:38:46.669142 [info ] [MainThread]: 
+[0m10:38:46.669302 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+[0m10:38:46.671611 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.84888923, "process_in_blocks": "0", "process_kernel_time": 0.272935, "process_mem_max_rss": "178110464", "process_out_blocks": "0", "process_user_time": 1.40533}
+[0m10:38:46.671868 [debug] [MainThread]: Command `dbt run` succeeded at 10:38:46.671824 after 0.85 seconds
+[0m10:38:46.672064 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a8689d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1093e38d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a63aeb0>]}
+[0m10:38:46.672253 [debug] [MainThread]: Flushing usage events
+[0m10:38:47.312711 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:40:03.371190 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108215550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10989b890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10989b750>]}
+
+
+============================== 10:40:03.374795 | ebf1d0c7-8c84-4bfa-9292-3deb6a2f84ba ==============================
+[0m10:40:03.374795 [info ] [MainThread]: Running with dbt=1.12.7
+[0m10:40:03.375195 [debug] [MainThread]: running dbt with arguments {'warn_error': 'None', 'printer_width': '80', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt test --profiles-dir .', 'debug': 'False', 'target_path': 'None', 'no_print': 'None', 'version_check': 'True', 'log_cache_events': 'False', 'static_parser': 'True', 'log_format': 'default', 'profiles_dir': '.', 'hints_enabled': 'True', 'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'introspect': 'True', 'fail_fast': 'False', 'quiet': 'False', 'send_anonymous_usage_stats': 'True', 'log_path': '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/logs', 'write_json': 'True', 'empty': 'None', 'cache_selected_only': 'False', 'partial_parse': 'True'}
+[0m10:40:03.594144 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'ebf1d0c7-8c84-4bfa-9292-3deb6a2f84ba', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1086d6520>]}
+[0m10:40:03.627240 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'ebf1d0c7-8c84-4bfa-9292-3deb6a2f84ba', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1098c0270>]}
+[0m10:40:03.629062 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m10:40:03.705345 [debug] [MainThread]: checksum: 8bb067d15937646678f36bd831bd50bdb89e359ff5c6ff552482a3506c8f1302, vars: {}, profile: streamflow, target: dev, version: 1.12.7
+[0m10:40:03.783420 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 2 files added, 0 files changed.
+[0m10:40:03.783848 [debug] [MainThread]: Partial parsing: added file: streamflow://models/schema.yml
+[0m10:40:03.784043 [debug] [MainThread]: Partial parsing: added file: streamflow://tests/assert_completion_pct_valid.sql
+[0m10:40:04.514030 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'ebf1d0c7-8c84-4bfa-9292-3deb6a2f84ba', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a091550>]}
+[0m10:40:04.585119 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:40:04.587040 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:40:04.599540 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:40:04.613406 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'ebf1d0c7-8c84-4bfa-9292-3deb6a2f84ba', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a574d70>]}
+[0m10:40:04.613733 [info ] [MainThread]: Found 1 seed, 3 models, 7 data tests, 512 macros
+[0m10:40:04.613926 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ebf1d0c7-8c84-4bfa-9292-3deb6a2f84ba', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a44c3d0>]}
+[0m10:40:04.615065 [info ] [MainThread]: 
+[0m10:40:04.615273 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:40:04.615421 [info ] [MainThread]: 
+[0m10:40:04.615700 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m10:40:04.618704 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_streamflow_main'
+[0m10:40:04.657491 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:40:04.663759 [debug] [ThreadPool]: On list_streamflow_main: BEGIN
+[0m10:40:04.664085 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:40:04.746070 [debug] [ThreadPool]: SQL status: OK in 0.082 seconds
+[0m10:40:04.746389 [debug] [ThreadPool]: Using duckdb connection "list_streamflow_main"
+[0m10:40:04.746573 [debug] [ThreadPool]: On list_streamflow_main: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "connection_name": "list_streamflow_main"} */
+select
+      'streamflow' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'streamflow'
+  
+[0m10:40:04.773540 [debug] [ThreadPool]: SQL status: OK in 0.027 seconds
+[0m10:40:04.774598 [debug] [ThreadPool]: On list_streamflow_main: ROLLBACK
+[0m10:40:04.774936 [debug] [ThreadPool]: On list_streamflow_main: Close
+[0m10:40:04.775676 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ebf1d0c7-8c84-4bfa-9292-3deb6a2f84ba', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a58cae0>]}
+[0m10:40:04.775959 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:40:04.776117 [debug] [MainThread]: On master: BEGIN
+[0m10:40:04.776255 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m10:40:04.776517 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:40:04.776659 [debug] [MainThread]: On master: COMMIT
+[0m10:40:04.776795 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:40:04.776927 [debug] [MainThread]: On master: COMMIT
+[0m10:40:04.777137 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:40:04.777313 [debug] [MainThread]: On master: Close
+[0m10:40:04.779064 [debug] [Thread-1 (]: Began running node test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6
+[0m10:40:04.779328 [debug] [Thread-3 (]: Began running node test.streamflow.not_null_artist_metrics_artist.bd9ab461fc
+[0m10:40:04.779536 [debug] [Thread-4 (]: Began running node test.streamflow.not_null_stg_streams_artist.0b6393732d
+[0m10:40:04.779723 [debug] [Thread-2 (]: Began running node test.streamflow.assert_completion_pct_valid
+[0m10:40:04.779949 [info ] [Thread-1 (]: 1 of 7 START test accepted_values_stg_streams_device__mobile__desktop__tv__unknown  [RUN]
+[0m10:40:04.780151 [info ] [Thread-3 (]: 3 of 7 START test not_null_artist_metrics_artist ............................... [RUN]
+[0m10:40:04.780375 [info ] [Thread-4 (]: 4 of 7 START test not_null_stg_streams_artist .................................. [RUN]
+[0m10:40:04.780603 [info ] [Thread-2 (]: 2 of 7 START test assert_completion_pct_valid .................................. [RUN]
+[0m10:40:04.780882 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_streamflow_main, now test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6)
+[0m10:40:04.781155 [debug] [Thread-3 (]: Acquiring new duckdb connection 'test.streamflow.not_null_artist_metrics_artist.bd9ab461fc'
+[0m10:40:04.781383 [debug] [Thread-4 (]: Acquiring new duckdb connection 'test.streamflow.not_null_stg_streams_artist.0b6393732d'
+[0m10:40:04.781605 [debug] [Thread-2 (]: Acquiring new duckdb connection 'test.streamflow.assert_completion_pct_valid'
+[0m10:40:04.781776 [debug] [Thread-1 (]: Began compiling node test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6
+[0m10:40:04.781950 [debug] [Thread-3 (]: Began compiling node test.streamflow.not_null_artist_metrics_artist.bd9ab461fc
+[0m10:40:04.782108 [debug] [Thread-4 (]: Began compiling node test.streamflow.not_null_stg_streams_artist.0b6393732d
+[0m10:40:04.782271 [debug] [Thread-2 (]: Began compiling node test.streamflow.assert_completion_pct_valid
+[0m10:40:04.789621 [debug] [Thread-1 (]: Writing injected SQL for node "test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6"
+[0m10:40:04.795571 [debug] [Thread-3 (]: Writing injected SQL for node "test.streamflow.not_null_artist_metrics_artist.bd9ab461fc"
+[0m10:40:04.799146 [debug] [Thread-4 (]: Writing injected SQL for node "test.streamflow.not_null_stg_streams_artist.0b6393732d"
+[0m10:40:04.800152 [debug] [Thread-2 (]: Writing injected SQL for node "test.streamflow.assert_completion_pct_valid"
+[0m10:40:04.800752 [debug] [Thread-4 (]: Began executing node test.streamflow.not_null_stg_streams_artist.0b6393732d
+[0m10:40:04.801259 [debug] [Thread-4 (]: Using duckdb connection "test.streamflow.not_null_stg_streams_artist.0b6393732d"
+[0m10:40:04.801458 [debug] [Thread-4 (]: On test.streamflow.not_null_stg_streams_artist.0b6393732d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.not_null_stg_streams_artist.0b6393732d"} */
+select database_name, type from duckdb_databases()
+[0m10:40:04.801623 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m10:40:04.801798 [debug] [Thread-3 (]: Began executing node test.streamflow.not_null_artist_metrics_artist.bd9ab461fc
+[0m10:40:04.802010 [debug] [Thread-1 (]: Began executing node test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6
+[0m10:40:04.802820 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.802998 [debug] [Thread-2 (]: Began executing node test.streamflow.assert_completion_pct_valid
+[0m10:40:04.803983 [debug] [Thread-4 (]: Using duckdb connection "test.streamflow.not_null_stg_streams_artist.0b6393732d"
+[0m10:40:04.804197 [debug] [Thread-4 (]: On test.streamflow.not_null_stg_streams_artist.0b6393732d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.not_null_stg_streams_artist.0b6393732d"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('streamflow')
+                      and lower(schema_name) = lower('main_dbt_test__audit')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m10:40:04.805223 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.815269 [debug] [Thread-4 (]: Writing runtime sql for node "test.streamflow.not_null_stg_streams_artist.0b6393732d"
+[0m10:40:04.815973 [debug] [Thread-1 (]: Writing runtime sql for node "test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6"
+[0m10:40:04.816587 [debug] [Thread-3 (]: Writing runtime sql for node "test.streamflow.not_null_artist_metrics_artist.bd9ab461fc"
+[0m10:40:04.817141 [debug] [Thread-2 (]: Writing runtime sql for node "test.streamflow.assert_completion_pct_valid"
+[0m10:40:04.817658 [debug] [Thread-3 (]: Using duckdb connection "test.streamflow.not_null_artist_metrics_artist.bd9ab461fc"
+[0m10:40:04.817842 [debug] [Thread-3 (]: On test.streamflow.not_null_artist_metrics_artist.bd9ab461fc: BEGIN
+[0m10:40:04.818006 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m10:40:04.818276 [debug] [Thread-1 (]: Using duckdb connection "test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6"
+[0m10:40:04.818462 [debug] [Thread-1 (]: On test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6: BEGIN
+[0m10:40:04.818622 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:40:04.818891 [debug] [Thread-4 (]: Using duckdb connection "test.streamflow.not_null_stg_streams_artist.0b6393732d"
+[0m10:40:04.819064 [debug] [Thread-4 (]: On test.streamflow.not_null_stg_streams_artist.0b6393732d: BEGIN
+[0m10:40:04.819274 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.819486 [debug] [Thread-1 (]: Using duckdb connection "test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6"
+[0m10:40:04.819688 [debug] [Thread-1 (]: On test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        device as value_field,
+        count(*) as n_records
+
+    from "streamflow"."main"."stg_streams"
+    group by device
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'mobile','desktop','tv','unknown'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m10:40:04.819895 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.820062 [debug] [Thread-4 (]: Using duckdb connection "test.streamflow.not_null_stg_streams_artist.0b6393732d"
+[0m10:40:04.820229 [debug] [Thread-4 (]: On test.streamflow.not_null_stg_streams_artist.0b6393732d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.not_null_stg_streams_artist.0b6393732d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select artist
+from "streamflow"."main"."stg_streams"
+where artist is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m10:40:04.820446 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m10:40:04.820948 [debug] [Thread-3 (]: Using duckdb connection "test.streamflow.not_null_artist_metrics_artist.bd9ab461fc"
+[0m10:40:04.821441 [debug] [Thread-3 (]: On test.streamflow.not_null_artist_metrics_artist.bd9ab461fc: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.not_null_artist_metrics_artist.bd9ab461fc"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select artist
+from "streamflow"."main"."artist_metrics"
+where artist is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m10:40:04.822096 [debug] [Thread-2 (]: Using duckdb connection "test.streamflow.assert_completion_pct_valid"
+[0m10:40:04.822346 [debug] [Thread-2 (]: On test.streamflow.assert_completion_pct_valid: BEGIN
+[0m10:40:04.822582 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m10:40:04.822950 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m10:40:04.823219 [debug] [Thread-2 (]: Using duckdb connection "test.streamflow.assert_completion_pct_valid"
+[0m10:40:04.823418 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.823616 [debug] [Thread-2 (]: On test.streamflow.assert_completion_pct_valid: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.assert_completion_pct_valid"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select *
+from "streamflow"."main"."int_valid_streams"
+where completion_pct < 0
+   or completion_pct > 100
+  
+  
+      
+    ) dbt_internal_test
+[0m10:40:04.826325 [debug] [Thread-3 (]: On test.streamflow.not_null_artist_metrics_artist.bd9ab461fc: ROLLBACK
+[0m10:40:04.826585 [debug] [Thread-4 (]: SQL status: OK in 0.006 seconds
+[0m10:40:04.826839 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m10:40:04.827160 [debug] [Thread-3 (]: On test.streamflow.not_null_artist_metrics_artist.bd9ab461fc: Close
+[0m10:40:04.828609 [debug] [Thread-1 (]: On test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6: ROLLBACK
+[0m10:40:04.829393 [debug] [Thread-4 (]: On test.streamflow.not_null_stg_streams_artist.0b6393732d: ROLLBACK
+[0m10:40:04.829803 [info ] [Thread-3 (]: 3 of 7 PASS not_null_artist_metrics_artist ..................................... [[32mPASS[0m in 0.05s]
+[0m10:40:04.830380 [debug] [Thread-3 (]: Finished running node test.streamflow.not_null_artist_metrics_artist.bd9ab461fc
+[0m10:40:04.830619 [debug] [Thread-3 (]: Began running node test.streamflow.not_null_stg_streams_play_id.75ff8fbb54
+[0m10:40:04.830798 [debug] [Thread-4 (]: On test.streamflow.not_null_stg_streams_artist.0b6393732d: Close
+[0m10:40:04.831034 [info ] [Thread-3 (]: 5 of 7 START test not_null_stg_streams_play_id ................................. [RUN]
+[0m10:40:04.831272 [debug] [Thread-1 (]: On test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6: Close
+[0m10:40:04.831792 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.streamflow.not_null_artist_metrics_artist.bd9ab461fc, now test.streamflow.not_null_stg_streams_play_id.75ff8fbb54)
+[0m10:40:04.831603 [info ] [Thread-4 (]: 4 of 7 PASS not_null_stg_streams_artist ........................................ [[32mPASS[0m in 0.05s]
+[0m10:40:04.832034 [debug] [Thread-2 (]: SQL status: OK in 0.008 seconds
+[0m10:40:04.832435 [debug] [Thread-3 (]: Began compiling node test.streamflow.not_null_stg_streams_play_id.75ff8fbb54
+[0m10:40:04.832288 [info ] [Thread-1 (]: 1 of 7 PASS accepted_values_stg_streams_device__mobile__desktop__tv__unknown ... [[32mPASS[0m in 0.05s]
+[0m10:40:04.832736 [debug] [Thread-4 (]: Finished running node test.streamflow.not_null_stg_streams_artist.0b6393732d
+[0m10:40:04.838532 [debug] [Thread-3 (]: Writing injected SQL for node "test.streamflow.not_null_stg_streams_play_id.75ff8fbb54"
+[0m10:40:04.839544 [debug] [Thread-2 (]: On test.streamflow.assert_completion_pct_valid: ROLLBACK
+[0m10:40:04.839889 [debug] [Thread-1 (]: Finished running node test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6
+[0m10:40:04.840144 [debug] [Thread-4 (]: Began running node test.streamflow.unique_artist_metrics_artist.eb96a26a46
+[0m10:40:04.840469 [debug] [Thread-1 (]: Began running node test.streamflow.unique_stg_streams_play_id.83fe59f022
+[0m10:40:04.840682 [info ] [Thread-4 (]: 6 of 7 START test unique_artist_metrics_artist ................................. [RUN]
+[0m10:40:04.840948 [debug] [Thread-2 (]: On test.streamflow.assert_completion_pct_valid: Close
+[0m10:40:04.841147 [info ] [Thread-1 (]: 7 of 7 START test unique_stg_streams_play_id ................................... [RUN]
+[0m10:40:04.841378 [debug] [Thread-3 (]: Began executing node test.streamflow.not_null_stg_streams_play_id.75ff8fbb54
+[0m10:40:04.841623 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.streamflow.not_null_stg_streams_artist.0b6393732d, now test.streamflow.unique_artist_metrics_artist.eb96a26a46)
+[0m10:40:04.841863 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.streamflow.accepted_values_stg_streams_device__mobile__desktop__tv__unknown.1a6c9da5a6, now test.streamflow.unique_stg_streams_play_id.83fe59f022)
+[0m10:40:04.843105 [debug] [Thread-3 (]: Writing runtime sql for node "test.streamflow.not_null_stg_streams_play_id.75ff8fbb54"
+[0m10:40:04.842162 [info ] [Thread-2 (]: 2 of 7 PASS assert_completion_pct_valid ........................................ [[32mPASS[0m in 0.06s]
+[0m10:40:04.843371 [debug] [Thread-4 (]: Began compiling node test.streamflow.unique_artist_metrics_artist.eb96a26a46
+[0m10:40:04.843550 [debug] [Thread-1 (]: Began compiling node test.streamflow.unique_stg_streams_play_id.83fe59f022
+[0m10:40:04.843853 [debug] [Thread-2 (]: Finished running node test.streamflow.assert_completion_pct_valid
+[0m10:40:04.848921 [debug] [Thread-4 (]: Writing injected SQL for node "test.streamflow.unique_artist_metrics_artist.eb96a26a46"
+[0m10:40:04.852682 [debug] [Thread-1 (]: Writing injected SQL for node "test.streamflow.unique_stg_streams_play_id.83fe59f022"
+[0m10:40:04.853004 [debug] [Thread-3 (]: Using duckdb connection "test.streamflow.not_null_stg_streams_play_id.75ff8fbb54"
+[0m10:40:04.853332 [debug] [Thread-3 (]: On test.streamflow.not_null_stg_streams_play_id.75ff8fbb54: BEGIN
+[0m10:40:04.853528 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m10:40:04.853875 [debug] [Thread-4 (]: Began executing node test.streamflow.unique_artist_metrics_artist.eb96a26a46
+[0m10:40:04.854854 [debug] [Thread-4 (]: Writing runtime sql for node "test.streamflow.unique_artist_metrics_artist.eb96a26a46"
+[0m10:40:04.855159 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m10:40:04.855366 [debug] [Thread-1 (]: Began executing node test.streamflow.unique_stg_streams_play_id.83fe59f022
+[0m10:40:04.855543 [debug] [Thread-3 (]: Using duckdb connection "test.streamflow.not_null_stg_streams_play_id.75ff8fbb54"
+[0m10:40:04.856543 [debug] [Thread-1 (]: Writing runtime sql for node "test.streamflow.unique_stg_streams_play_id.83fe59f022"
+[0m10:40:04.856767 [debug] [Thread-3 (]: On test.streamflow.not_null_stg_streams_play_id.75ff8fbb54: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.not_null_stg_streams_play_id.75ff8fbb54"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select play_id
+from "streamflow"."main"."stg_streams"
+where play_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m10:40:04.857012 [debug] [Thread-4 (]: Using duckdb connection "test.streamflow.unique_artist_metrics_artist.eb96a26a46"
+[0m10:40:04.857281 [debug] [Thread-4 (]: On test.streamflow.unique_artist_metrics_artist.eb96a26a46: BEGIN
+[0m10:40:04.857500 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m10:40:04.857784 [debug] [Thread-1 (]: Using duckdb connection "test.streamflow.unique_stg_streams_play_id.83fe59f022"
+[0m10:40:04.857961 [debug] [Thread-1 (]: On test.streamflow.unique_stg_streams_play_id.83fe59f022: BEGIN
+[0m10:40:04.858123 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:40:04.858301 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.858513 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.858697 [debug] [Thread-4 (]: Using duckdb connection "test.streamflow.unique_artist_metrics_artist.eb96a26a46"
+[0m10:40:04.858908 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m10:40:04.859084 [debug] [Thread-4 (]: On test.streamflow.unique_artist_metrics_artist.eb96a26a46: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.unique_artist_metrics_artist.eb96a26a46"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    artist as unique_field,
+    count(*) as n_records
+
+from "streamflow"."main"."artist_metrics"
+where artist is not null
+group by artist
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m10:40:04.859892 [debug] [Thread-3 (]: On test.streamflow.not_null_stg_streams_play_id.75ff8fbb54: ROLLBACK
+[0m10:40:04.860076 [debug] [Thread-1 (]: Using duckdb connection "test.streamflow.unique_stg_streams_play_id.83fe59f022"
+[0m10:40:04.860334 [debug] [Thread-1 (]: On test.streamflow.unique_stg_streams_play_id.83fe59f022: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "streamflow", "target_name": "dev", "node_id": "test.streamflow.unique_stg_streams_play_id.83fe59f022"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    play_id as unique_field,
+    count(*) as n_records
+
+from "streamflow"."main"."stg_streams"
+where play_id is not null
+group by play_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m10:40:04.860560 [debug] [Thread-3 (]: On test.streamflow.not_null_stg_streams_play_id.75ff8fbb54: Close
+[0m10:40:04.860947 [info ] [Thread-3 (]: 5 of 7 PASS not_null_stg_streams_play_id ....................................... [[32mPASS[0m in 0.03s]
+[0m10:40:04.861374 [debug] [Thread-3 (]: Finished running node test.streamflow.not_null_stg_streams_play_id.75ff8fbb54
+[0m10:40:04.862832 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m10:40:04.863039 [debug] [Thread-4 (]: SQL status: OK in 0.003 seconds
+[0m10:40:04.864030 [debug] [Thread-1 (]: On test.streamflow.unique_stg_streams_play_id.83fe59f022: ROLLBACK
+[0m10:40:04.864808 [debug] [Thread-4 (]: On test.streamflow.unique_artist_metrics_artist.eb96a26a46: ROLLBACK
+[0m10:40:04.865156 [debug] [Thread-4 (]: On test.streamflow.unique_artist_metrics_artist.eb96a26a46: Close
+[0m10:40:04.865349 [debug] [Thread-1 (]: On test.streamflow.unique_stg_streams_play_id.83fe59f022: Close
+[0m10:40:04.865681 [info ] [Thread-4 (]: 6 of 7 PASS unique_artist_metrics_artist ....................................... [[32mPASS[0m in 0.02s]
+[0m10:40:04.866276 [debug] [Thread-4 (]: Finished running node test.streamflow.unique_artist_metrics_artist.eb96a26a46
+[0m10:40:04.866034 [info ] [Thread-1 (]: 7 of 7 PASS unique_stg_streams_play_id ......................................... [[32mPASS[0m in 0.02s]
+[0m10:40:04.866631 [debug] [Thread-1 (]: Finished running node test.streamflow.unique_stg_streams_play_id.83fe59f022
+[0m10:40:04.867282 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:40:04.867439 [debug] [MainThread]: On master: BEGIN
+[0m10:40:04.867570 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m10:40:04.867863 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:40:04.868017 [debug] [MainThread]: On master: COMMIT
+[0m10:40:04.868153 [debug] [MainThread]: Using duckdb connection "master"
+[0m10:40:04.868277 [debug] [MainThread]: On master: COMMIT
+[0m10:40:04.868469 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m10:40:04.868605 [debug] [MainThread]: On master: Close
+[0m10:40:04.868796 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:40:04.868931 [debug] [MainThread]: Connection 'test.streamflow.unique_stg_streams_play_id.83fe59f022' was properly closed.
+[0m10:40:04.869059 [debug] [MainThread]: Connection 'test.streamflow.not_null_stg_streams_play_id.75ff8fbb54' was properly closed.
+[0m10:40:04.869178 [debug] [MainThread]: Connection 'test.streamflow.unique_artist_metrics_artist.eb96a26a46' was properly closed.
+[0m10:40:04.869289 [debug] [MainThread]: Connection 'test.streamflow.assert_completion_pct_valid' was properly closed.
+[0m10:40:04.869428 [info ] [MainThread]: 
+[0m10:40:04.869576 [info ] [MainThread]: Finished running 7 data tests in 0 hours 0 minutes and 0.25 seconds (0.25s).
+[0m10:40:04.870231 [debug] [MainThread]: Command end result
+[0m10:40:04.892923 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/manifest.json
+[0m10:40:04.894248 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/semantic_manifest.json
+[0m10:40:04.895301 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/osi_document.json
+[0m10:40:04.899775 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/target/run_results.json
+[0m10:40:04.900019 [info ] [MainThread]: 
+[0m10:40:04.900226 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:40:04.900380 [info ] [MainThread]: 
+[0m10:40:04.900555 [info ] [MainThread]: Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=7
+[0m10:40:04.902730 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 1.5855666, "process_in_blocks": "0", "process_kernel_time": 0.330649, "process_mem_max_rss": "174473216", "process_out_blocks": "0", "process_user_time": 1.884013}
+[0m10:40:04.903025 [debug] [MainThread]: Command `dbt test` succeeded at 10:40:04.902976 after 1.59 seconds
+[0m10:40:04.903243 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1098168d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a54a4c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a549b20>]}
+[0m10:40:04.903435 [debug] [MainThread]: Flushing usage events
+[0m10:40:05.642951 [debug] [MainThread]: An error was encountered while trying to flush usage events

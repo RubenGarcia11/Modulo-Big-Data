@@ -1,0 +1,11 @@
+
+    
+    
+    truncate table "streamflow"."main"."raw_streams";
+    -- dbt seed --
+    
+          COPY "streamflow"."main"."raw_streams" FROM '/Users/ruben/Documents/GitHub/Modulo-Big-Data/EjerciciosCharlasTecnicas/dbtDuckDb/seeds/raw_streams.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  
