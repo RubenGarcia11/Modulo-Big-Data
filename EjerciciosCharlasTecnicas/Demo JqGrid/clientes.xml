@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rows>
+  <page>1</page>
+  <total>1</total>
+  <records>4</records>
+  <row>
+    <id>11</id>
+    <nombre>Elena Soto</nombre>
+    <email>elena.soto@mail.com</email>
+    <ciudad>Málaga</ciudad>
+    <pedidos>7</pedidos>
+    <total>865.4</total>
+  </row>
+  <row>
+    <id>12</id>
+    <nombre>Jorge Díaz</nombre>
+    <email>jorge.diaz@mail.com</email>
+    <ciudad>Sevilla</ciudad>
+    <pedidos>21</pedidos>
+    <total>3890.0</total>
+  </row>
+  <row>
+    <id>13</id>
+    <nombre>Sara León</nombre>
+    <email>sara.leon@mail.com</email>
+    <ciudad>Valencia</ciudad>
+    <pedidos>2</pedidos>
+    <total>95.0</total>
+  </row>
+  <row>
+    <id>14</id>
+    <nombre>Pablo Cano</nombre>
+    <email>pablo.cano@mail.com</email>
+    <ciudad>Bilbao</ciudad>
+    <pedidos>11</pedidos>
+    <total>1495.3</total>
+  </row>
+</rows>

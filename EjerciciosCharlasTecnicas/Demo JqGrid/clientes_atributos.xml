@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rows>
+  <page>1</page>
+  <total>1</total>
+  <records>4</records>
+  <row id="31" nombre="Inés Molina" email="ines.molina@mail.com" ciudad="Zaragoza" pedidos="10" total="1890.0"/>
+  <row id="32" nombre="Tomás Vidal" email="tomas.vidal@mail.com" ciudad="Bilbao" pedidos="4" total="310.75"/>
+  <row id="33" nombre="Clara Rey" email="clara.rey@mail.com" ciudad="Málaga" pedidos="13" total="2540.0"/>
+  <row id="34" nombre="Óscar Gil" email="oscar.gil@mail.com" ciudad="Madrid" pedidos="22" total="5230.9"/>
+</rows>

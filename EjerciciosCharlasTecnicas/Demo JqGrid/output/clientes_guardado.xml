@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<rows>
+  <page>1</page>
+  <total>1</total>
+  <records>17</records>
+  <row>
+    <id>1</id>
+    <nombre>Ana Torres</nombre>
+    <email>ana.torres@mail.com</email>
+    <ciudad>Madrid</ciudad>
+    <pedidos>12</pedidos>
+    <total>1840.5</total>
+  </row>
+  <row>
+    <id>2</id>
+    <nombre>Luis Pérez</nombre>
+    <email>luis.perez@mail.com</email>
+    <ciudad>Sevilla</ciudad>
+    <pedidos>5</pedidos>
+    <total>420</total>
+  </row>
+  <row>
+    <id>3</id>
+    <nombre>Marta Gil</nombre>
+    <email>marta.gil@mail.com</email>
+    <ciudad>Valencia</ciudad>
+    <pedidos>18</pedidos>
+    <total>2975.9</total>
+  </row>
+  <row>
+    <id>5</id>
+    <nombre>Lucía Mora</nombre>
+    <email>lucia.mora@mail.com</email>
+    <ciudad>Madrid</ciudad>
+    <pedidos>9</pedidos>
+    <total>1210</total>
+  </row>
+  <row>
+    <id>6</id>
+    <nombre>Carlos Vega</nombre>
+    <email>carlos.vega@mail.com</email>
+    <ciudad>Zaragoza</ciudad>
+    <pedidos>14</pedidos>
+    <total>2330.75</total>
+  </row>
+  <row>
+    <id>11</id>
+    <nombre>Elena Soto</nombre>
+    <email>elena.soto@mail.com</email>
+    <ciudad>Málaga</ciudad>
+    <pedidos>7</pedidos>
+    <total>865.4</total>
+  </row>
+  <row>
+    <id>12</id>
+    <nombre>Jorge Díaz</nombre>
+    <email>jorge.diaz@mail.com</email>
+    <ciudad>Sevilla</ciudad>
+    <pedidos>21</pedidos>
+    <total>3890</total>
+  </row>
+  <row>
+    <id>14</id>
+    <nombre>Pablo Cano</nombre>
+    <email>pablo.cano@mail.com</email>
+    <ciudad>Bilbao</ciudad>
+    <pedidos>11</pedidos>
+    <total>1495.3</total>
+  </row>
+  <row>
+    <id>21</id>
+    <nombre>Nuria Campos</nombre>
+    <email>nuria.campos@mail.com</email>
+    <ciudad>Madrid</ciudad>
+    <pedidos>8</pedidos>
+    <total>2210</total>
+  </row>
+  <row>
+    <id>22</id>
+    <nombre>Hugo Navarro</nombre>
+    <email>hugo.navarro@mail.com</email>
+    <ciudad>Madrid</ciudad>
+    <pedidos>15</pedidos>
+    <total>3105.5</total>
+  </row>
+  <row>
+    <id>23</id>
+    <nombre>Alba Prieto</nombre>
+    <email>alba.prieto@mail.com</email>
+    <ciudad>Sevilla</ciudad>
+    <pedidos>6</pedidos>
+    <total>740.2</total>
+  </row>
+  <row>
+    <id>24</id>
+    <nombre>Diego Santos</nombre>
+    <email>diego.santos@mail.com</email>
+    <ciudad>Valencia</ciudad>
+    <pedidos>19</pedidos>
+    <total>4120</total>
+  </row>
+  <row>
+    <id>31</id>
+    <nombre>Inés Molina</nombre>
+    <email>ines.molina@mail.com</email>
+    <ciudad>Zaragoza</ciudad>
+    <pedidos>10</pedidos>
+    <total>1890</total>
+  </row>
+  <row>
+    <id>32</id>
+    <nombre>Tomás Vidal</nombre>
+    <email>tomas.vidal@mail.com</email>
+    <ciudad>Bilbao</ciudad>
+    <pedidos>4</pedidos>
+    <total>310.75</total>
+  </row>
+  <row>
+    <id>33</id>
+    <nombre>Clara Rey</nombre>
+    <email>clara.rey@mail.com</email>
+    <ciudad>Málaga</ciudad>
+    <pedidos>13</pedidos>
+    <total>2540</total>
+  </row>
+  <row>
+    <id>34</id>
+    <nombre>Óscar Gil</nombre>
+    <email>oscar.gil@mail.com</email>
+    <ciudad>Madrid</ciudad>
+    <pedidos>22</pedidos>
+    <total>5230.9</total>
+  </row>
+  <row>
+    <id>35</id>
+    <nombre>Marina</nombre>
+    <email>marina.quesada@mail.com</email>
+    <ciudad>Madrid</ciudad>
+    <pedidos>0</pedidos>
+    <total>0</total>
+  </row>
+</rows>

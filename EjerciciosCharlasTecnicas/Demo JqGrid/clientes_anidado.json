@@ -1,0 +1,63 @@
+{
+  "page": 1,
+  "total": 1,
+  "records": 4,
+  "rows": [
+    {
+      "id": 21,
+      "cliente": {
+        "nombre": "Nuria Campos",
+        "email": "nuria.campos@mail.com"
+      },
+      "direccion": {
+        "ciudad": "Madrid"
+      },
+      "resumen": {
+        "pedidos": 8,
+        "total": 2210.0
+      }
+    },
+    {
+      "id": 22,
+      "cliente": {
+        "nombre": "Hugo Navarro",
+        "email": "hugo.navarro@mail.com"
+      },
+      "direccion": {
+        "ciudad": "Madrid"
+      },
+      "resumen": {
+        "pedidos": 15,
+        "total": 3105.5
+      }
+    },
+    {
+      "id": 23,
+      "cliente": {
+        "nombre": "Alba Prieto",
+        "email": "alba.prieto@mail.com"
+      },
+      "direccion": {
+        "ciudad": "Sevilla"
+      },
+      "resumen": {
+        "pedidos": 6,
+        "total": 740.2
+      }
+    },
+    {
+      "id": 24,
+      "cliente": {
+        "nombre": "Diego Santos",
+        "email": "diego.santos@mail.com"
+      },
+      "direccion": {
+        "ciudad": "Valencia"
+      },
+      "resumen": {
+        "pedidos": 19,
+        "total": 4120.0
+      }
+    }
+  ]
+}

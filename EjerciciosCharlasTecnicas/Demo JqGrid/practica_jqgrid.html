@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica jqGrid</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.5/css/ui.jqgrid.min.css">
+<style>
+:root{--hdr:#14213D;--hdrtxt:#FFFFFF;--alt:#EAF4F3;--bg:#FFFFFF;--fs:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#F4F6F8;color:#1b1b1b}
+header{background:#14213D;color:#fff;padding:14px 24px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;opacity:.8}
+.wrap{display:grid;grid-template-columns:340px 1fr;gap:16px;padding:16px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #d9dee3;border-radius:8px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 10px;font-size:15px;color:#0B7A75}
+.panel h3{margin:12px 0 4px;font-size:12px;color:#14213D;text-transform:uppercase;letter-spacing:.04em}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:7px 0}
+label input[type=range]{flex:1}
+label input[type=text],label input[type=number],label select{width:120px;padding:3px}
+label output{width:46px;text-align:right}
+label.chk{justify-content:flex-start}
+label.chk small{color:#667;font-size:11px;margin-left:4px}
+button{background:#0B7A75;color:#fff;border:0;border-radius:5px;padding:8px 13px;font-size:13px;cursor:pointer;margin:4px 4px 0 0}
+button.sec{background:#e3e8ec;color:#14213D}
+button.warn{background:#C0392B}
+button:hover{filter:brightness(1.1)}
+#log{background:#14213D;color:#9FE8DF;font-family:Consolas,monospace;font-size:12.5px;padding:8px 12px;border-radius:6px;margin-bottom:12px;min-height:34px}
+pre{background:#14213D;color:#F6F7F4;padding:12px;border-radius:6px;font-size:12px;overflow:auto;max-height:340px;margin:0}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid #eef1f3;font-size:13.5px}
+ol.steps li:last-child{border:0}
+ol.steps .n{flex:none;width:24px;height:24px;border-radius:50%;background:#d9dee3;color:#14213D;text-align:center;line-height:24px;font-weight:700;font-size:12px}
+ol.steps li.done .n{background:#0B7A75;color:#fff}
+ol.steps li.done span.t{color:#555;text-decoration:line-through}
+ol.steps li.next{background:#FFF4CC;border-radius:6px}
+ol.steps small{display:block;color:#666;font-size:11.5px}
+.cols{display:flex;flex-wrap:wrap;gap:4px 12px}
+.cols label{margin:2px 0;font-size:12.5px}
+.ui-jqgrid,.ui-jqgrid .ui-jqgrid-btable,.ui-jqgrid .ui-jqgrid-htable th{font-size:var(--fs) !important}
+.ui-jqgrid .ui-jqgrid-htable th.ui-th-column,.ui-jqgrid .ui-jqgrid-htable th.ui-th-ltr{background:var(--hdr) !important;color:var(--hdrtxt) !important;background-image:none !important}
+.ui-jqgrid .ui-jqgrid-htable th div,.ui-jqgrid .ui-jqgrid-htable th span{color:var(--hdrtxt) !important}
+.ui-jqgrid tr.jqgrow td{background:var(--bg)}
+.ui-jqgrid tr.jqgrow.ui-priority-secondary td{background:var(--alt) !important}
+.ui-jqgrid .ui-jqgrid-titlebar{background:var(--hdr) !important;color:var(--hdrtxt) !important;background-image:none !important}
+.ui-jqgrid .ui-jqgrid-title{color:var(--hdrtxt) !important}
+.ui-jqgrid tr.footrow td{font-weight:700;background:#f0f3f6 !important}
+.ui-jqgrid tr.jqgroup td{background:#dfeceb !important;font-weight:600}
+#gridbox{overflow:auto;background:#fff;padding:8px;border:1px solid #d9dee3;border-radius:8px}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Práctica guiada de jqGrid</h1>
+<p>Caso práctico: consolidar los clientes de cuatro sistemas de una empresa en una sola tabla jqGrid.</p>
+</header>
+<div class="wrap">
+<aside>
+ <div class="panel">
+  <h2>Pasos del caso</h2>
+  <ol class="steps" id="steps">
+   <li data-s="1"><span class="n">1</span><span><span class="t">Importar el CRM (JSON)</span><small>Botón 1 · clientes.json</small></span></li>
+   <li data-s="2"><span class="n">2</span><span><span class="t">Importar facturación (XML)</span><small>Botón 4 · clientes.xml</small></span></li>
+   <li data-s="3"><span class="n">3</span><span><span class="t">Importar tienda online (JSON anidado)</span><small>Botón 1 · clientes_anidado.json</small></span></li>
+   <li data-s="4"><span class="n">4</span><span><span class="t">Importar partner (XML con atributos)</span><small>Botón 4 · clientes_atributos.xml</small></span></li>
+   <li data-s="5"><span class="n">5</span><span><span class="t">Revisar los datos</span><small>Ordenar una columna o activar filtros</small></span></li>
+   <li data-s="6"><span class="n">6</span><span><span class="t">Alta de un cliente nuevo</span><small>Botón 2 · Añadir entrada</small></span></li>
+   <li data-s="7"><span class="n">7</span><span><span class="t">Baja de clientes inactivos</span><small>Seleccionar y botón 5 · Eliminar</small></span></li>
+   <li data-s="8"><span class="n">8</span><span><span class="t">Preparar el análisis</span><small>Agrupar + Totales + Resaltar > 2000</small></span></li>
+   <li data-s="9"><span class="n">9</span><span><span class="t">Entregar los ficheros</span><small>Guardar JSON, Guardar XML y Exportar CSV</small></span></li>
+  </ol>
+ </div>
+ <div class="panel">
+  <h2>Funciones avanzadas</h2>
+  <label class="chk"><input type="checkbox" id="a_group"> Agrupar por ciudad <small>grouping</small></label>
+  <label class="chk"><input type="checkbox" id="a_sub"> Subgrid de pedidos <small>subGrid</small></label>
+  <label class="chk"><input type="checkbox" id="a_foot"> Fila de totales <small>footerrow</small></label>
+  <label class="chk"><input type="checkbox" id="a_inline"> Edición en línea <small>inlineNav</small></label>
+  <label class="chk"><input type="checkbox" id="a_bars"> Barras en Pedidos <small>cellattr</small></label>
+  <label class="chk"><input type="checkbox" id="a_hi"> Resaltar total mayor que <input type="number" id="a_thr" value="2000" step="100" style="width:80px"></label>
+  <label class="chk"><input type="checkbox" id="a_ops"> Filtros con operadores <small>filterToolbar</small></label>
+  <h3>Columnas visibles</h3>
+  <div class="cols" id="colchk"></div>
+  <h3>Datos</h3>
+  <button id="btnCsv" class="sec">Exportar CSV</button>
+ </div>
+ <div class="panel">
+  <h2>Parámetros de la tabla</h2>
+  <label>Título <input type="text" id="caption" value="Clientes"></label>
+  <label>Ancho <input type="range" id="width" min="500" max="1200" step="10" value="860"><output id="o_width"></output></label>
+  <label>Alto <input type="range" id="height" min="120" max="900" step="10" value="260"><output id="o_height"></output></label>
+  <label>Letra <input type="range" id="fs" min="11" max="22" value="14"><output id="o_fs"></output></label>
+  <label>Color cabecera <input type="color" id="hdr" value="#14213D"></label>
+  <label>Texto cabecera <input type="color" id="hdrtxt" value="#FFFFFF"></label>
+  <label>Fondo filas <input type="color" id="bg" value="#FFFFFF"></label>
+  <label>Filas alternas <input type="color" id="alt" value="#EAF4F3"></label>
+  <label>Filas por página
+   <select id="rowNum"><option>3</option><option selected>5</option><option>10</option><option>20</option></select></label>
+  <label class="chk"><input type="checkbox" id="rownumbers"> rownumbers</label>
+  <label class="chk"><input type="checkbox" id="multiselect"> multiselect</label>
+  <label class="chk"><input type="checkbox" id="altRows" checked> altRows</label>
+  <label class="chk"><input type="checkbox" id="toolbar"> filterToolbar</label>
+ </div>
+</aside>
+<main>
+ <details class="panel" id="caso" open>
+  <summary style="cursor:pointer;font-weight:700;color:#0B7A75;font-size:15px">Caso: Distribuciones Ibérica Norte (empresa ficticia)</summary>
+  <p style="font-size:13px;margin:8px 0 4px"><b>Contexto.</b> Distribuciones Ibérica Norte vende a comercios de seis ciudades. Sus clientes están repartidos en cuatro sistemas que no comparten formato: el CRM exporta JSON plano, el ERP de facturación exporta XML, la tienda online entrega JSON anidado y un partner logístico envía XML con atributos.</p>
+  <p style="font-size:13px;margin:4px 0"><b>Qué pide la dirección comercial.</b> Una tabla única de clientes con sus pedidos y facturación del año, para decidir a qué ciudades dar prioridad: clientes agrupados por ciudad con totales, los clientes de más de 2.000 € resaltados, un cliente nuevo dado de alta y los inactivos (3 pedidos o menos) dados de baja.</p>
+  <p style="font-size:13px;margin:4px 0"><b>Entrega final.</b> La tabla consolidada y tres ficheros: JSON para la API interna, XML para contabilidad y CSV para finanzas.</p>
+ </details>
+ <div id="log">Tabla vacía. Paso 1: pulsa "1 · Importar JSON" y elige clientes.json (el CRM de la empresa).</div>
+ <div class="panel" style="padding:8px 12px">
+  <button id="btnJson">1 · Importar JSON</button>
+  <button id="btnAdd" class="sec">2 · Añadir entrada</button>
+  <button id="btnSave" class="sec">3 · Guardar JSON</button>
+  <button id="btnXml">4 · Importar XML</button>
+  <button id="btnDel" class="warn">5 · Eliminar entrada</button>
+  <button id="btnEdit" class="sec">Editar entrada</button>
+  <button id="btnSaveXml" class="sec">Guardar XML</button>
+  <button id="btnClear" class="sec">Vaciar tabla</button>
+  <input type="file" id="fileJson" accept=".json,application/json">
+  <input type="file" id="fileXml" accept=".xml,text/xml,application/xml">
+ </div>
+ <div id="gridbox"></div>
+ <div class="panel" style="margin-top:14px"><h2>Configuración jqGrid que se está usando</h2><pre id="code"></pre></div>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.15.5/js/jquery.jqgrid.min.js"></script>
+<script>
+var adv = {group:false, sub:false, foot:false, inline:false, bars:false, hi:false, thr:2000, ops:false};
+var hiddenCols = {};
+var COLS = ["id","nombre","email","ciudad","pedidos","total","medio"];
+
+function maxPedidos(){
+  var d = $grid ? ($grid.jqGrid("getGridParam", "data") || []) : [], m = 1;
+  d.forEach(function(r){ if(+r.pedidos > m) m = +r.pedidos; });
+  return m;
+}
+function genCols(){
+  var c = [
+  {name:"id", label:"ID", width:50, sorttype:"int", key:true, align:"center", editable:true, editrules:{required:true, integer:true}},
+  {name:"nombre", label:"Nombre", width:150, editable:true, editrules:{required:true}},
+  {name:"email", label:"Email", width:210, editable:true, editrules:{email:true}},
+  {name:"ciudad", label:"Ciudad", width:100, editable:true, edittype:"select",
+     editoptions:{value:"Madrid:Madrid;Sevilla:Sevilla;Valencia:Valencia;Bilbao:Bilbao;Zaragoza:Zaragoza;Málaga:Málaga"}},
+  {name:"pedidos", label:"Pedidos", width:80, align:"right", sorttype:"int", editable:true, editrules:{integer:true},
+     summaryType:"sum", summaryTpl:"{0}",
+     cellattr:function(rid, val, raw){
+       raw = raw || {}; if(!adv.bars) return "";
+       var pct = Math.round(100 * (+raw.pedidos || 0) / maxPedidos());
+       return ' style="background:linear-gradient(90deg,#9FD8D3 ' + pct + '%,transparent ' + pct + '%)"';
+     }},
+  {name:"total", label:"Total (€)", width:90, align:"right", sorttype:"number", formatter:"number",
+     formatoptions:{decimalPlaces:2, thousandsSeparator:"", decimalSeparator:"."}, editable:true, editrules:{number:true},
+     summaryType:"sum", summaryTpl:"{0}",
+     cellattr:function(rid, val, raw){
+       raw = raw || {}; if(adv.hi && (+raw.total || 0) > adv.thr) return ' style="background:#FFE08A;font-weight:700;color:#8A4B00"';
+       return "";
+     }},
+  {name:"medio", label:"Ticket medio", width:90, align:"right", sortable:false, editable:false,
+     formatter:function(v, o, row){ row = row || {}; var p = +row.pedidos, t = +row.total; return p > 0 ? (t / p).toFixed(2) : "-"; }}
+  ];
+  c.forEach(function(x){ if(hiddenCols[x.name]) x.hidden = true; });
+  return c;
+}
+var jsonReader = {root:"rows", page:"page", total:"total", records:"records", repeatitems:false};
+var xmlReader  = {root:"rows", row:"row", page:"rows>page", total:"rows>total", records:"rows>records", repeatitems:false};
+
+// mapas para formatos anidados (JSON) y con atributos (XML)
+var jsonMaps = {nombre:"cliente.nombre", email:"cliente.email", ciudad:"direccion.ciudad", pedidos:"resumen.pedidos", total:"resumen.total"};
+var xmlAttrs = ["nombre","email","ciudad","pedidos","total"];
+function setMapping(kind){
+  ["nombre","email","ciudad","pedidos","total","id"].forEach(function(n){
+    var p = $grid.jqGrid("getColProp", n); if(!p) return;
+    delete p.jsonmap; delete p.xmlmap;
+    if(kind === "json-anidado" && jsonMaps[n]) p.jsonmap = jsonMaps[n];
+    if(kind === "xml-atributos"){ p.xmlmap = (function(k){ return function(row){ return row.getAttribute(k); }; })(n); }
+  });
+}
+
+var $grid = null, pendingPrev = null, lastImport = "";
+var done = {};
+function ctl(id){ return document.getElementById(id); }
+function log(m){ ctl("log").textContent = m; }
+
+function tick(n){
+  if(n) done[n] = true;
+  var next = 0;
+  [1,2,3,4,5,6,7,8,9].forEach(function(i){ if(!done[i] && !next) next = i; });
+  [].forEach.call(document.querySelectorAll("#steps li"), function(li){
+    var s = +li.getAttribute("data-s");
+    li.className = done[s] ? "done" : (s === next ? "next" : "");
+  });
+}
+
+var exp = {};
+function exported(k){ exp[k] = true; if(exp.json && exp.xml && exp.csv) tick(9); }
+function applyCss(){
+  var r = document.documentElement.style;
+  r.setProperty("--hdr", ctl("hdr").value); r.setProperty("--hdrtxt", ctl("hdrtxt").value);
+  r.setProperty("--bg", ctl("bg").value); r.setProperty("--alt", ctl("alt").value);
+  r.setProperty("--fs", ctl("fs").value + "px");
+  ctl("o_width").textContent = ctl("width").value; ctl("o_height").textContent = ctl("height").value; ctl("o_fs").textContent = ctl("fs").value;
+}
+function readAdv(){
+  adv.group = ctl("a_group").checked; adv.sub = ctl("a_sub").checked; adv.foot = ctl("a_foot").checked;
+  adv.inline = ctl("a_inline").checked; adv.bars = ctl("a_bars").checked; adv.hi = ctl("a_hi").checked;
+  adv.thr = +ctl("a_thr").value || 0; adv.ops = ctl("a_ops").checked;
+}
+
+function rows(){
+  var d = $grid ? $grid.jqGrid("getGridParam", "data") : [];
+  return (d || []).map(function(r){ return {id:+r.id, nombre:r.nombre, email:r.email, ciudad:r.ciudad, pedidos:+r.pedidos, total:+r.total}; });
+}
+function nextId(){ var m = 0; rows().forEach(function(r){ if(r.id > m) m = r.id; }); return m + 1; }
+
+function updateFooter(){
+  if(!adv.foot || !$grid) return;
+  var r = rows(), sp = 0, st = 0;
+  r.forEach(function(x){ sp += x.pedidos || 0; st += x.total || 0; });
+  try{ $grid.jqGrid("footerData", "set", {id:"", nombre:"TOTAL (" + r.length + " clientes)", pedidos:sp, total:st.toFixed(2), medio: sp ? (st / sp).toFixed(2) : "-"}); }catch(e){}
+}
+
+function formOpts(isNew){
+  return {
+    closeAfterEdit:true, closeAfterAdd:true, reloadAfterSubmit:false, addedrow:"last", width:420, recreateForm:true,
+    beforeShowForm:function(f){
+      var id = f.find("#id");
+      if(isNew){ id.prop("readonly", false).val(nextId()); } else { id.prop("readonly", true); }
+    },
+    afterSubmit:function(){
+      if(isNew){
+        var wanted = String($("#id").val() || nextId());
+        setTimeout(function(){
+          var d = $grid.jqGrid("getGridParam", "data");
+          d.forEach(function(r){ if(String(r.id) === "_empty" || String(r.id).indexOf("jqg") === 0){ r.id = wanted; r._id_ = wanted; } });
+          $grid.trigger("reloadGrid");
+        }, 50);
+        tick(6); log("Entrada añadida (ID " + wanted + ").");
+      } else { log("Entrada modificada."); setTimeout(function(){ $grid.trigger("reloadGrid"); }, 50); }
+      return [true, ""];
+    }
+  };
+}
+function delOpts(){
+  return { reloadAfterSubmit:false, afterSubmit:function(){ tick(7); log("Entrada eliminada."); setTimeout(function(){ $grid.trigger("reloadGrid"); }, 50); return [true, ""]; } };
+}
+
+function codeText(o){
+  var L = [
+  '$("#grid").jqGrid({',
+  '  datatype: "local",   // al importar: "jsonstring" o "xmlstring"',
+  '  colModel: [ id, nombre, email, ciudad, pedidos, total, medio ],',
+  '  jsonReader: { root:"rows", page:"page", total:"total", records:"records", repeatitems:false },',
+  '  xmlReader:  { root:"rows", row:"row", page:"rows>page", total:"rows>total",',
+  '                records:"rows>records", repeatitems:false },',
+  '  loadonce: true,  editurl: "clientArray",',
+  '  caption: "'+o.caption+'",',
+  '  width: '+o.width+',  height: '+o.height+',  rowNum: '+o.rowNum+',',
+  '  rownumbers: '+o.rownumbers+',  multiselect: '+o.multiselect+',  altRows: '+o.altRows+','];
+  if(adv.group) L.push('  grouping: true,',
+    '  groupingView: { groupField:["ciudad"], groupSummary:[true],',
+    '                  groupText:["<b>{0}</b> ({1} clientes)"] },');
+  if(adv.sub) L.push('  subGrid: true,',
+    '  subGridRowExpanded: function(subgridId, rowId){ /* otro jqGrid dentro */ },');
+  if(adv.foot) L.push('  footerrow: true,   // y footerData("set", {...}) con las sumas');
+  if(adv.bars) L.push('  // columna pedidos: cellattr -> barra de fondo proporcional');
+  if(adv.hi) L.push('  // columna total: cellattr -> resalta si total > '+adv.thr);
+  L.push('  pager: "#pager"','});');
+  L.push(o.toolbar ? '$("#grid").jqGrid("filterToolbar", { searchOperators:'+adv.ops+' });' : '// filterToolbar desactivado');
+  L.push('$("#grid").jqGrid("navGrid", "#pager", {add:true, edit:true, del:true, search:true},',
+         '    {}, {}, {}, { multipleSearch:true, multipleGroup:true });');
+  if(adv.inline) L.push('$("#grid").jqGrid("inlineNav", "#pager", {edit:true, add:false});');
+  L.push('','// Importar (setGridParam + reloadGrid):',
+  '$("#grid").jqGrid("setGridParam", { datatype:"jsonstring", datastr:texto })',
+  '          .trigger("reloadGrid");',
+  '// Formatos anidados / atributos: jsonmap y xmlmap por columna',
+  '//   jsonmap: "cliente.nombre"   xmlmap: function(row){ return row.getAttribute("nombre"); }');
+  return L.join("\n");
+}
+
+function build(data){
+  readAdv();
+  if(adv.group && adv.foot && adv.hi) tick(8);
+  var o = {caption:ctl("caption").value, width:+ctl("width").value, height:+ctl("height").value, rowNum:+ctl("rowNum").value,
+    rownumbers:ctl("rownumbers").checked, multiselect:ctl("multiselect").checked, altRows:ctl("altRows").checked, toolbar:ctl("toolbar").checked};
+  if($grid){ try{ $grid.jqGrid("GridUnload"); }catch(e){} }
+  ctl("gridbox").innerHTML = '<table id="grid"></table><div id="pager"></div>';
+  $grid = $("#grid");
+  var g = {
+    datatype:"local", data:data || [], colModel:genCols(), jsonReader:jsonReader, xmlReader:xmlReader,
+    pager:"#pager", sortname:"id", viewrecords:true, loadonce:true, editurl:"clientArray",
+    emptyrecords:"Tabla vacía: importa un archivo", caption:o.caption, width:o.width, height:o.height,
+    rowNum:o.rowNum, rowList:[3,5,10,20], rownumbers:o.rownumbers, multiselect:o.multiselect,
+    altRows:o.altRows, altclass:"ui-priority-secondary", shrinkToFit:true,
+    ondblClickRow:function(id){ if(!adv.inline) $grid.jqGrid("editGridRow", id, formOpts(false)); },
+    onSortCol:function(){ tick(5); },
+    gridComplete:function(){ updateFooter(); },
+    loadComplete:function(){
+      if(!pendingPrev) return;
+      var prev = pendingPrev; pendingPrev = null;
+      var cur = JSON.parse(JSON.stringify($grid.jqGrid("getGridParam", "data") || []));
+      var have = {}; cur.forEach(function(r){ have[r.id] = true; });
+      var kept = 0;
+      prev.forEach(function(r){ if(!have[r.id]){ cur.push(r); kept++; } });
+      cur.sort(function(a,b){ return a.id - b.id; });
+      setMapping("plano");
+      setTimeout(function(){ $grid.jqGrid("setGridParam", {datatype:"local", data:cur}).trigger("reloadGrid"); }, 0);
+      log(lastImport + " Total en la tabla: " + cur.length + " (se conservan " + kept + " de antes).");
+    }
+  };
+  if(adv.group){
+    g.grouping = true;
+    g.groupingView = {groupField:["ciudad"], groupColumnShow:[true], groupText:["<b>{0}</b> ({1} clientes)"], groupSummary:[true], groupCollapse:false};
+  }
+  if(adv.foot){ g.footerrow = true; }
+  if(adv.sub && !adv.group){
+    g.subGrid = true;
+    g.subGridRowExpanded = function(sgid, rid){
+      var r = $grid.jqGrid("getLocalRow", rid) || {};
+      var n = Math.min(+r.pedidos || 0, 6), avg = (+r.total || 0) / Math.max(+r.pedidos || 1, 1), data = [];
+      var estados = ["Entregado", "En camino", "Pendiente"];
+      for(var i = 1; i <= n; i++){
+        var f = new Date(2026, 0, 1 + ((+rid || 0) * 7 + i * 13) % 300);
+        data.push({n:i, fecha:f.toISOString().slice(0, 10), estado:estados[(i + (+rid || 0)) % 3], importe:+(avg * (0.8 + 0.1 * (i % 5))).toFixed(2)});
+      }
+      var tid = sgid + "_t";
+      $("#" + sgid).html('<table id="' + tid + '"></table>');
+      $("#" + tid).jqGrid({datatype:"local", data:data, height:"auto", rowNum:6, caption:"Pedidos simulados de " + (r.nombre || ""),
+        colModel:[{name:"n", label:"Nº", width:40, key:true}, {name:"fecha", label:"Fecha", width:100},
+                  {name:"estado", label:"Estado", width:100}, {name:"importe", label:"Importe (€)", width:100, align:"right", formatter:"number", formatoptions:{decimalPlaces:2, thousandsSeparator:""}}]});
+    };
+  }
+  $grid.jqGrid(g);
+  $grid.jqGrid("navGrid", "#pager", {add:true, edit:true, del:true, search:true, refresh:false},
+    formOpts(false), formOpts(true), delOpts(), {multipleSearch:true, multipleGroup:true, closeAfterSearch:true});
+  if(adv.inline){
+    $grid.jqGrid("inlineNav", "#pager", {edit:true, add:false, save:true, cancel:true,
+      editParams:{keys:true, url:"clientArray", oneditfunc:function(id){ $("#" + id + "_id").prop("readonly", true); },
+        aftersavefunc:function(){ log("Fila guardada en línea."); setTimeout(function(){ $grid.trigger("reloadGrid"); }, 50); }}});
+  }
+  if(o.toolbar && data && data.length){ tick(5); }
+  if(o.toolbar) $grid.jqGrid("filterToolbar", {searchOperators:adv.ops, defaultSearch:"cn"});
+  ctl("code").textContent = codeText(o);
+  window.grid = $grid;
+}
+
+function buildColChecks(){
+  var names = {id:"ID", nombre:"Nombre", email:"Email", ciudad:"Ciudad", pedidos:"Pedidos", total:"Total", medio:"Ticket medio"};
+  ctl("colchk").innerHTML = COLS.map(function(c){
+    return '<label class="chk"><input type="checkbox" data-c="' + c + '" checked> ' + names[c] + '</label>';
+  }).join("");
+  [].forEach.call(document.querySelectorAll("#colchk input"), function(cb){
+    cb.onchange = function(){
+      var c = cb.getAttribute("data-c");
+      if(cb.checked){ delete hiddenCols[c]; $grid.jqGrid("showCol", c); } else { hiddenCols[c] = true; $grid.jqGrid("hideCol", c); }
+      log("Columna " + c + (cb.checked ? " mostrada" : " oculta") + " (showCol / hideCol).");
+    };
+  });
+}
+
+function rebuild(){ build(JSON.parse(JSON.stringify($grid.jqGrid("getGridParam", "data") || []))); log("Parámetros aplicados. Los datos se conservan."); }
+
+function importText(type, text, name){
+  var n, kind = "plano";
+  if(type === "json"){
+    var d; try{ d = JSON.parse(text); }catch(e){ log("JSON no válido: " + e.message); return; }
+    if(!d.rows){ log('El JSON debe tener la clave "rows".'); return; }
+    n = d.rows.length;
+    if(n && d.rows[0].cliente) kind = "json-anidado";
+  } else {
+    var doc = new DOMParser().parseFromString(text, "application/xml");
+    if(doc.getElementsByTagName("parsererror").length){ log("XML no válido. Revisa las etiquetas de cierre."); return; }
+    var rs = doc.getElementsByTagName("row"); n = rs.length;
+    if(n && rs[0].hasAttribute("nombre")) kind = "xml-atributos";
+  }
+  pendingPrev = JSON.parse(JSON.stringify($grid.jqGrid("getGridParam", "data") || []));
+  var extra = kind === "plano" ? "" : (kind === "json-anidado" ? " Formato anidado detectado: se usa jsonmap (cliente.nombre, direccion.ciudad...)." : " Formato con atributos detectado: se usa xmlmap con getAttribute.");
+  lastImport = "Importado " + name + " (" + n + " filas) con datatype " + type + "string + " + type + "Reader." + extra;
+  setMapping(kind);
+  $grid.jqGrid("setGridParam", {datatype:type + "string", datastr:text, loadonce:true}).trigger("reloadGrid");
+  tick({"plano-json":1,"plano-xml":2,"json-anidado":3,"xml-atributos":4}[(kind === "plano" ? "plano-" + type : kind)]);
+}
+
+function readFile(inputId, type){
+  var inp = ctl(inputId);
+  inp.value = "";
+  inp.onchange = function(e){
+    var f = e.target.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){ importText(type, rd.result.replace(/^﻿/, ""), f.name); };
+    rd.readAsText(f, "UTF-8");
+  };
+  inp.click();
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function download(name, text, mime){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + text], {type:mime}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function asJson(){ var r = rows(); return JSON.stringify({page:1, total:1, records:r.length, rows:r}, null, 2); }
+function asXml(){
+  var r = rows(), x = ['<?xml version="1.0" encoding="UTF-8"?>','<rows>','  <page>1</page>','  <total>1</total>','  <records>'+r.length+'</records>'];
+  r.forEach(function(o){ x.push("  <row>"); ["id","nombre","email","ciudad","pedidos","total"].forEach(function(k){ x.push("    <"+k+">"+esc(o[k])+"</"+k+">"); }); x.push("  </row>"); });
+  x.push("</rows>"); return x.join("\n");
+}
+function asCsv(){
+  var r = rows(), k = ["id","nombre","email","ciudad","pedidos","total"];
+  return [k.join(";")].concat(r.map(function(o){ return k.map(function(c){ return '"' + String(o[c]).replace(/"/g, '""') + '"'; }).join(";"); })).join("\n");
+}
+
+ctl("btnJson").onclick = function(){ readFile("fileJson", "json"); };
+ctl("btnXml").onclick = function(){ readFile("fileXml", "xml"); };
+ctl("btnAdd").onclick = function(){ $grid.jqGrid("editGridRow", "new", formOpts(true)); };
+ctl("btnEdit").onclick = function(){
+  var id = $grid.jqGrid("getGridParam", "selrow");
+  if(!id){ log("Selecciona primero una fila."); return; }
+  $grid.jqGrid("editGridRow", id, formOpts(false));
+};
+ctl("btnSave").onclick = function(){
+  if(!rows().length){ log("No hay datos que guardar."); return; }
+  download("clientes_guardado.json", asJson(), "application/json"); exported("json");
+  log("Guardado clientes_guardado.json (" + rows().length + " filas) en tu carpeta de descargas.");
+};
+ctl("btnSaveXml").onclick = function(){
+  if(!rows().length){ log("No hay datos que guardar."); return; }
+  download("clientes_guardado.xml", asXml(), "application/xml"); exported("xml");
+  log("Guardado clientes_guardado.xml (" + rows().length + " filas).");
+};
+ctl("btnCsv").onclick = function(){
+  if(!rows().length){ log("No hay datos que exportar."); return; }
+  download("clientes.csv", asCsv(), "text/csv"); exported("csv"); log("Exportado clientes.csv (" + rows().length + " filas).");
+};
+ctl("btnDel").onclick = function(){
+  var ids = $grid.jqGrid("getGridParam", "multiselect") ? $grid.jqGrid("getGridParam", "selarrrow").slice() : [];
+  var one = $grid.jqGrid("getGridParam", "selrow");
+  if(!ids.length && one) ids = [one];
+  if(!ids.length){ log("Selecciona primero una fila (clic sobre ella)."); return; }
+  ids.forEach(function(id){ $grid.jqGrid("delRowData", id); });
+  $grid.trigger("reloadGrid"); tick(7);
+  log("Eliminadas " + ids.length + " entrada(s). Quedan " + rows().length + ".");
+};
+ctl("btnClear").onclick = function(){ done = {}; exp = {}; build([]); tick(0); log("Tabla vaciada."); };
+
+["hdr","hdrtxt","bg","alt","fs"].forEach(function(id){ ctl(id).oninput = applyCss; });
+var timer;
+function later(){ applyCss(); clearTimeout(timer); timer = setTimeout(rebuild, 180); }
+["caption","width","height","rowNum","rownumbers","multiselect","altRows","toolbar","a_group","a_sub","a_foot","a_inline","a_bars","a_hi","a_thr","a_ops"].forEach(function(id){
+  ["input","change"].forEach(function(ev){
+    ctl(id).addEventListener(ev, function(){
+      if(id === "a_group" && ctl("a_group").checked) ctl("a_sub").checked = false;
+      if(id === "a_sub" && ctl("a_sub").checked) ctl("a_group").checked = false;
+      later();
+    });
+  });
+});
+
+applyCss(); buildColChecks(); build([]); tick(0);
+</script>
+</body>
+</html>

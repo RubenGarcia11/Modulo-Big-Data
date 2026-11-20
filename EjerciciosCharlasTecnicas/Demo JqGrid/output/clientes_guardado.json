@@ -1,0 +1,143 @@
+﻿{
+  "page": 1,
+  "total": 1,
+  "records": 17,
+  "rows": [
+    {
+      "id": 1,
+      "nombre": "Ana Torres",
+      "email": "ana.torres@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 12,
+      "total": 1840.5
+    },
+    {
+      "id": 2,
+      "nombre": "Luis Pérez",
+      "email": "luis.perez@mail.com",
+      "ciudad": "Sevilla",
+      "pedidos": 5,
+      "total": 420
+    },
+    {
+      "id": 3,
+      "nombre": "Marta Gil",
+      "email": "marta.gil@mail.com",
+      "ciudad": "Valencia",
+      "pedidos": 18,
+      "total": 2975.9
+    },
+    {
+      "id": 5,
+      "nombre": "Lucía Mora",
+      "email": "lucia.mora@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 9,
+      "total": 1210
+    },
+    {
+      "id": 6,
+      "nombre": "Carlos Vega",
+      "email": "carlos.vega@mail.com",
+      "ciudad": "Zaragoza",
+      "pedidos": 14,
+      "total": 2330.75
+    },
+    {
+      "id": 11,
+      "nombre": "Elena Soto",
+      "email": "elena.soto@mail.com",
+      "ciudad": "Málaga",
+      "pedidos": 7,
+      "total": 865.4
+    },
+    {
+      "id": 12,
+      "nombre": "Jorge Díaz",
+      "email": "jorge.diaz@mail.com",
+      "ciudad": "Sevilla",
+      "pedidos": 21,
+      "total": 3890
+    },
+    {
+      "id": 14,
+      "nombre": "Pablo Cano",
+      "email": "pablo.cano@mail.com",
+      "ciudad": "Bilbao",
+      "pedidos": 11,
+      "total": 1495.3
+    },
+    {
+      "id": 21,
+      "nombre": "Nuria Campos",
+      "email": "nuria.campos@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 8,
+      "total": 2210
+    },
+    {
+      "id": 22,
+      "nombre": "Hugo Navarro",
+      "email": "hugo.navarro@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 15,
+      "total": 3105.5
+    },
+    {
+      "id": 23,
+      "nombre": "Alba Prieto",
+      "email": "alba.prieto@mail.com",
+      "ciudad": "Sevilla",
+      "pedidos": 6,
+      "total": 740.2
+    },
+    {
+      "id": 24,
+      "nombre": "Diego Santos",
+      "email": "diego.santos@mail.com",
+      "ciudad": "Valencia",
+      "pedidos": 19,
+      "total": 4120
+    },
+    {
+      "id": 31,
+      "nombre": "Inés Molina",
+      "email": "ines.molina@mail.com",
+      "ciudad": "Zaragoza",
+      "pedidos": 10,
+      "total": 1890
+    },
+    {
+      "id": 32,
+      "nombre": "Tomás Vidal",
+      "email": "tomas.vidal@mail.com",
+      "ciudad": "Bilbao",
+      "pedidos": 4,
+      "total": 310.75
+    },
+    {
+      "id": 33,
+      "nombre": "Clara Rey",
+      "email": "clara.rey@mail.com",
+      "ciudad": "Málaga",
+      "pedidos": 13,
+      "total": 2540
+    },
+    {
+      "id": 34,
+      "nombre": "Óscar Gil",
+      "email": "oscar.gil@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 22,
+      "total": 5230.9
+    },
+    {
+      "id": 35,
+      "nombre": "Marina",
+      "email": "marina.quesada@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 0,
+      "total": 0
+    }
+  ]
+}

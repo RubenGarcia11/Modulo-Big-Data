@@ -1,0 +1,55 @@
+{
+  "page": 1,
+  "total": 1,
+  "records": 6,
+  "rows": [
+    {
+      "id": 1,
+      "nombre": "Ana Torres",
+      "email": "ana.torres@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 12,
+      "total": 1840.5
+    },
+    {
+      "id": 2,
+      "nombre": "Luis Pérez",
+      "email": "luis.perez@mail.com",
+      "ciudad": "Sevilla",
+      "pedidos": 5,
+      "total": 420.0
+    },
+    {
+      "id": 3,
+      "nombre": "Marta Gil",
+      "email": "marta.gil@mail.com",
+      "ciudad": "Valencia",
+      "pedidos": 18,
+      "total": 2975.9
+    },
+    {
+      "id": 4,
+      "nombre": "Pedro Ruiz",
+      "email": "pedro.ruiz@mail.com",
+      "ciudad": "Bilbao",
+      "pedidos": 3,
+      "total": 150.25
+    },
+    {
+      "id": 5,
+      "nombre": "Lucía Mora",
+      "email": "lucia.mora@mail.com",
+      "ciudad": "Madrid",
+      "pedidos": 9,
+      "total": 1210.0
+    },
+    {
+      "id": 6,
+      "nombre": "Carlos Vega",
+      "email": "carlos.vega@mail.com",
+      "ciudad": "Zaragoza",
+      "pedidos": 14,
+      "total": 2330.75
+    }
+  ]
+}
