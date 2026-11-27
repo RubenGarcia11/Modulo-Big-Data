@@ -1,0 +1,1 @@
+SELECT * FROM mart_clientes.Cliente_360;

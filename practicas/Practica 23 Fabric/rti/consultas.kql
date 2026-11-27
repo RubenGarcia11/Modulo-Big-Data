@@ -1,0 +1,76 @@
+// ===== 1. Primera version: tabla VentasRT (NetAmount de tipo long) =====
+
+// Consulta de comprobacion
+VentasRT
+| where todatetime(EventTime) > ago(30m)
+| summarize Ventas = sum(todouble(NetAmount)), Pedidos = dcount(OrderNumber)
+    by bin(todatetime(EventTime), 1m), StoreCode
+| render timechart
+
+// RTD_Ventas - tile "Ventas por minuto" (_startTime / _endTime los pone el panel;
+// se excluye el minuto abierto). Es tambien la consulta que vigila la alerta.
+VentasRT
+| where todatetime(EventTime) between (_startTime .. _endTime)
+| where todatetime(EventTime) < bin(now(), 1m)
+| summarize Ventas = sum(todouble(NetAmount)) by Minuto = bin(todatetime(EventTime), 1m)
+| render timechart
+
+// RTD_Ventas - tile "Top productos (ultimos 15 min)"
+VentasRT
+| where todatetime(EventTime) > ago(15m)
+| summarize Ventas = sum(todouble(NetAmount)) by ProductCode
+| top 5 by Ventas desc
+| render columnchart
+
+// RTD_Ventas - tile "Ventas por tienda"
+VentasRT
+| summarize Ventas = sum(todouble(NetAmount)) by StoreCode
+| order by StoreCode asc
+| render barchart
+
+// Diagnostico del error de NetAmount
+VentasRT
+| summarize Total = count(), SinImporte = countif(isnull(NetAmount)) by ProductCode
+| order by ProductCode asc
+
+// ===== 2. Datos sucios: aterrizaje todo en texto y limpieza en KQL =====
+// Segundo destino de ES_Ventas -> VentasRT_Raw (ejecutar cada bloque por separado)
+
+.create table VentasRT_Raw (OrderNumber:string, EventTime:string, ProductCode:string, StoreCode:string, CustomerCode:string, Quantity:string, NetAmount:string)
+
+// Al crear el destino, Eventstream no cargo EventTime, Quantity ni NetAmount en las
+// columnas de texto: anadio columnas con tipo (EventTime_1 datetime, Quantity_1 int,
+// NetAmount_1 real). La funcion lee esas. Lo que no pudo convertirse llega vacio y se
+// rechaza; el texto original no se puede recuperar.
+.create-or-alter function VentasRT_Marcado() {
+    VentasRT_Raw
+    | extend Pedido = toupper(trim(@'\s+', OrderNumber)),
+             Producto = toupper(trim(@'\s+', ProductCode)),
+             Tienda = toupper(trim(@'\s+', StoreCode)),
+             Cliente = toupper(trim(@'\s+', CustomerCode)),
+             EventoEn = EventTime_1,
+             Unidades = Quantity_1,
+             Importe = NetAmount_1
+    | extend Motivo = case(isempty(Pedido), 'sin pedido',
+             isnull(EventoEn), 'fecha no valida',
+             Producto !in ('P001','P002','P003','P004','P005','P006','P007','P008'), 'producto no valido',
+             Tienda !in ('S01','S02','S03'), 'tienda no valida',
+             Cliente !in ('C001','C002','C003','C004','C005','C006'), 'cliente no valido',
+             isnull(Unidades) or Unidades <= 0, 'cantidad no valida',
+             isnull(Importe) or Importe <= 0, 'importe no valido',
+             'OK')
+}
+
+.create-or-alter function VentasRT_Limpias() {
+    VentasRT_Marcado()
+    | where Motivo == 'OK'
+    | summarize take_any(EventoEn, Producto, Tienda, Cliente, Unidades, Importe) by Pedido
+}
+
+.create-or-alter function VentasRT_Calidad() {
+    union
+    (VentasRT_Marcado() | where Motivo != 'OK' | summarize Filas = count() by Resultado = strcat('rechazada: ', Motivo)),
+    (print Resultado = 'duplicado eliminado', Filas = toscalar(VentasRT_Marcado() | where Motivo == 'OK' | count) - toscalar(VentasRT_Limpias() | count)),
+    (print Resultado = 'fila limpia', Filas = toscalar(VentasRT_Limpias() | count)),
+    (print Resultado = 'total recibido', Filas = toscalar(VentasRT_Raw | count))
+}
