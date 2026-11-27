@@ -1,0 +1,25 @@
+// Consulta de comprobacion (EH_Ventas, tabla VentasRT)
+VentasRT
+| where todatetime(EventTime) > ago(30m)
+| summarize Ventas = sum(todouble(NetAmount)), Pedidos = dcount(OrderNumber)
+    by bin(todatetime(EventTime), 1m), StoreCode
+| render timechart
+
+// RTD_Ventas - tile "Ventas por minuto"
+VentasRT
+| where todatetime(EventTime) > ago(30m)
+| summarize Ventas = sum(todouble(NetAmount)) by Minuto = bin(todatetime(EventTime), 1m)
+| render timechart
+
+// RTD_Ventas - tile "Top productos (ultimos 15 min)"
+VentasRT
+| where todatetime(EventTime) > ago(15m)
+| summarize Ventas = sum(todouble(NetAmount)) by ProductCode
+| top 5 by Ventas desc
+| render columnchart
+
+// RTD_Ventas - tile "Ventas por tienda"
+VentasRT
+| summarize Ventas = sum(todouble(NetAmount)) by StoreCode
+| order by StoreCode asc
+| render barchart
