@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mini-SCADA · Edificio inteligente</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0e1621; --card:#16212f; --line:#243447; --txt:#e6edf5; --mut:#8aa0b6;
+          --ok:#3ddc97; --warn:#ffb020; --crit:#ff5c5c; --acc:#4cc2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:24px; align-items:center; padding:14px 22px; border-bottom:1px solid var(--line); background:#0b121b; }
+  header h1 { font-size:18px; margin:0; letter-spacing:.3px; }
+  .kpi { display:flex; flex-direction:column; }
+  .kpi span { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.8px; }
+  .kpi b { font-size:22px; font-variant-numeric:tabular-nums; }
+  .sp { flex:1; }
+  main { padding:18px 22px; display:grid; grid-template-columns: 1fr 340px; gap:18px; }
+  @media (max-width:1000px){ main { grid-template-columns:1fr; } }
+  .zonas { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card h2 { margin:0 0 10px; font-size:16px; display:flex; justify-content:space-between; align-items:center; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
+  .m span { display:block; color:var(--mut); font-size:11px; text-transform:uppercase; }
+  .m b { font-size:20px; font-variant-numeric:tabular-nums; }
+  .warn { color:var(--warn); } .crit { color:var(--crit); } .ok { color:var(--ok); }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+  .chip { padding:3px 10px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--mut); }
+  .chip.on { color:#06121f; background:var(--acc); border-color:var(--acc); font-weight:600; }
+  .chip.bad { color:#fff; background:var(--crit); border-color:var(--crit); font-weight:600; }
+  canvas { width:100%; height:60px; display:block; margin-top:4px; }
+  .lbl { color:var(--mut); font-size:11px; margin-top:6px; }
+  button { background:#1d2c3f; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:5px 10px; cursor:pointer; font-size:12px; }
+  button:hover { border-color:var(--acc); }
+  button.act { background:var(--acc); color:#06121f; border-color:var(--acc); font-weight:600; }
+  aside .card { margin-bottom:16px; }
+  .alarm { padding:8px 10px; border-radius:8px; margin-bottom:6px; font-size:13px; border-left:4px solid; background:#101a27; }
+  .alarm.aviso { border-color:var(--warn); } .alarm.crítica { border-color:var(--crit); }
+  .alarm small { color:var(--mut); display:block; }
+  .none { color:var(--ok); font-size:13px; }
+  .tools { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  select { background:#1d2c3f; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏢 Mini-SCADA · Edificio inteligente</h1>
+  <div class="kpi"><span>Hora simulada</span><b id="ts">--</b></div>
+  <div class="kpi"><span>T. exterior</span><b id="text">--</b></div>
+  <div class="kpi"><span>Potencia total</span><b id="ptot">--</b></div>
+  <div class="kpi"><span>Energía acumulada</span><b id="ekwh">--</b></div>
+  <div class="sp"></div>
+  <div class="kpi"><span>Velocidad</span>
+    <div><button onclick="vel(-1)">−</button> <b id="vel">1×</b> <button onclick="vel(1)">+</button></div></div>
+</header>
+<main>
+  <section class="zonas" id="zonas"></section>
+  <aside>
+    <div class="card">
+      <h2>Alarmas activas <span id="nal" class="chip">0</span></h2>
+      <div id="alarmas"></div>
+    </div>
+    <div class="card">
+      <h2>Inyectar fallo (demo)</h2>
+      <select id="selz"></select>
+      <div class="tools">
+        <button onclick="fallo('co2_atascado')">Sensor CO₂ atascado</button>
+        <button onclick="fallo('hvac_atascado')">HVAC bloqueado ON</button>
+        <button onclick="cmd({accion:'reparar'})">Reparar todo</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Histórico de eventos</h2>
+      <div id="log"></div>
+    </div>
+  </aside>
+</main>
+<script>
+let velocidad = 1, creado = false;
+const $ = id => document.getElementById(id);
+async function cmd(o){ await fetch('/api/cmd',{method:'POST',body:JSON.stringify(o)}); }
+function fallo(t){ cmd({accion:'fallo', zona:$('selz').value, tipo:t}); }
+function vel(d){ const v=[0.25,0.5,1,2,4,8,16]; let i=v.indexOf(velocidad); i=Math.max(0,Math.min(v.length-1,i+d)); cmd({accion:'velocidad', valor:v[i]}); }
+
+function spark(canvas, datos, color, min, max){
+  const dpr = window.devicePixelRatio||1, w=canvas.clientWidth, h=canvas.clientHeight;
+  canvas.width=w*dpr; canvas.height=h*dpr;
+  const c=canvas.getContext('2d'); c.scale(dpr,dpr); c.clearRect(0,0,w,h);
+  if(datos.length<2) return;
+  min = min ?? Math.min(...datos); max = max ?? Math.max(...datos); if(max===min) max=min+1;
+  c.strokeStyle=color; c.lineWidth=2; c.beginPath();
+  datos.forEach((v,i)=>{ const x=i/(datos.length-1)*w, y=h-4-(v-min)/(max-min)*(h-8); i?c.lineTo(x,y):c.moveTo(x,y); });
+  c.stroke();
+}
+
+function crear(zonas){
+  $('zonas').innerHTML = Object.keys(zonas).map(n=>`
+   <div class="card" id="z-${n}">
+     <h2>${n} <span><button data-modo="${n}" onclick="cmd({accion:'modo',zona:'${n}',valor:this.dataset.next})"></button></span></h2>
+     <div class="grid">
+       <div class="m"><span>Temp</span><b data-k="temp"></b></div>
+       <div class="m"><span>CO₂ ppm</span><b data-k="co2"></b></div>
+       <div class="m"><span>Personas</span><b data-k="ocupacion"></b></div>
+       <div class="m"><span>kW</span><b data-k="potencia"></b></div>
+     </div>
+     <div class="chips">
+       <span class="chip" data-k="hvac">HVAC</span><span class="chip" data-k="vent">Ventilación</span>
+       <span class="chip" data-k="fco2" style="display:none">Sensor CO₂ atascado</span>
+       <span class="chip" data-k="fhvac" style="display:none">HVAC bloqueado</span>
+     </div>
+     <div class="tools"><button onclick="cmd({accion:'hvac',zona:'${n}',valor:true})">HVAC on</button>
+       <button onclick="cmd({accion:'hvac',zona:'${n}',valor:false})">HVAC off</button>
+       <button onclick="cmd({accion:'vent',zona:'${n}',valor:true})">Vent on</button>
+       <button onclick="cmd({accion:'vent',zona:'${n}',valor:false})">Vent off</button></div>
+     <div class="lbl">CO₂ (últimas muestras)</div><canvas data-c="co2"></canvas>
+     <div class="lbl">Potencia (kW)</div><canvas data-c="potencia"></canvas>
+   </div>`).join('');
+  $('selz').innerHTML = Object.keys(zonas).map(n=>`<option>${n}</option>`).join('');
+  creado = true;
+}
+
+async function tick(){
+  try {
+    const r = await (await fetch('/api/estado')).json();
+    if(!creado) crear(r.zonas);
+    $('ts').textContent = r.ts.replace('T',' '); $('text').textContent = r.t_ext+' °C';
+    $('ptot').textContent = r.potencia_total+' kW'; $('ekwh').textContent = r.energia_kwh+' kWh';
+    $('vel').textContent = r.velocidad+'×';
+    for(const [n,z] of Object.entries(r.zonas)){
+      const el = $('z-'+n), q = k => el.querySelector(`[data-k="${k}"]`);
+      q('temp').textContent = z.temp+' °C'; q('temp').className = (z.temp<19||z.temp>26)&&z.ocupacion>0?'warn':'';
+      q('co2').textContent = z.co2; q('co2').className = z.co2>1500?'crit':z.co2>1000?'warn':'';
+      q('ocupacion').textContent = z.ocupacion; q('potencia').textContent = z.potencia;
+      q('hvac').className = 'chip '+(z.hvac?'on':''); q('vent').className = 'chip '+(z.vent?'on':'');
+      q('fco2').style.display = z.fallo_co2?'':'none'; q('fco2').classList.add('bad');
+      q('fhvac').style.display = z.fallo_hvac?'':'none'; q('fhvac').classList.add('bad');
+      const b = el.querySelector('[data-modo]'); b.textContent = z.modo==='auto'?'Modo AUTO':'Modo MANUAL';
+      b.className = z.modo==='auto'?'act':''; b.dataset.next = z.modo==='auto'?'manual':'auto';
+      spark(el.querySelector('[data-c="co2"]'), z.hist.co2, '#4cc2ff', 400, 1600);
+      spark(el.querySelector('[data-c="potencia"]'), z.hist.potencia, '#3ddc97', 0, 6);
+    }
+    $('nal').textContent = r.alarmas.length;
+    $('alarmas').innerHTML = r.alarmas.length ? r.alarmas.map(a=>`<div class="alarm ${a.severidad}">${a.mensaje}<small>${a.severidad.toUpperCase()}</small></div>`).join('') : '<div class="none">✔ Sin alarmas</div>';
+    $('log').innerHTML = r.log.slice(0,8).map(a=>`<div class="alarm ${a.severidad}">${a.mensaje}<small>${a.ts.replace('T',' ')}</small></div>`).join('') || '<div class="lbl">Sin eventos</div>';
+    velocidad = r.velocidad;
+  } catch(e) { /* servidor no disponible */ }
+}
+setInterval(tick, 700); tick();
+</script>
+</body>
+</html>
