@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a60812a268abc3f1f5c5",
+  "position": {
+    "x": 10,
+    "y": 110,
+    "z": 0,
+    "height": 300,
+    "width": 630,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpi_mensual"
+                    }
+                  },
+                  "Property": "mes"
+                }
+              },
+              "queryRef": "kpi_mensual.mes",
+              "nativeQueryRef": "mes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "kpi_mensual"
+                        }
+                      },
+                      "Property": "altas"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(kpi_mensual.altas)",
+              "nativeQueryRef": "Sum of altas"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "kpi_mensual"
+                        }
+                      },
+                      "Property": "bajas"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(kpi_mensual.bajas)",
+              "nativeQueryRef": "Sum of bajas"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "kpi_mensual"
+                        }
+                      },
+                      "Property": "tasa_churn_pct"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(kpi_mensual.tasa_churn_pct)",
+              "nativeQueryRef": "Average of tasa_churn_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Altas, bajas y churn mensual'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "4ce4cd40236f4cf5a07d",
+  "position": {
+    "x": 20,
+    "y": 150,
+    "z": 4,
+    "width": 420,
+    "height": 270
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "rfm_tier"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.rfm_tier",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "Clientes"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.Clientes",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Clientes por nivel RFM'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

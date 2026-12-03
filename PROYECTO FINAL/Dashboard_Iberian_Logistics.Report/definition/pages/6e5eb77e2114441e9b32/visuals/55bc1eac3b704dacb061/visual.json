@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "55bc1eac3b704dacb061",
+  "position": {
+    "x": 860,
+    "y": 150,
+    "z": 6,
+    "width": 400,
+    "height": 270
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.customer_id",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "frequency_orders"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.frequency_orders",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "monetary_ltv"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.monetary_ltv",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Frecuencia vs LTV por cliente'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

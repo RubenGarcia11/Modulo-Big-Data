@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cd079030f3e84883a79b",
+  "position": {
+    "x": 20,
+    "y": 440,
+    "z": 7,
+    "width": 1240,
+    "height": 260
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.customer_id",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "full_name"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.full_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.city",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.segment",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "frequency_orders"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.frequency_orders",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "monetary_ltv"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.monetary_ltv",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "recency_days"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.recency_days",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_dm_customer_360_rfm"
+                    }
+                  },
+                  "Property": "rfm_tier"
+                }
+              },
+              "queryRef": "gold_dm_customer_360_rfm.rfm_tier",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle de clientes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

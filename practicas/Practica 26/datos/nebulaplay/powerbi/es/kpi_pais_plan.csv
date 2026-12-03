@@ -1,0 +1,301 @@
+﻿mes;pais;plan;mrr_eur;clientes_pagadores;pagos_fallidos;arpu_eur
+2025-12-01;Colombia;Básico con anuncios;2300,16;384;53;5,99
+2025-07-01;España;Básico con anuncios;4905,81;818;58;6,0
+2025-05-01;España;Estándar;8851,14;886;53;9,99
+2025-12-01;España;Premium;11224,98;702;40;15,99
+2025-09-01;México;Estándar;6963,03;697;37;9,99
+2026-05-01;México;Estándar;10347,37;863;57;11,99
+2025-09-01;España;Básico con anuncios;5510,8;920;69;5,99
+2025-10-01;Colombia;Estándar;3606,35;360;51;10,02
+2025-07-01;Colombia;Estándar;2887,11;289;31;9,99
+2025-05-01;México;Premium;4749,03;297;24;15,99
+2026-04-01;Portugal;Básico con anuncios;2138,43;357;23;5,99
+2025-07-01;Argentina;Premium;1918,8;120;18;15,99
+2026-08-01;Portugal;Básico con anuncios;2330,11;389;25;5,99
+2026-03-01;Portugal;Estándar;4230,47;352;22;12,02
+2025-06-01;Colombia;Estándar;2717,28;272;37;9,99
+2025-09-01;Colombia;Básico con anuncios;1665,22;278;32;5,99
+2026-04-01;Argentina;Premium;2846,22;178;34;15,99
+2025-09-01;Portugal;Estándar;2777,22;278;18;9,99
+2025-07-01;Portugal;Estándar;2427,57;243;19;9,99
+2025-03-01;Colombia;Premium;1710,98;106;12;16,14
+2026-02-01;Colombia;Premium;3229,98;202;26;15,99
+2025-10-01;Argentina;Básico con anuncios;1719,13;287;29;5,99
+2025-07-01;Portugal;Premium;2158,65;135;6;15,99
+2025-02-01;Argentina;Básico con anuncios;1054,24;176;28;5,99
+2026-04-01;Portugal;Premium;3341,91;209;21;15,99
+2025-10-01;España;Estándar;11878,11;1189;65;9,99
+2026-03-01;México;Premium;7915,08;493;33;16,05
+2025-02-01;España;Estándar;8271,72;828;41;9,99
+2026-01-01;España;Premium;11432,85;715;40;15,99
+2026-06-01;Portugal;Estándar;3956,7;330;14;11,99
+2026-04-01;España;Premium;12616,11;789;60;15,99
+2026-07-01;México;Estándar;10563,28;880;57;12,0
+2026-06-01;México;Básico con anuncios;5055,56;844;61;5,99
+2025-03-01;Argentina;Estándar;2157,48;214;20;10,08
+2026-01-01;México;Básico con anuncios;4624,28;772;38;5,99
+2025-08-01;México;Premium;5996,25;375;14;15,99
+2025-04-01;Portugal;Estándar;2197,8;220;10;9,99
+2026-08-01;Colombia;Estándar;4855,95;405;45;11,99
+2025-09-01;Argentina;Básico con anuncios;1503,49;251;35;5,99
+2025-04-01;España;Básico con anuncios;4133,1;690;30;5,99
+2025-12-01;Argentina;Básico con anuncios;1725,12;288;38;5,99
+2025-02-01;Portugal;Premium;1487,07;93;7;15,99
+2026-03-01;Argentina;Básico con anuncios;1928,54;321;35;6,01
+2025-08-01;Colombia;Estándar;3116,88;312;36;9,99
+2025-02-01;Colombia;Básico con anuncios;1192,01;199;20;5,99
+2025-06-01;México;Estándar;6243,75;625;31;9,99
+2025-02-01;España;Premium;5660,46;354;17;15,99
+2025-08-01;España;Básico con anuncios;5277,19;881;52;5,99
+2025-06-01;Argentina;Básico con anuncios;1287,85;215;25;5,99
+2025-04-01;México;Básico con anuncios;2857,23;477;20;5,99
+2025-02-01;México;Premium;3693,69;231;13;15,99
+2025-04-01;España;Estándar;8721,27;873;40;9,99
+2026-01-01;Portugal;Estándar;3546,45;355;25;9,99
+2026-03-01;España;Premium;12280,32;764;47;16,07
+2026-07-01;Argentina;Básico con anuncios;2246,25;375;47;5,99
+2026-08-01;Argentina;Básico con anuncios;2210,31;369;45;5,99
+2026-01-01;Portugal;Básico con anuncios;1958,73;327;23;5,99
+2025-02-01;Colombia;Estándar;2467,53;247;24;9,99
+2025-10-01;Portugal;Estándar;3286,71;328;14;10,02
+2025-05-01;México;Básico con anuncios;2947,13;491;26;6,0
+2026-01-01;Colombia;Premium;3213,99;201;28;15,99
+2026-02-01;México;Estándar;8811,18;882;64;9,99
+2026-07-01;España;Básico con anuncios;8074,52;1347;105;5,99
+2026-02-01;España;Estándar;13676,31;1369;71;9,99
+2025-10-01;Argentina;Estándar;3116,88;312;43;9,99
+2026-07-01;España;Estándar;16570,18;1381;75;12,0
+2026-06-01;España;Básico con anuncios;7978,68;1332;102;5,99
+2025-06-01;España;Estándar;9310,68;932;56;9,99
+2025-03-01;México;Premium;4349,28;272;9;15,99
+2025-12-01;Portugal;Premium;3070,08;192;13;15,99
+2026-05-01;Argentina;Estándar;4196,06;348;32;12,06
+2026-04-01;España;Estándar;16018,64;1336;74;11,99
+2026-03-01;Colombia;Estándar;4838,38;401;57;12,07
+2025-01-01;Portugal;Premium;1343,16;84;3;15,99
+2025-11-01;España;Premium;10425,48;652;29;15,99
+2025-06-01;España;Premium;7787,13;487;32;15,99
+2025-09-01;Portugal;Básico con anuncios;1491,51;249;19;5,99
+2026-07-01;Argentina;Estándar;4100,58;342;46;11,99
+2025-11-01;Portugal;Básico con anuncios;1802,99;301;16;5,99
+2025-10-01;Portugal;Básico con anuncios;1737,1;290;12;5,99
+2026-05-01;Portugal;Básico con anuncios;2192,34;366;29;5,99
+2025-04-01;México;Estándar;5584,41;559;23;9,99
+2025-09-01;México;Básico con anuncios;3522,12;588;30;5,99
+2026-06-01;Argentina;Estándar;4052,62;338;34;11,99
+2025-01-01;Portugal;Básico con anuncios;820,63;137;11;5,99
+2025-04-01;Portugal;Básico con anuncios;1126,12;188;5;5,99
+2026-05-01;Portugal;Estándar;3968,69;330;26;12,03
+2026-05-01;Argentina;Premium;2861,92;178;22;16,08
+2026-06-01;Colombia;Básico con anuncios;2407,98;402;46;5,99
+2026-07-01;México;Premium;8426,73;527;33;15,99
+2025-01-01;Colombia;Premium;1678,95;105;10;15,99
+2025-04-01;Argentina;Premium;1583,01;99;11;15,99
+2026-06-01;Colombia;Premium;3437,85;215;31;15,99
+2025-07-01;España;Premium;8138,91;508;26;16,02
+2025-03-01;México;Básico con anuncios;2791,56;464;31;6,02
+2026-04-01;Argentina;Estándar;4136,55;345;47;11,99
+2026-03-01;España;Estándar;16466,26;1370;94;12,02
+2026-08-01;México;Básico con anuncios;5289,17;883;65;5,99
+2026-07-01;Colombia;Estándar;4939,52;410;52;12,05
+2025-02-01;España;Básico con anuncios;3749,74;626;35;5,99
+2025-05-01;Portugal;Premium;1982,76;124;4;15,99
+2025-09-01;España;Estándar;10159,83;1017;63;9,99
+2025-02-01;México;Básico con anuncios;2677,53;447;19;5,99
+2025-02-01;Argentina;Estándar;2077,92;208;34;9,99
+2026-02-01;Argentina;Premium;2750,28;172;27;15,99
+2025-08-01;Colombia;Básico con anuncios;1533,44;256;31;5,99
+2025-02-01;Argentina;Premium;1471,08;92;8;15,99
+2025-11-01;Argentina;Básico con anuncios;1719,13;287;23;5,99
+2025-01-01;Argentina;Premium;1391,13;87;12;15,99
+2026-07-01;Portugal;Estándar;3944,71;329;19;11,99
+2025-03-01;Argentina;Premium;1646,68;102;10;16,14
+2025-06-01;Colombia;Premium;2222,61;139;21;15,99
+2025-04-01;Colombia;Premium;1806,87;113;13;15,99
+2025-10-01;Argentina;Premium;2573,86;160;17;16,09
+2025-07-01;Portugal;Básico con anuncios;1371,71;229;12;5,99
+2026-02-01;España;Premium;11800,62;738;46;15,99
+2026-07-01;México;Básico con anuncios;5157,43;860;66;6,0
+2025-07-01;España;Estándar;9670,32;967;63;10,0
+2026-04-01;España;Básico con anuncios;7619,28;1272;77;5,99
+2026-02-01;Portugal;Estándar;3576,42;358;20;9,99
+2026-05-01;España;Premium;12744,03;796;54;16,01
+2026-01-01;España;Básico con anuncios;6846,57;1143;76;5,99
+2025-08-01;Argentina;Estándar;2577,42;258;29;9,99
+2025-11-01;Argentina;Estándar;3176,82;318;32;9,99
+2026-04-01;Colombia;Estándar;4760,03;397;46;11,99
+2025-01-01;Argentina;Básico con anuncios;946,42;158;21;5,99
+2025-09-01;España;Premium;8650,59;541;31;15,99
+2025-06-01;Portugal;Básico con anuncios;1287,85;215;9;5,99
+2026-08-01;Argentina;Estándar;4268,44;356;40;11,99
+2026-01-01;Argentina;Básico con anuncios;1808,98;302;30;5,99
+2025-08-01;Portugal;Básico con anuncios;1473,54;246;13;5,99
+2026-08-01;México;Estándar;10491,25;875;52;11,99
+2025-06-01;Portugal;Premium;2142,66;134;5;15,99
+2025-12-01;Argentina;Premium;2670,33;167;27;15,99
+2025-04-01;Argentina;Estándar;2187,81;219;36;9,99
+2025-01-01;España;Premium;5324,67;333;15;15,99
+2026-08-01;Portugal;Estándar;4052,62;338;21;11,99
+2025-12-01;Portugal;Básico con anuncios;1904,82;317;16;6,01
+2026-08-01;Argentina;Premium;3054,09;191;30;15,99
+2026-03-01;Argentina;Premium;2574,17;161;36;15,99
+2026-05-01;Colombia;Estándar;4616,15;385;53;11,99
+2025-02-01;Colombia;Premium;1678,95;105;10;15,99
+2025-01-01;Portugal;Estándar;2077,92;208;10;9,99
+2025-06-01;Argentina;Premium;1790,88;112;11;15,99
+2025-11-01;México;Estándar;8271,72;828;61;9,99
+2025-06-01;México;Básico con anuncios;3048,91;509;35;5,99
+2026-02-01;Portugal;Básico con anuncios;1994,67;333;26;5,99
+2025-06-01;España;Básico con anuncios;4606,31;769;54;5,99
+2026-04-01;México;Premium;7963,02;498;36;15,99
+2025-03-01;España;Estándar;8451,54;843;49;10,03
+2025-02-01;México;Estándar;4765,23;477;26;9,99
+2025-07-01;México;Premium;5372,64;336;21;15,99
+2025-01-01;México;Premium;3565,77;223;17;15,99
+2025-05-01;España;Básico con anuncios;4450,57;743;39;5,99
+2025-09-01;México;Premium;6300,06;394;16;15,99
+2025-12-01;España;Estándar;12996,99;1301;66;9,99
+2025-09-01;Portugal;Premium;2462,46;154;10;15,99
+2026-08-01;Portugal;Premium;3453,84;216;16;15,99
+2026-03-01;México;Básico con anuncios;4869,87;810;38;6,01
+2026-06-01;Colombia;Estándar;4676,1;390;48;11,99
+2025-04-01;Colombia;Básico con anuncios;1257,9;210;24;5,99
+2025-08-01;México;Básico con anuncios;3456,23;577;39;5,99
+2025-10-01;México;Estándar;8111,92;810;44;10,01
+2025-04-01;España;Premium;6667,83;417;31;15,99
+2025-12-01;México;Premium;7723,17;483;27;15,99
+2026-03-01;Colombia;Premium;3470,06;216;19;16,07
+2025-04-01;Argentina;Básico con anuncios;1162,06;194;21;5,99
+2025-11-01;Colombia;Estándar;3906,09;391;46;9,99
+2026-01-01;Argentina;Premium;2734,29;171;28;15,99
+2025-01-01;Argentina;Estándar;2087,91;209;39;9,99
+2025-09-01;Colombia;Estándar;3046,95;305;43;9,99
+2026-07-01;Portugal;Básico con anuncios;2252,24;375;30;6,01
+2025-10-01;Colombia;Premium;2798,19;174;22;16,08
+2026-02-01;España;Básico con anuncios;6984,34;1166;97;5,99
+2025-10-01;España;Básico con anuncios;6253,56;1043;60;6,0
+2025-11-01;México;Premium;7099,56;444;26;15,99
+2026-05-01;México;Básico con anuncios;5031,61;839;46;6,0
+2025-11-01;Colombia;Básico con anuncios;2084,52;348;42;5,99
+2026-06-01;España;Estándar;16162,52;1348;86;11,99
+2025-05-01;Portugal;Estándar;2317,68;232;9;9,99
+2025-08-01;España;Estándar;10029,96;1004;67;9,99
+2026-07-01;Argentina;Premium;3038,1;190;25;15,99
+2026-06-01;Argentina;Premium;2878,2;180;21;15,99
+2025-03-01;México;Estándar;5085,45;506;23;10,05
+2025-12-01;Colombia;Estándar;4165,83;417;47;9,99
+2026-01-01;Colombia;Estándar;4205,79;421;50;9,99
+2026-08-01;México;Premium;8506,68;532;42;15,99
+2025-01-01;México;Estándar;4445,55;445;26;9,99
+2026-05-01;España;Básico con anuncios;7649,23;1275;84;6,0
+2026-06-01;Argentina;Básico con anuncios;2180,36;364;46;5,99
+2026-02-01;Colombia;Básico con anuncios;2407,98;402;52;5,99
+2025-12-01;Argentina;Estándar;3466,53;347;46;9,99
+2025-08-01;Portugal;Estándar;2547,45;255;20;9,99
+2026-04-01;Colombia;Premium;3325,92;208;26;15,99
+2025-05-01;Argentina;Estándar;2407,59;241;28;9,99
+2025-07-01;Argentina;Estándar;2607,31;260;19;10,03
+2025-11-01;Argentina;Premium;2590,38;162;22;15,99
+2025-08-01;Argentina;Premium;2062,71;129;15;15,99
+2025-08-01;Argentina;Básico con anuncios;1491,51;249;38;5,99
+2025-08-01;Portugal;Premium;2270,58;142;8;15,99
+2026-05-01;Argentina;Básico con anuncios;2060,45;343;47;6,01
+2025-03-01;Portugal;Premium;1678,95;105;4;15,99
+2026-07-01;Colombia;Básico con anuncios;2366,05;395;50;5,99
+2025-11-01;España;Básico con anuncios;6385,34;1066;70;5,99
+2026-04-01;México;Básico con anuncios;4941,75;825;62;5,99
+2026-07-01;Portugal;Premium;3261,96;204;12;15,99
+2025-06-01;Colombia;Básico con anuncios;1395,67;233;39;5,99
+2025-08-01;España;Premium;8202,87;513;34;15,99
+2025-01-01;España;Estándar;7552,44;756;39;9,99
+2026-04-01;Portugal;Estándar;4100,58;342;14;11,99
+2026-03-01;México;Estándar;10745,08;892;57;12,05
+2026-04-01;Argentina;Básico con anuncios;1922,79;321;41;5,99
+2025-03-01;España;Básico con anuncios;4013,3;668;44;6,01
+2026-08-01;Colombia;Premium;3869,58;242;26;15,99
+2026-05-01;Colombia;Básico con anuncios;2390,05;397;48;6,02
+2025-11-01;Portugal;Estándar;3216,78;322;16;9,99
+2025-07-01;México;Básico con anuncios;3252,57;543;30;5,99
+2026-06-01;Portugal;Premium;3373,89;211;10;15,99
+2025-07-01;Colombia;Premium;2318,55;145;25;15,99
+2025-12-01;México;Estándar;8441,55;845;53;9,99
+2026-07-01;España;Premium;13255,71;829;53;15,99
+2026-04-01;Colombia;Básico con anuncios;2407,98;402;57;5,99
+2026-02-01;México;Básico con anuncios;4702,15;785;47;5,99
+2026-03-01;Colombia;Básico con anuncios;2462,07;409;47;6,02
+2026-02-01;México;Premium;7979,01;499;30;15,99
+2025-01-01;España;Básico con anuncios;3546,08;592;21;5,99
+2026-03-01;Argentina;Estándar;4266,3;355;49;12,02
+2026-05-01;Colombia;Premium;3469,89;216;18;16,06
+2025-12-01;España;Básico con anuncios;6720,78;1122;69;5,99
+2026-08-01;España;Estándar;16893,91;1409;95;11,99
+2026-06-01;España;Premium;12935,91;809;66;15,99
+2026-03-01;España;Básico con anuncios;7427,6;1233;84;6,02
+2025-12-01;Portugal;Estándar;3516,48;352;16;9,99
+2025-05-01;Colombia;Estándar;2647,44;264;33;10,03
+2025-03-01;España;Premium;6252,09;390;14;16,03
+2025-03-01;Colombia;Estándar;2607,45;259;34;10,07
+2025-06-01;Argentina;Estándar;2587,41;259;34;9,99
+2026-02-01;Argentina;Estándar;3476,52;348;38;9,99
+2025-05-01;Portugal;Básico con anuncios;1215,97;202;8;6,02
+2025-11-01;Colombia;Premium;2798,25;175;24;15,99
+2026-02-01;Argentina;Básico con anuncios;1862,89;311;36;5,99
+2025-10-01;México;Premium;6955,65;435;29;15,99
+2025-05-01;Argentina;Premium;1646,97;103;10;15,99
+2025-04-01;México;Premium;4397,25;275;17;15,99
+2025-07-01;Argentina;Básico con anuncios;1401,66;234;38;5,99
+2025-02-01;Portugal;Básico con anuncios;976,37;163;8;5,99
+2026-02-01;Portugal;Premium;3166,02;198;11;15,99
+2025-03-01;Portugal;Básico con anuncios;1024,29;171;10;5,99
+2026-08-01;Colombia;Básico con anuncios;2473,87;413;55;5,99
+2025-07-01;México;Estándar;6383,67;638;43;10,01
+2025-06-01;México;Premium;5036,85;315;17;15,99
+2026-01-01;Colombia;Básico con anuncios;2390,01;399;38;5,99
+2026-01-01;España;Estándar;13296,69;1331;83;9,99
+2026-01-01;México;Estándar;8611,38;862;64;9,99
+2026-06-01;México;Estándar;10167,52;848;56;11,99
+2025-12-01;México;Básico con anuncios;4474,53;747;39;5,99
+2025-04-01;Colombia;Estándar;2637,36;264;22;9,99
+2025-07-01;Colombia;Básico con anuncios;1509,27;251;36;6,01
+2025-01-01;México;Básico con anuncios;2467,88;412;11;5,99
+2025-01-01;Colombia;Estándar;2297,7;230;17;9,99
+2025-03-01;Portugal;Estándar;2097,9;209;14;10,04
+2025-09-01;Argentina;Premium;2110,68;132;17;15,99
+2025-05-01;Argentina;Básico con anuncios;1251,91;209;26;5,99
+2026-06-01;Portugal;Básico con anuncios;2258,23;377;27;5,99
+2026-01-01;Portugal;Premium;3022,11;189;11;15,99
+2025-06-01;Portugal;Estándar;2337,66;234;14;9,99
+2026-03-01;Portugal;Premium;3405,87;213;8;15,99
+2025-08-01;México;Estándar;6603,39;661;45;9,99
+2026-04-01;México;Estándar;10443,29;871;51;11,99
+2026-08-01;España;Básico con anuncios;8314,12;1388;82;5,99
+2026-05-01;México;Premium;8074,96;504;26;16,02
+2025-10-01;México;Básico con anuncios;4043,25;675;39;5,99
+2025-05-01;México;Estándar;5844,15;585;29;9,99
+2026-01-01;Argentina;Estándar;3446,55;345;40;9,99
+2025-03-01;Argentina;Básico con anuncios;1107,82;182;26;6,09
+2025-11-01;España;Estándar;12207,78;1222;69;9,99
+2025-10-01;España;Premium;9913,8;620;42;15,99
+2025-11-01;Portugal;Premium;3006,12;188;11;15,99
+2025-03-01;Colombia;Básico con anuncios;1257,92;209;25;6,02
+2025-09-01;Colombia;Premium;2478,45;155;18;15,99
+2026-06-01;México;Premium;8266,83;517;28;15,99
+2025-05-01;Colombia;Básico con anuncios;1353,74;226;33;5,99
+2025-11-01;México;Básico con anuncios;4139,09;691;42;5,99
+2026-05-01;España;Estándar;16198,49;1349;83;12,01
+2026-08-01;España;Premium;13591,5;850;49;15,99
+2026-05-01;Portugal;Premium;3357,9;210;13;15,99
+2026-01-01;México;Premium;7851,09;491;34;15,99
+2025-09-01;Argentina;Estándar;2657,34;266;39;9,99
+2025-02-01;Portugal;Estándar;2057,94;206;10;9,99
+2025-08-01;Colombia;Premium;2494,44;156;12;15,99
+2025-10-01;Colombia;Básico con anuncios;2000,64;333;48;6,01
+2026-07-01;Colombia;Premium;3613,62;225;33;16,06
+2026-03-01;Portugal;Básico con anuncios;2072,54;345;28;6,01
+2025-12-01;Colombia;Premium;3198,14;199;27;16,07
+2026-02-01;Colombia;Estándar;4035,96;404;64;9,99
+2025-05-01;España;Premium;7291,44;456;21;15,99
+2025-05-01;Colombia;Premium;2046,72;128;18;15,99
+2025-10-01;Portugal;Premium;2862,21;179;11;15,99
+2025-04-01;Portugal;Premium;1774,89;111;7;15,99
+2025-01-01;Colombia;Básico con anuncios;1108,15;185;22;5,99

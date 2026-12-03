@@ -1,0 +1,83 @@
+table gold_dm_logistics_sla
+	lineageTag: 29938289-deaf-4b8f-a59f-31485b86e184
+
+	measure 'Envíos' = SUM(gold_dm_logistics_sla[total_shipments])
+		formatString: #,0
+		lineageTag: 127e586e-8622-4ec2-834c-41cf2f6227b0
+
+	measure 'SLA a tiempo (%)' = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[sla_on_time_pct] * gold_dm_logistics_sla[total_shipments]), [Envíos])
+		formatString: 0.00
+		lineageTag: a27de264-ecb5-44e1-88cd-e8b402a5a657
+
+	measure 'Retraso medio (días)' = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[avg_delay_days] * gold_dm_logistics_sla[total_shipments]), [Envíos])
+		formatString: 0.00
+		lineageTag: 58e8adb1-d898-49bd-87c2-a58842e4b13b
+
+	measure 'Coste de envío medio' = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[avg_shipping_cost] * gold_dm_logistics_sla[total_shipments]), [Envíos])
+		formatString: #,0.00 €
+		lineageTag: e57eec72-c33c-4a14-81e4-ee33ee74fb6a
+
+	column carrier
+		dataType: string
+		lineageTag: c0e3d4c9-c453-4093-9b01-c6dcb73455f3
+		summarizeBy: none
+		sourceColumn: carrier
+
+	column city
+		dataType: string
+		lineageTag: 2a30c89b-8c14-43cd-82b6-8d7f9cfaa079
+		summarizeBy: none
+		sourceColumn: city
+
+	column delivery_status
+		dataType: string
+		lineageTag: c604273a-0def-4d74-b014-2baaf1b6a8c6
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+	column total_shipments
+		dataType: int64
+		lineageTag: 4375499a-1215-4ad9-8340-2540b36341f7
+		summarizeBy: sum
+		sourceColumn: total_shipments
+
+	column avg_promised_days
+		dataType: double
+		lineageTag: e5859f7b-af7f-4d65-99d3-d806232dfc45
+		summarizeBy: sum
+		sourceColumn: avg_promised_days
+
+	column avg_actual_days
+		dataType: double
+		lineageTag: d5dc5620-ef42-412e-81bb-25c396c37b28
+		summarizeBy: sum
+		sourceColumn: avg_actual_days
+
+	column avg_delay_days
+		dataType: double
+		lineageTag: 71d3bcec-c47c-4706-968e-38033915664d
+		summarizeBy: sum
+		sourceColumn: avg_delay_days
+
+	column sla_on_time_pct
+		dataType: double
+		lineageTag: 68c980bf-3c7b-46fa-9a96-203127a8f8e1
+		summarizeBy: sum
+		sourceColumn: sla_on_time_pct
+
+	column avg_shipping_cost
+		dataType: double
+		lineageTag: 9405aaa8-53f8-41ba-9043-d9953f138ef0
+		summarizeBy: sum
+		sourceColumn: avg_shipping_cost
+
+	partition gold_dm_logistics_sla = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"carrier", type text}, {"city", type text}, {"delivery_status", type text}, {"total_shipments", Int64.Type}, {"avg_promised_days", type number}, {"avg_actual_days", type number}, {"avg_delay_days", type number}, {"sla_on_time_pct", type number}, {"avg_shipping_cost", type number}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,4 @@
+expression RutaDatos = "C:\CAMBIAR\datos\nebulaplay\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7382f3fc-c232-228a-2676-0954c6f9a236
+
+	annotation PBI_ResultType = Text

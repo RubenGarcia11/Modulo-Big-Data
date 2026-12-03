@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "524ff62f9564a2b22585",
+  "position": {
+    "x": 640,
+    "y": 350,
+    "z": 0,
+    "height": 360,
+    "width": 400,
+    "tabOrder": 1400
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "soporte"
+                    }
+                  },
+                  "Property": "mes"
+                }
+              },
+              "queryRef": "soporte.mes",
+              "nativeQueryRef": "mes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "soporte"
+                        }
+                      },
+                      "Property": "satisfaccion_media"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(soporte.satisfaccion_media)",
+              "nativeQueryRef": "Average of satisfaccion_media"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "soporte"
+                    }
+                  },
+                  "Property": "categoria"
+                }
+              },
+              "queryRef": "soporte.categoria",
+              "nativeQueryRef": "categoria"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Satisfacción del soporte'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "b0dafd11aa2813880e76",
+  "position": {
+    "x": 1070,
+    "y": 420,
+    "z": 0,
+    "height": 290,
+    "width": 200,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Eventos"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "oct-2025: estreno de «El último Faro» (altas ×2,5)"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "mar-2026: subida de precio del plan Estándar (el churn pasa del 4,3 % al 6,0 %)"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

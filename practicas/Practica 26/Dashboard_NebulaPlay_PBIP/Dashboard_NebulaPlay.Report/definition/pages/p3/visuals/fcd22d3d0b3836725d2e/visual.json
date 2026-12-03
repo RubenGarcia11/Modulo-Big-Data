@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "fcd22d3d0b3836725d2e",
+  "position": {
+    "x": 10,
+    "y": 10,
+    "z": 0,
+    "height": 100,
+    "width": 300,
+    "tabOrder": 1600
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "riesgo_churn"
+                    }
+                  },
+                  "Property": "Clientes en riesgo alto"
+                }
+              },
+              "queryRef": "riesgo_churn.Clientes en riesgo alto",
+              "nativeQueryRef": "Clientes en riesgo alto"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

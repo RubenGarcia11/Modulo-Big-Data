@@ -1,0 +1,423 @@
+warning: 1 deprecation (since 2.13.3); re-run with -deprecation for details
+1 warning
+[[33mhint[0m] ./pipeline_local.sc:3:15
+[[33mhint[0m] "spark-sql is outdated, update to 4.3.0"
+[[33mhint[0m]      spark-sql 3.5.2 -> org.apache.spark::spark-sql:4.3.0
+[[33mhint[0m] //> using dep org.apache.spark::spark-sql:3.5.2
+[[33mhint[0m]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[[33mhint[0m] ./pipeline_local.sc:4:15
+[[33mhint[0m] "delta-spark is outdated, update to 4.4.1"
+[[33mhint[0m]      delta-spark 3.2.0 -> io.delta::delta-spark:4.4.1
+[[33mhint[0m] //> using dep io.delta::delta-spark:3.2.0
+[[33mhint[0m]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/02 10:17:17 INFO SparkContext: Running Spark version 3.5.2
+26/12/02 10:17:17 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/02 10:17:17 INFO SparkContext: Java version 17.0.21.1
+26/12/02 10:17:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/02 10:17:17 INFO ResourceUtils: ==============================================================
+26/12/02 10:17:17 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/02 10:17:17 INFO ResourceUtils: ==============================================================
+26/12/02 10:17:17 INFO SparkContext: Submitted application: techventas-local
+26/12/02 10:17:17 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/02 10:17:17 INFO ResourceProfile: Limiting resource is cpu
+26/12/02 10:17:17 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/02 10:17:17 INFO SecurityManager: Changing view acls to: ruben
+26/12/02 10:17:17 INFO SecurityManager: Changing modify acls to: ruben
+26/12/02 10:17:17 INFO SecurityManager: Changing view acls groups to: 
+26/12/02 10:17:17 INFO SecurityManager: Changing modify acls groups to: 
+26/12/02 10:17:17 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ruben; groups with view permissions: EMPTY; users with modify permissions: ruben; groups with modify permissions: EMPTY
+26/12/02 10:17:17 INFO Utils: Successfully started service 'sparkDriver' on port 56322.
+26/12/02 10:17:17 INFO SparkEnv: Registering MapOutputTracker
+26/12/02 10:17:17 INFO SparkEnv: Registering BlockManagerMaster
+26/12/02 10:17:17 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/02 10:17:17 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/02 10:17:17 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/02 10:17:17 INFO DiskBlockManager: Created local directory at /private/var/folders/cn/69zgjtnx2tdd7l12xpy_hxrh0000gn/T/blockmgr-5e25df74-eeb6-466c-a550-1d44b4733639
+26/12/02 10:17:17 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/12/02 10:17:17 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/02 10:17:17 INFO Executor: Starting executor ID driver on host macbook-air-de-rubn.tailbf25ba.ts.net
+26/12/02 10:17:17 INFO Executor: OS info Mac OS X, 26.6.2, aarch64
+26/12/02 10:17:17 INFO Executor: Java version 17.0.21.1
+26/12/02 10:17:17 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/02 10:17:17 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@782bf610 for default.
+26/12/02 10:17:17 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 56323.
+26/12/02 10:17:17 INFO NettyBlockTransferService: Server created on macbook-air-de-rubn.tailbf25ba.ts.net:56323
+26/12/02 10:17:17 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/02 10:17:17 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, macbook-air-de-rubn.tailbf25ba.ts.net, 56323, None)
+26/12/02 10:17:17 INFO BlockManagerMasterEndpoint: Registering block manager macbook-air-de-rubn.tailbf25ba.ts.net:56323 with 2.2 GiB RAM, BlockManagerId(driver, macbook-air-de-rubn.tailbf25ba.ts.net, 56323, None)
+26/12/02 10:17:17 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, macbook-air-de-rubn.tailbf25ba.ts.net, 56323, None)
+26/12/02 10:17:17 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, macbook-air-de-rubn.tailbf25ba.ts.net, 56323, None)
+Spark version:  3.5.2
+Scala version:  version 2.13.14
+Delta Lake:     disponible de forma nativa en Runtime 16.4 LTS
+Catálogo de trabajo: spark_catalog
+rutaBase = /Users/ruben/Documents/GitHub/Modulo-Big-Data/practicas/Practica 25/validacion_local/target/lake
+bronze, gold, raw, silver
+✅ 100 clientes generados
++----------+-----------------+----------+--------+----+--------------+------+
+|cliente_id|nombre           |ciudad    |segmento|edad|fecha_registro|activo|
++----------+-----------------+----------+--------+----+--------------+------+
+|1         |Isabel Jiménez   |Bilbao    |Premium |45  |2023-03-20    |true  |
+|2         |María Martínez   |Valencia  |Premium |62  |2023-08-18    |true  |
+|3         |José Rodríguez   |Valladolid|Básico  |33  |2023-01-27    |true  |
+|4         |Elena Díaz       |Alicante  |Estándar|66  |2023-12-10    |true  |
+|5         |Pablo Domínguez  |Murcia    |Premium |63  |2023-03-18    |true  |
+|6         |José Rodríguez   |Murcia    |Básico  |54  |2023-12-06    |true  |
+|7         |David Herrera    |Madrid    |Básico  |26  |2023-02-04    |true  |
+|8         |Carlos López     |Sevilla   |Estándar|39  |2023-02-08    |true  |
+|9         |Marta Vázquez    |Valladolid|Premium |69  |2023-03-03    |true  |
+|10        |David Herrera    |Sevilla   |Básico  |30  |2023-02-22    |true  |
+|11        |José Rodríguez   |Valencia  |Estándar|63  |2023-01-23    |true  |
+|12        |Antonio Fernández|Málaga    |Premium |65  |2023-03-24    |true  |
+|13        |Lucia Torres     |Alicante  |Premium |60  |2023-10-09    |true  |
+|14        |Francisco Álvarez|Málaga    |Estándar|42  |2023-12-12    |true  |
+|15        |Manuel Moreno    |Madrid    |Estándar|65  |2023-10-24    |true  |
+|16        |Marta Vázquez    |Sevilla   |Básico  |52  |2023-07-13    |true  |
+|17        |Pilar Ruiz       |Valencia  |Estándar|52  |2023-02-07    |true  |
+|18        |Antonio Fernández|Sevilla   |Básico  |47  |2023-10-11    |false |
+|19        |Marta Vázquez    |Sevilla   |Estándar|61  |2023-09-16    |true  |
+|20        |Carlos López     |Valladolid|Básico  |21  |2023-06-04    |true  |
++----------+-----------------+----------+--------+----+--------------+------+
+only showing top 20 rows
+
+✅ 20 productos generados
++-----------+-----------------------------+-----------+-----------+-----+------------+
+|producto_id|nombre                       |categoria  |precio_base|stock|proveedor   |
++-----------+-----------------------------+-----------+-----------+-----+------------+
+|1          |Bicicleta Estática Domyos    |Deportes   |299.99     |255  |Proveedor_2 |
+|2          |Mancuernas Ajustables 20kg   |Deportes   |79.99      |29   |Proveedor_7 |
+|3          |Esterilla de Yoga Premium    |Deportes   |39.99      |411  |Proveedor_1 |
+|4          |Zapatillas Running Nike      |Deportes   |119.99     |61   |Proveedor_3 |
+|5          |Casco Ciclismo Scott Supra   |Deportes   |89.99      |316  |Proveedor_4 |
+|6          |Smartphone Samsung Galaxy A54|Electrónica|349.99     |90   |Proveedor_2 |
+|7          |Auriculares Sony WH-1000XM5  |Electrónica|279.99     |463  |Proveedor_5 |
+|8          |Tablet iPad Air              |Electrónica|699.99     |476  |Proveedor_6 |
+|9          |Smartwatch Garmin Venu 2     |Electrónica|299.99     |492  |Proveedor_6 |
+|10         |Portátil Lenovo IdeaPad      |Electrónica|549.99     |416  |Proveedor_5 |
+|11         |Robot aspirador iRobot Roomba|Hogar      |299.99     |217  |Proveedor_4 |
+|12         |Cafetera DeLonghi Magnifica  |Hogar      |449.99     |321  |Proveedor_4 |
+|13         |Freidora de Aire Philips     |Hogar      |89.99      |405  |Proveedor_2 |
+|14         |Purificador de Aire Dyson    |Hogar      |499.99     |255  |Proveedor_2 |
+|15         |Robot de Cocina Thermomix TM6|Hogar      |1299.99    |118  |Proveedor_2 |
+|16         |Chaqueta The North Face      |Moda       |179.99     |67   |Proveedor_9 |
+|17         |Mochila Samsonite Guardit    |Moda       |89.99      |30   |Proveedor_10|
+|18         |Gafas Ray-Ban Aviator        |Moda       |149.99     |179  |Proveedor_9 |
+|19         |Reloj Casio G-Shock          |Moda       |109.99     |51   |Proveedor_1 |
+|20         |Bolso Loewe Puzzle Mini      |Moda       |1450.0     |211  |Proveedor_2 |
++-----------+-----------------------------+-----------+-----------+-----+------------+
+
+✅ 2000 ventas generadas (con ~10% datos sucios)
+
+📊 Distribución de estados:
++----------+-----+
+|    estado|count|
++----------+-----+
+|Completado| 1185|
+|  Devuelto|  391|
+| Pendiente|  424|
++----------+-----+
+
+=== BRONZE: 2026-12-02T10:17:21.793710 ===
+rutaBase = /Users/ruben/Documents/GitHub/Modulo-Big-Data/practicas/Practica 25/validacion_local/target/lake
+✅ Bronze/ventas: 2000 registros
+root
+ |-- venta_id: string (nullable = true)
+ |-- fecha: string (nullable = true)
+ |-- cliente_id: string (nullable = true)
+ |-- producto_id: string (nullable = true)
+ |-- cantidad: string (nullable = true)
+ |-- precio_unitario: string (nullable = true)
+ |-- descuento: string (nullable = true)
+ |-- canal: string (nullable = true)
+ |-- estado: string (nullable = true)
+ |-- _ingesta_ts: timestamp (nullable = false)
+ |-- _ingesta_fecha: date (nullable = false)
+ |-- _fuente: string (nullable = false)
+ |-- _pipeline: string (nullable = false)
+
+✅ Bronze/clientes guardado
+✅ Bronze/productos guardado
+Tablas Bronze registradas en Unity Catalog:
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   bronze| clientes|      false|
+|   bronze|productos|      false|
+|   bronze|   ventas|      false|
++---------+---------+-----------+
+
++----------+-----+
+|    estado|total|
++----------+-----+
+|Completado| 1185|
+| Pendiente|  424|
+|  Devuelto|  391|
++----------+-----+
+
+=== SILVER: Limpieza y estandarización ===
+Bronze Ventas:    2000
+Bronze Clientes:  100
+Bronze Productos: 20
+Silver Clientes: 100
++----------+---------------+----------+--------+----+--------------+------+
+|cliente_id|nombre         |ciudad    |segmento|edad|fecha_registro|activo|
++----------+---------------+----------+--------+----+--------------+------+
+|1         |Isabel Jiménez |Bilbao    |Premium |45  |2023-03-20    |true  |
+|2         |María Martínez |Valencia  |Premium |62  |2023-08-18    |true  |
+|3         |José Rodríguez |Valladolid|Básico  |33  |2023-01-27    |true  |
+|4         |Elena Díaz     |Alicante  |Estándar|66  |2023-12-10    |true  |
+|5         |Pablo Domínguez|Murcia    |Premium |63  |2023-03-18    |true  |
++----------+---------------+----------+--------+----+--------------+------+
+
+Silver Productos: 20
++-----------+-----------------------------+-----------+-----------+-----+------------+
+|producto_id|nombre                       |categoria  |precio_base|stock|proveedor   |
++-----------+-----------------------------+-----------+-----------+-----+------------+
+|1          |Bicicleta Estática Domyos    |Deportes   |299.99     |255  |Proveedor_2 |
+|2          |Mancuernas Ajustables 20kg   |Deportes   |79.99      |29   |Proveedor_7 |
+|3          |Esterilla de Yoga Premium    |Deportes   |39.99      |411  |Proveedor_1 |
+|4          |Zapatillas Running Nike      |Deportes   |119.99     |61   |Proveedor_3 |
+|5          |Casco Ciclismo Scott Supra   |Deportes   |89.99      |316  |Proveedor_4 |
+|6          |Smartphone Samsung Galaxy A54|Electrónica|349.99     |90   |Proveedor_2 |
+|7          |Auriculares Sony WH-1000XM5  |Electrónica|279.99     |463  |Proveedor_5 |
+|8          |Tablet iPad Air              |Electrónica|699.99     |476  |Proveedor_6 |
+|9          |Smartwatch Garmin Venu 2     |Electrónica|299.99     |492  |Proveedor_6 |
+|10         |Portátil Lenovo IdeaPad      |Electrónica|549.99     |416  |Proveedor_5 |
+|11         |Robot aspirador iRobot Roomba|Hogar      |299.99     |217  |Proveedor_4 |
+|12         |Cafetera DeLonghi Magnifica  |Hogar      |449.99     |321  |Proveedor_4 |
+|13         |Freidora de Aire Philips     |Hogar      |89.99      |405  |Proveedor_2 |
+|14         |Purificador de Aire Dyson    |Hogar      |499.99     |255  |Proveedor_2 |
+|15         |Robot de Cocina Thermomix TM6|Hogar      |1299.99    |118  |Proveedor_2 |
+|16         |Chaqueta The North Face      |Moda       |179.99     |67   |Proveedor_9 |
+|17         |Mochila Samsonite Guardit    |Moda       |89.99      |30   |Proveedor_10|
+|18         |Gafas Ray-Ban Aviator        |Moda       |149.99     |179  |Proveedor_9 |
+|19         |Reloj Casio G-Shock          |Moda       |109.99     |51   |Proveedor_1 |
+|20         |Bolso Loewe Puzzle Mini      |Moda       |1450.0     |211  |Proveedor_2 |
++-----------+-----------------------------+-----------+-----------+-----+------------+
+
+Tras filtrar: 1829 (de 2000)
+Con fecha válida: 1829
+Silver Ventas: 1829 registros
++--------+----------+----+---+---------+----------+----------+-----------+--------+---------------+-------------+-------------+-----------------+------------+-------------+----------+--------------+
+|venta_id|fecha     |anyo|mes|trimestre|dia_semana|cliente_id|producto_id|cantidad|precio_unitario|descuento_pct|importe_bruto|importe_descuento|importe_neto|canal        |estado    |_ingesta_fecha|
++--------+----------+----+---+---------+----------+----------+-----------+--------+---------------+-------------+-------------+-----------------+------------+-------------+----------+--------------+
+|V0      |2024-01-25|2024|1  |1        |5         |81        |12         |3       |514.33         |13.0         |1542.99      |200.59           |1342.4      |Web          |Devuelto  |2026-12-02    |
+|V10     |2024-09-28|2024|9  |3        |7         |58        |15         |3       |776.94         |27.0         |2330.82      |629.32           |1701.5      |Tienda Física|Completado|2026-12-02    |
+|V1000   |2024-06-17|2024|6  |2        |2         |61        |20         |2       |17.48          |19.0         |34.96        |6.64             |28.32       |Web          |Pendiente |2026-12-02    |
+|V1001   |2024-06-18|2024|6  |2        |3         |23        |1          |1       |1127.85        |27.0         |1127.85      |304.52           |823.33      |App Móvil    |Completado|2026-12-02    |
+|V1002   |2024-08-08|2024|8  |3        |5         |96        |1          |2       |384.33         |30.0         |768.66       |230.6            |538.06      |Web          |Completado|2026-12-02    |
+|V1003   |2024-01-11|2024|1  |1        |5         |11        |12         |2       |1021.17        |17.0         |2042.34      |347.2            |1695.14     |Teléfono     |Completado|2026-12-02    |
+|V1004   |2024-09-19|2024|9  |3        |5         |92        |11         |2       |1202.48        |26.0         |2404.96      |625.29           |1779.67     |App Móvil    |Pendiente |2026-12-02    |
+|V1005   |2024-10-05|2024|10 |4        |7         |3         |4          |3       |453.44         |24.0         |1360.32      |326.48           |1033.84     |Web          |Completado|2026-12-02    |
+|V1006   |2024-04-20|2024|4  |2        |7         |53        |14         |5       |1107.94        |20.0         |5539.7       |1107.94          |4431.76     |App Móvil    |Pendiente |2026-12-02    |
+|V1007   |2024-10-16|2024|10 |4        |4         |64        |13         |1       |382.66         |6.0          |382.66       |22.96            |359.7       |Web          |Completado|2026-12-02    |
++--------+----------+----+---+---------+----------+----------+-----------+--------+---------------+-------------+-------------+-----------------+------------+-------------+----------+--------------+
+
+Tablas Silver en Unity Catalog:
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver| clientes|      false|
+|   silver|productos|      false|
+|   silver|   ventas|      false|
++---------+---------+-----------+
+
+=======================================================
+INFORME DE CALIDAD — VENTAS
+=======================================================
+  Bronze (entrada):    2000  (100.0%)
+  Silver (salida):     1829  (91,5%)
+  Eliminados:           171  (8,6%)
+=======================================================
++---+------+-----------+
+|mes|ventas|facturacion|
++---+------+-----------+
+|  1|   136|  247084.73|
+|  2|   148|  253911.35|
+|  3|   168|   272859.2|
+|  4|   165|  295133.68|
+|  5|   151|  250739.64|
+|  6|   150|  254057.07|
+|  7|   142|  253561.29|
+|  8|   162|  287921.36|
+|  9|   149|  261031.61|
+| 10|   145|  277768.01|
+| 11|   145|  257834.51|
+| 12|   168|  286775.98|
++---+------+-----------+
+
+=== GOLD: KPIs de negocio ===
+Dataset enriquecido: 1829 registros
++--------+----------+----+---+---------+-----------------+--------+--------+-----------------------------+---------+--------+-------------+------------+-------------+----------+
+|venta_id|fecha     |anyo|mes|trimestre|cliente          |ciudad  |segmento|producto                     |categoria|cantidad|importe_bruto|importe_neto|canal        |estado    |
++--------+----------+----+---+---------+-----------------+--------+--------+-----------------------------+---------+--------+-------------+------------+-------------+----------+
+|V0      |2024-01-25|2024|1  |1        |Elena Díaz       |Alicante|Básico  |Cafetera DeLonghi Magnifica  |Hogar    |3       |1542.99      |1342.4      |Web          |Devuelto  |
+|V10     |2024-09-28|2024|9  |3        |Marta Vázquez    |Zaragoza|Premium |Robot de Cocina Thermomix TM6|Hogar    |3       |2330.82      |1701.5      |Tienda Física|Completado|
+|V1000   |2024-06-17|2024|6  |2        |Miguel González  |Alicante|Premium |Bolso Loewe Puzzle Mini      |Moda     |2       |34.96        |28.32       |Web          |Pendiente |
+|V1001   |2024-06-18|2024|6  |2        |Francisco Álvarez|Valencia|Básico  |Bicicleta Estática Domyos    |Deportes |1       |1127.85      |823.33      |App Móvil    |Completado|
+|V1002   |2024-08-08|2024|8  |3        |Pilar Ruiz       |Sevilla |Premium |Bicicleta Estática Domyos    |Deportes |2       |768.66       |538.06      |Web          |Completado|
++--------+----------+----+---+---------+-----------------+--------+--------+-----------------------------+---------+--------+-------------+------------+-------------+----------+
+
+Gold 1: Ventas mensual por categoría
++----+---+---------+-----------+----------+--------+----------------+------------+----------+
+|anyo|mes|trimestre|categoria  |num_ventas|unidades|facturacion_neta|ticket_medio|descuentos|
++----+---+---------+-----------+----------+--------+----------------+------------+----------+
+|2024|1  |1        |Deportes   |20        |60      |40630.05        |2031.5      |5602.99   |
+|2024|1  |1        |Electrónica|22        |73      |42842.12        |1947.37     |8098.16   |
+|2024|1  |1        |Hogar      |26        |74      |46320.42        |1781.55     |7075.95   |
+|2024|1  |1        |Moda       |16        |53      |35229.27        |2201.83     |5068.09   |
+|2024|2  |1        |Deportes   |24        |64      |39532.3         |1647.18     |5257.92   |
+|2024|2  |1        |Electrónica|25        |76      |43728.57        |1749.14     |8564.49   |
+|2024|2  |1        |Hogar      |21        |54      |33170.14        |1579.53     |5573.44   |
+|2024|2  |1        |Moda       |21        |66      |43984.28        |2094.49     |7772.86   |
+|2024|3  |1        |Deportes   |26        |92      |50846.89        |1955.65     |8708.22   |
+|2024|3  |1        |Electrónica|28        |71      |44655.81        |1594.85     |5108.96   |
+|2024|3  |1        |Hogar      |16        |56      |26417.13        |1651.07     |5017.55   |
+|2024|3  |1        |Moda       |21        |62      |44218.66        |2105.65     |7157.55   |
+|2024|4  |2        |Deportes   |23        |64      |36504.09        |1587.13     |6367.07   |
+|2024|4  |2        |Electrónica|24        |73      |46778.39        |1949.1      |8217.18   |
+|2024|4  |2        |Hogar      |26        |84      |46975.24        |1806.74     |9183.23   |
+|2024|4  |2        |Moda       |20        |59      |33007.06        |1650.35     |4701.89   |
+|2024|5  |2        |Deportes   |13        |48      |25742.13        |1980.16     |4365.25   |
+|2024|5  |2        |Electrónica|25        |76      |43843.96        |1753.76     |7508.72   |
+|2024|5  |2        |Hogar      |27        |78      |40377.39        |1495.46     |7057.1    |
+|2024|5  |2        |Moda       |22        |69      |37955.49        |1725.25     |7929.11   |
++----+---+---------+-----------+----------+--------+----------------+------------+----------+
+only showing top 20 rows
+
+Gold 2: KPIs por segmento
++--------+----------+-------------+----------------+-------------+------------+---------+
+|segmento|ciudad    |transacciones|clientes_activos|revenue_total|pedido_medio|clv_medio|
++--------+----------+-------------+----------------+-------------+------------+---------+
+|Básico  |Sevilla   |88           |8               |155191.48    |1763.54     |19398.94 |
+|Básico  |Valladolid|74           |5               |154815.13    |2092.1      |30963.03 |
+|Premium |Bilbao    |70           |5               |132085.76    |1886.94     |26417.15 |
+|Estándar|Valladolid|71           |6               |120141.8     |1692.14     |20023.63 |
+|Estándar|Barcelona |70           |5               |115144.82    |1644.93     |23028.96 |
+|Estándar|Sevilla   |73           |6               |112911.82    |1546.74     |18818.64 |
+|Premium |Alicante  |46           |3               |90081.56     |1958.29     |30027.19 |
+|Básico  |Alicante  |40           |4               |88300.21     |2207.51     |22075.05 |
+|Estándar|Alicante  |41           |3               |85068.07     |2074.83     |28356.02 |
+|Estándar|Valencia  |46           |4               |81164.4      |1764.44     |20291.1  |
+|Premium |Valladolid|34           |3               |68857.35     |2025.22     |22952.45 |
+|Estándar|Murcia    |34           |3               |59761.08     |1757.68     |19920.36 |
+|Básico  |Zaragoza  |39           |3               |56979.13     |1461.0      |18993.04 |
+|Premium |Barcelona |27           |2               |56057.75     |2076.21     |28028.87 |
+|Premium |Málaga    |34           |3               |55653.48     |1636.87     |18551.16 |
+|Premium |Zaragoza  |31           |3               |54984.05     |1773.68     |18328.02 |
+|Estándar|Zaragoza  |29           |3               |49229.5      |1697.57     |16409.83 |
+|Básico  |Madrid    |34           |2               |49033.83     |1442.17     |24516.91 |
+|Premium |Sevilla   |26           |2               |47398.6      |1823.02     |23699.3  |
+|Estándar|Madrid    |29           |3               |46792.82     |1613.55     |15597.61 |
++--------+----------+-------------+----------------+-------------+------------+---------+
+only showing top 20 rows
+
+Gold 3: Ranking de productos
++-----------------------------+-----------+-----------------+-------+---------+------------+-------+
+|producto                     |categoria  |unidades_vendidas|pedidos|revenue  |precio_medio|ranking|
++-----------------------------+-----------+-----------------+-------+---------+------------+-------+
+|Zapatillas Running Nike      |Deportes   |184              |60     |131318.55|2188.64     |1      |
+|Esterilla de Yoga Premium    |Deportes   |167              |52     |99559.82 |1914.61     |2      |
+|Bicicleta Estática Domyos    |Deportes   |162              |50     |99509.42 |1990.19     |3      |
+|Mancuernas Ajustables 20kg   |Deportes   |150              |50     |85304.62 |1706.09     |4      |
+|Casco Ciclismo Scott Supra   |Deportes   |141              |53     |74339.28 |1402.63     |5      |
+|Tablet iPad Air              |Electrónica|207              |69     |126336.22|1830.96     |1      |
+|Portátil Lenovo IdeaPad      |Electrónica|168              |54     |115985.62|2147.88     |2      |
+|Smartphone Samsung Galaxy A54|Electrónica|167              |54     |101485.77|1879.37     |3      |
+|Auriculares Sony WH-1000XM5  |Electrónica|175              |62     |98170.95 |1583.4      |4      |
+|Smartwatch Garmin Venu 2     |Electrónica|140              |45     |82366.25 |1830.36     |5      |
+|Robot aspirador iRobot Roomba|Hogar      |195              |61     |114184.21|1871.87     |1      |
+|Robot de Cocina Thermomix TM6|Hogar      |171              |57     |107631.56|1888.27     |2      |
+|Freidora de Aire Philips     |Hogar      |158              |57     |95646.1  |1678.0      |3      |
+|Cafetera DeLonghi Magnifica  |Hogar      |154              |53     |84690.91 |1597.94     |4      |
+|Purificador de Aire Dyson    |Hogar      |146              |51     |79087.26 |1550.73     |5      |
+|Bolso Loewe Puzzle Mini      |Moda       |170              |55     |105887.87|1925.23     |1      |
+|Gafas Ray-Ban Aviator        |Moda       |164              |54     |98746.75 |1828.64     |2      |
+|Mochila Samsonite Guardit    |Moda       |161              |48     |89798.55 |1870.8      |3      |
+|Chaqueta The North Face      |Moda       |145              |49     |88659.03 |1809.37     |4      |
+|Reloj Casio G-Shock          |Moda       |137              |53     |75532.08 |1425.13     |5      |
++-----------------------------+-----------+-----------------+-------+---------+------------+-------+
+
+Gold 4: Ventas por canal
++---------+---+------+-----------+------------+
+|canal    |mes|ventas|facturacion|ticket_medio|
++---------+---+------+-----------+------------+
+|App Móvil|1  |20    |51121.43   |2556.07     |
+|App Móvil|2  |31    |57183.92   |1844.64     |
+|App Móvil|3  |26    |50891.91   |1957.38     |
+|App Móvil|4  |28    |52645.07   |1880.18     |
+|App Móvil|5  |15    |20629.56   |1375.3      |
+|App Móvil|6  |28    |55028.67   |1965.31     |
+|App Móvil|7  |20    |39496.93   |1974.85     |
+|App Móvil|8  |23    |38841.79   |1688.77     |
+|App Móvil|9  |25    |41736.73   |1669.47     |
+|App Móvil|10 |23    |47516.79   |2065.95     |
+|App Móvil|11 |23    |50234.51   |2184.11     |
+|App Móvil|12 |19    |27474.82   |1446.04     |
+|Teléfono |1  |20    |32554.18   |1627.71     |
+|Teléfono |2  |15    |21067.21   |1404.48     |
+|Teléfono |3  |23    |38624.24   |1679.31     |
+|Teléfono |4  |20    |36439.99   |1822.0      |
+|Teléfono |5  |21    |39888.85   |1899.47     |
+|Teléfono |6  |26    |42300.77   |1626.95     |
+|Teléfono |7  |26    |46058.11   |1771.47     |
+|Teléfono |8  |28    |44463.45   |1587.98     |
++---------+---+------+-----------+------------+
+only showing top 20 rows
+
+=======================================================
+RESUMEN EJECUTIVO — TechVentas S.L. 2024
+=======================================================
+  Facturación total:    EUR 1.954.240,82
+  Categoría top:        Electrónica
+  Canal principal:      App Móvil
+=======================================================
++---------+--------------------+-----------+
+|namespace|           tableName|isTemporary|
++---------+--------------------+-----------+
+|     gold|        kpi_segmento|      false|
+|     gold|   ranking_productos|      false|
+|     gold|        ventas_canal|      false|
+|     gold|ventas_mensual_ca...|      false|
++---------+--------------------+-----------+
+
++-------+-----------------------+---------------------------------+
+|version|timestamp              |operation                        |
++-------+-----------------------+---------------------------------+
+|0      |2026-12-02 10:17:35.114|CREATE OR REPLACE TABLE AS SELECT|
++-------+-----------------------+---------------------------------+
+
+Versión 0:      1829 registros
+Versión actual: 1829 registros
+MERGE ejecutado
++--------+----------+
+|venta_id|    estado|
++--------+----------+
+|     V12|Completado|
+|     V23|  Devuelto|
+|      V5|Completado|
++--------+----------+
+
+OPTIMIZE ejecutado
++------+--------+-----------+
+|format|numFiles|sizeInBytes|
++------+--------+-----------+
+|delta |1       |60515      |
++------+--------+-----------+
+
+=================================================================
+INVENTARIO COMPLETO DEL DELTA LAKE — TechVentas S.L.
+=================================================================
+  [Bronze] ventas                    →   2000 registros
+  [Bronze] clientes                  →    100 registros
+  [Bronze] productos                 →     20 registros
+  [Silver] ventas                    →   1829 registros
+  [Silver] clientes                  →    100 registros
+  [Silver] productos                 →     20 registros
+  [Gold  ] ventas_mensual_cat        →     48 registros
+  [Gold  ] kpi_segmento              →     29 registros
+  [Gold  ] ranking_productos         →     20 registros
+  [Gold  ] ventas_canal              →     48 registros
+=================================================================
+EXIT=0

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "e9257cc14147de6900b8",
+  "position": {
+    "x": 10,
+    "y": 420,
+    "z": 0,
+    "height": 290,
+    "width": 420,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpi_pais_plan"
+                    }
+                  },
+                  "Property": "mes"
+                }
+              },
+              "queryRef": "kpi_pais_plan.mes",
+              "nativeQueryRef": "mes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpi_pais_plan"
+                    }
+                  },
+                  "Property": "ARPU"
+                }
+              },
+              "queryRef": "kpi_pais_plan.ARPU",
+              "nativeQueryRef": "ARPU"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "kpi_pais_plan"
+                    }
+                  },
+                  "Property": "plan"
+                }
+              },
+              "queryRef": "kpi_pais_plan.plan",
+              "nativeQueryRef": "plan"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ARPU por plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

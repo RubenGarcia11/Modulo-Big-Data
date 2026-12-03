@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "73d32e6553b7418eb093",
+  "displayName": "Operaciones / SLA Logístico",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

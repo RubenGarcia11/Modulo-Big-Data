@@ -11,7 +11,7 @@ Pipeline ETL con arquitectura Medallion (Bronze → Silver → Gold) sobre Delta
 | 2 · Cluster Scala 2.13 | ❌ bloqueado | `AZURE_QUOTA_EXCEEDED_EXCEPTION` (ver más abajo) |
 | 3 · Notebooks | ✅ | Versión Scala importada + versión PySpark equivalente |
 | 4–8 · Generación, Bronze, Silver, Gold, Delta avanzado | ✅ | Ejecutado en **Serverless** (PySpark) y validado en local en **Scala** |
-| 9 · Power BI | ⏳ pendiente | Power BI Desktop es solo para Windows |
+| 9 · Power BI | ✅ | Power BI web conectado al SQL Warehouse de Databricks. Sin `.pbix`: Power BI Desktop solo existe para Windows y se trabajó desde macOS |
 
 ## Estructura
 
@@ -139,17 +139,38 @@ La traducción 1:1 a PySpark (`notebooks_serverless_python/`) se ejecutó comple
 ![Inventario](capturas/23_delta_inventario.jpg)
 ![Catalog Explorer](capturas/24_catalog_explorer_gold.jpg)
 
-## Fase 9 · Power BI (pendiente)
+## Fase 9 · Power BI
 
-Power BI Desktop solo existe para Windows. Sin cluster clásico no hay *HTTP Path* de cluster, pero se puede usar el **Serverless Starter Warehouse** del workspace: `SQL Warehouses → Connection details`. Desde un equipo Windows:
+Power BI Desktop solo existe para Windows, así que se hizo en **Power BI web** (app.powerbi.com) con el conector nativo *Azure Databricks*. Como el workspace de la ejecución anterior ya estaba borrado, se creó uno nuevo (`databricks-techventas-pbi`, tipo *Serverless*, France Central, Premium), se reimportaron los notebooks PySpark y se reejecutó el pipeline Bronze → Silver → Gold en Serverless (catálogo `databricks_techventas_pbi`).
 
-1. *Obtener datos → Azure Databricks*. Introduce el *Server Hostname* `adb-7405613466519599.19.azuredatabricks.net` y el *HTTP Path* del warehouse.
-2. Autentícate con Microsoft Entra ID o con un PAT.
-3. Carga las 4 tablas de `databricks_techventas_ruben.gold` y crea los visuales de la guía.
+**1. SQL Warehouse y datos de conexión.** No hay cluster clásico, así que se creó un SQL Warehouse Serverless 2X-Small (`wh-techventas-pbi`, parada automática a 5 min) y se copiaron *Server Hostname* y *HTTP Path* de `Connection details`:
+
+![Connection details](capturas/27_powerbi_databricks_connection_details.jpg)
+
+**2. Conectar y elegir tablas.** En Power BI: *Crear → Obtener datos → Azure Databricks*, modo *Importar* y autenticación con *Cuenta de organización* (Entra ID, sin token). Se marcan las 4 tablas de `databricks_techventas_pbi.gold`:
+
+![Tablas Gold](capturas/28_powerbi_tablas_gold_seleccionadas.jpg)
+
+**3. Dashboard** `Dashboard_TechVentas` (guardado en *Mi área de trabajo*): 3 tarjetas (facturación total, transacciones, ticket medio con *Promedio*), líneas por mes y categoría, barras apiladas por segmento y ciudad, treemap de productos, áreas por canal y los segmentadores de trimestre y categoría:
+
+![Dashboard](capturas/29_powerbi_dashboard_final.jpg)
+
+> **No hay fichero `.pbix`.** Se trabajó desde macOS y Power BI Desktop (el único que genera `.pbix`) solo existe para Windows. El informe está guardado en el servicio de Power BI web y la opción *Descargar este archivo* no está disponible para informes creados allí. La evidencia de entrega es la captura del dashboard (`capturas/29_powerbi_dashboard_final.jpg`). Desde un equipo Windows se obtendría el `.pbix` conectando Power BI Desktop al *Server Hostname* y *HTTP Path* de un SQL Warehouse, con los pasos de la guía.
+
+**Proyecto Power BI (`.pbip`) para abrir en Desktop.** Para poder obtener el `.pbix` desde un equipo Windows se generó el proyecto [`powerbi/Dashboard_TechVentas.pbip`](powerbi/Dashboard_TechVentas.pbip): un proyecto de Power BI con el modelo semántico (4 tablas Gold conectadas a Azure Databricks, modo Importar) y el informe con los 9 visuales en la misma disposición. Se regenera con `python3 powerbi/generar_pbip.py`.
+
+1. Power BI Desktop (Windows) → *Archivo → Abrir* → `Dashboard_TechVentas.pbip` (puede pedir activar *Vista previa de formato de proyecto de Power BI (PBIP)* y *TMDL* en *Opciones → Características en versión preliminar*).
+2. *Transformar datos → Administrar parámetros*: poner `ServerHostname` y `HttpPath` de un SQL Warehouse de Databricks que tenga el catálogo `databricks_techventas_pbi` (el workspace de esta práctica ya está borrado, hay que recrearlo y reejecutar el pipeline).
+3. Autenticarse (*Cuenta de organización* o token) y *Actualizar*.
+4. *Archivo → Guardar como* → `Dashboard_TechVentas.pbix`.
+
+> El proyecto se escribió a mano y **no se ha podido abrir en Power BI Desktop** (no hay Desktop en macOS). Si Desktop protesta por algún visual, se rehace en un minuto arrastrando campos como en la guía.
+
+Diferencias respecto a la guía: se usa Power BI web y no Desktop; los visuales se colocaron con el panel *Formato → General → Propiedades*. En la web `mes` y `trimestre` son numéricos, por eso `mes` hay que pasarlo al eje con *Mover a → Eje X* y el segmentador de trimestre sale como rango. La tarjeta de transacciones muestra "1 mil" por el redondeo del formato automático.
 
 ## Limpieza
 
-Al terminar se borraron los grupos de recursos `rg-databricks-curso` (workspace y NAT Gateway) y `databricks-rg-databricks-techventas-ruben-5nidoyssm5544` (el grupo gestionado, con la storage account del catálogo y el access connector). Así no queda nada que facture.
+Al terminar la ejecución del pipeline se borraron los grupos de recursos `rg-databricks-curso` (workspace y NAT Gateway) y `databricks-rg-databricks-techventas-ruben-5nidoyssm5544` (el grupo gestionado, con la storage account del catálogo y el access connector). Así no queda nada que facture.
 
 ![Borrado del RG](capturas/25_cleanup_borrar_rg.jpg)
 ![Estado final](capturas/26_cleanup_final_resource_groups.jpg)

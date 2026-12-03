@@ -1,0 +1,77 @@
+table kpi_pais_plan
+	lineageTag: 859e6758-309d-9a81-b137-36b29d863638
+
+	measure ARPU = DIVIDE ( SUM ( kpi_pais_plan[mrr_eur] ), SUM ( kpi_pais_plan[clientes_pagadores] ) )
+		formatString: #,0.00 "€"
+		lineageTag: 71842ec4-b8a9-f144-3150-9e89fca692cb
+
+	column mes
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8eaccc58-e169-261c-d664-208ef867b1cb
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: e35e187c-532b-c9db-c452-d753cd63f46d
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan
+		dataType: string
+		lineageTag: bd3b2db8-5f4c-c810-f57f-554b2b55d28b
+		summarizeBy: none
+		sourceColumn: plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column mrr_eur
+		dataType: double
+		lineageTag: 9cc2cfa2-0c65-30e2-2146-a6fe90b83edb
+		summarizeBy: sum
+		sourceColumn: mrr_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column clientes_pagadores
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b7e7b00-d38f-eb45-4886-43efc065fda1
+		summarizeBy: sum
+		sourceColumn: clientes_pagadores
+
+		annotation SummarizationSetBy = Automatic
+
+	column pagos_fallidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 14771388-c336-2caf-413c-bfdffc4c85e2
+		summarizeBy: sum
+		sourceColumn: pagos_fallidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column arpu_eur
+		dataType: double
+		lineageTag: 83a2b864-2c0b-c648-c1b5-fc156f75f0c4
+		summarizeBy: sum
+		sourceColumn: arpu_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpi_pais_plan = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "kpi_pais_plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"mes", type date}, {"pais", type text}, {"plan", type text}, {"mrr_eur", type number}, {"clientes_pagadores", Int64.Type}, {"pagos_fallidos", Int64.Type}, {"arpu_eur", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

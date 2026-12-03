@@ -1,0 +1,102 @@
+table gold_dm_customer_360_rfm
+	lineageTag: 0dbe0f72-5860-41c5-a01f-55e2b044f5a2
+
+	measure 'Clientes' = COUNTROWS(gold_dm_customer_360_rfm)
+		formatString: #,0
+		lineageTag: dcef001c-3d6c-4a5b-acd3-d6dfff895d11
+
+	measure 'LTV total' = SUM(gold_dm_customer_360_rfm[monetary_ltv])
+		formatString: #,0.00 €
+		lineageTag: 69f8ff05-11a8-4076-bfcc-ee3d338d13fb
+
+	measure 'LTV medio por cliente' = DIVIDE([LTV total],[Clientes])
+		formatString: #,0.00 €
+		lineageTag: 5b7ed8dc-8415-4083-8b70-8312d2c459e3
+
+	measure 'Clientes en riesgo' = CALCULATE(COUNTROWS(gold_dm_customer_360_rfm), gold_dm_customer_360_rfm[rfm_tier] = "At Risk / Churn")
+		formatString: #,0
+		lineageTag: 9625b65b-26d7-422e-bdc7-02d5d108ceb3
+
+	column customer_id
+		dataType: string
+		lineageTag: ba69b533-4aba-434d-a5e0-76d8c0e1f9cd
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column full_name
+		dataType: string
+		lineageTag: 06999a90-510d-40b1-9eb5-63d3b08e5aa0
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column city
+		dataType: string
+		lineageTag: 6d91770e-8ba6-4b3b-9496-f0ffda52b95d
+		summarizeBy: none
+		sourceColumn: city
+
+	column segment
+		dataType: string
+		lineageTag: 50474acf-4e95-43cc-b3ec-5b4f2ecb8a82
+		summarizeBy: none
+		sourceColumn: segment
+
+	column age
+		dataType: int64
+		lineageTag: 45fc5559-51fa-40d0-befe-1aa62926bb75
+		summarizeBy: sum
+		sourceColumn: age
+
+	column frequency_orders
+		dataType: int64
+		lineageTag: e1005d8a-2b8b-44a7-a436-643db4674d87
+		summarizeBy: sum
+		sourceColumn: frequency_orders
+
+	column monetary_ltv
+		dataType: double
+		lineageTag: 002bd60e-4512-4b14-81f8-fcdf2cb87166
+		summarizeBy: sum
+		sourceColumn: monetary_ltv
+
+	column avg_ticket
+		dataType: double
+		lineageTag: 0cd5b790-786d-412c-b44a-84c93600e8d0
+		summarizeBy: sum
+		sourceColumn: avg_ticket
+
+	column last_order_date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2ec2038d-e794-46b5-82ca-87fc287b8f3e
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+	column recency_days
+		dataType: int64
+		lineageTag: 15897051-feb9-47a3-9765-c534f9004132
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+	column customer_on_time_experience_pct
+		dataType: double
+		lineageTag: 6144bd77-1869-43c1-ba85-e3ca95cd83b3
+		summarizeBy: sum
+		sourceColumn: customer_on_time_experience_pct
+
+	column rfm_tier
+		dataType: string
+		lineageTag: 0e95d685-1e51-4e26-ab47-a28525708971
+		summarizeBy: none
+		sourceColumn: rfm_tier
+
+	partition gold_dm_customer_360_rfm = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"customer_id", type text}, {"full_name", type text}, {"city", type text}, {"segment", type text}, {"age", Int64.Type}, {"frequency_orders", Int64.Type}, {"monetary_ltv", type number}, {"avg_ticket", type number}, {"last_order_date", type date}, {"recency_days", Int64.Type}, {"customer_on_time_experience_pct", type number}, {"rfm_tier", type text}}, "en-US")
+				in
+				    Tipos
+

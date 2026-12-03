@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "3330d670b2a0e797d05b",
+  "position": {
+    "x": 440,
+    "y": 120,
+    "z": 0,
+    "height": 290,
+    "width": 420,
+    "tabOrder": 1900
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "riesgo_churn"
+                    }
+                  },
+                  "Property": "plan_actual"
+                }
+              },
+              "queryRef": "riesgo_churn.plan_actual",
+              "nativeQueryRef": "plan_actual"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "riesgo_churn"
+                        }
+                      },
+                      "Property": "prob_baja"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(riesgo_churn.prob_baja)",
+              "nativeQueryRef": "Average of prob_baja"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Probabilidad media por plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
