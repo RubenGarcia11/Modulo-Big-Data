@@ -1,0 +1,20 @@
+// Medidas DAX del cuadro de mando. Solo hacen falta en la ruta manual (el .pbip ya las incluye).
+// En Power BI Desktop: seleccionar la tabla > Nueva medida > pegar una medida cada vez.
+
+// ---- Tabla gold_dm_sales_performance ----
+Facturación total = SUM(gold_dm_sales_performance[total_billed_amount])
+Pedidos = SUM(gold_dm_sales_performance[total_orders])
+Unidades vendidas = SUM(gold_dm_sales_performance[total_units_sold])
+Ticket medio = DIVIDE([Facturación total],[Pedidos])
+
+// ---- Tabla gold_dm_logistics_sla ----
+Envíos = SUM(gold_dm_logistics_sla[total_shipments])
+SLA a tiempo (%) = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[sla_on_time_pct] * gold_dm_logistics_sla[total_shipments]), [Envíos])
+Retraso medio (días) = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[avg_delay_days] * gold_dm_logistics_sla[total_shipments]), [Envíos])
+Coste de envío medio = DIVIDE(SUMX(gold_dm_logistics_sla, gold_dm_logistics_sla[avg_shipping_cost] * gold_dm_logistics_sla[total_shipments]), [Envíos])
+
+// ---- Tabla gold_dm_customer_360_rfm ----
+Clientes = COUNTROWS(gold_dm_customer_360_rfm)
+LTV total = SUM(gold_dm_customer_360_rfm[monetary_ltv])
+LTV medio por cliente = DIVIDE([LTV total],[Clientes])
+Clientes en riesgo = CALCULATE(COUNTROWS(gold_dm_customer_360_rfm), gold_dm_customer_360_rfm[rfm_tier] = "At Risk / Churn")

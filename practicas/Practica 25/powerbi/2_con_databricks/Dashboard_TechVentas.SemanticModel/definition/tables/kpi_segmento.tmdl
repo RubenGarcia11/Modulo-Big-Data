@@ -1,0 +1,47 @@
+table kpi_segmento
+
+	column segmento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segmento
+
+	column ciudad
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ciudad
+
+	column transacciones
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: transacciones
+
+	column clientes_activos
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: clientes_activos
+
+	column revenue_total
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: revenue_total
+
+	column pedido_medio
+		dataType: double
+		summarizeBy: average
+		sourceColumn: pedido_medio
+
+	column clv_medio
+		dataType: double
+		summarizeBy: average
+		sourceColumn: clv_medio
+
+	partition kpi_segmento = m
+		mode: import
+		source =
+			let
+				Origen = DatabricksMultiCloud.Catalogs(ServerHostname, HttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+				Cat = Origen{[Name = Catalogo, Kind = "Database"]}[Data],
+				Esq = Cat{[Name = "gold", Kind = "Schema"]}[Data],
+				Tabla = Esq{[Name = "kpi_segmento", Kind = "Table"]}[Data]
+			in
+				Tabla

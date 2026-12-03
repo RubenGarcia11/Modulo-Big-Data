@@ -9,7 +9,7 @@
 | 8 gráficos | ✅ | `datos/nebulaplay/figuras/` |
 | `metricas.json` y modelo GBT | ✅ | `datos/nebulaplay/modelos/` |
 | CSV para Power BI (8) | ✅ | `datos/nebulaplay/powerbi/` |
-| Dashboard Power BI | ⚠️ proyecto PBIP listo, falta abrirlo en Desktop | Se entrega como proyecto `Dashboard_NebulaPlay_PBIP/` (modelo + 3 páginas), validado contra los esquemas oficiales pero **no abierto en Desktop**. El `.pbix` solo se genera desde Power BI Desktop (Windows): abrir el `.pbip` y Guardar como `.pbix` (ver `Dashboard_NebulaPlay_PBIP/LEEME.md`). En Power BI web hay además un modelo `NebulaPlay` con las medidas y un informe con 4 tarjetas, hecho como prueba. Los CSV con coma decimal para la web están en `datos/nebulaplay/powerbi/es/` |
+| Dashboard Power BI | ⚠️ proyecto PBIP listo, falta abrirlo en Desktop | Se entrega en la carpeta `powerbi/` como proyecto PBIP (modelo + 3 páginas), validado contra los esquemas oficiales pero **no abierto en Desktop**. El `.pbix` solo se genera desde Power BI Desktop (Windows): abrir el `.pbip` y Guardar como `.pbix` (ver `powerbi/INSTRUCCIONES.md`, que incluye también el montaje manual). En Power BI web hay además un modelo `NebulaPlay` con las medidas y un informe con 4 tarjetas, hecho como prueba. Los CSV con coma decimal para la web están en `datos/nebulaplay/powerbi/es/` |
 
 ## Diferencias con el enunciado
 

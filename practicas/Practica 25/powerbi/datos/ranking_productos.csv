@@ -1,0 +1,21 @@
+ranking,producto,categoria,pedidos,unidades_vendidas,revenue,precio_medio
+1,Zapatillas Running Nike,Deportes,65,208,125788.85,1935.21
+2,Esterilla de Yoga Premium,Deportes,73,204,118039.59,1616.98
+3,Bicicleta Estática Domyos,Deportes,66,186,105865.21,1604.02
+4,Mancuernas Ajustables 20kg,Deportes,55,170,95056.01,1728.29
+5,Casco Ciclismo Scott Supra,Deportes,55,167,87044.15,1582.62
+1,Auriculares Sony WH-1000XM5,Electrónica,55,193,120944.76,2199.0
+2,Smartwatch Garmin Venu 2,Electrónica,60,179,107323.36,1788.72
+3,Smartphone Samsung Galaxy A54,Electrónica,58,172,88813.27,1531.26
+4,Tablet iPad Air,Electrónica,56,170,83494.33,1490.97
+5,Portátil Lenovo IdeaPad,Electrónica,47,144,73921.95,1572.81
+1,Freidora de Aire Philips,Hogar,67,213,135634.22,2024.39
+2,Cafetera DeLonghi Magnifica,Hogar,57,190,112287.21,1969.95
+3,Robot de Cocina Thermomix TM6,Hogar,52,154,89661.24,1724.25
+4,Robot aspirador iRobot Roomba,Hogar,56,164,74918.27,1337.83
+5,Purificador de Aire Dyson,Hogar,48,133,61974.23,1291.13
+1,Gafas Ray-Ban Aviator,Moda,65,200,118832.51,1828.19
+2,Chaqueta The North Face,Moda,60,182,105167.54,1752.79
+3,Bolso Loewe Puzzle Mini,Moda,57,169,100627.37,1765.39
+4,Reloj Casio G-Shock,Moda,47,148,76356.12,1624.6
+5,Mochila Samsonite Guardit,Moda,45,130,71991.41,1599.81

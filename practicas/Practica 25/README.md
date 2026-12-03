@@ -157,14 +157,7 @@ Power BI Desktop solo existe para Windows, así que se hizo en **Power BI web** 
 
 > **No hay fichero `.pbix`.** Se trabajó desde macOS y Power BI Desktop (el único que genera `.pbix`) solo existe para Windows. El informe está guardado en el servicio de Power BI web y la opción *Descargar este archivo* no está disponible para informes creados allí. La evidencia de entrega es la captura del dashboard (`capturas/29_powerbi_dashboard_final.jpg`). Desde un equipo Windows se obtendría el `.pbix` conectando Power BI Desktop al *Server Hostname* y *HTTP Path* de un SQL Warehouse, con los pasos de la guía.
 
-**Proyecto Power BI (`.pbip`) para abrir en Desktop.** Para poder obtener el `.pbix` desde un equipo Windows se generó el proyecto [`powerbi/Dashboard_TechVentas.pbip`](powerbi/Dashboard_TechVentas.pbip): un proyecto de Power BI con el modelo semántico (4 tablas Gold conectadas a Azure Databricks, modo Importar) y el informe con los 9 visuales en la misma disposición. Se regenera con `python3 powerbi/generar_pbip.py`.
-
-1. Power BI Desktop (Windows) → *Archivo → Abrir* → `Dashboard_TechVentas.pbip` (puede pedir activar *Vista previa de formato de proyecto de Power BI (PBIP)* y *TMDL* en *Opciones → Características en versión preliminar*).
-2. *Transformar datos → Administrar parámetros*: poner `ServerHostname` y `HttpPath` de un SQL Warehouse de Databricks que tenga el catálogo `databricks_techventas_pbi` (el workspace de esta práctica ya está borrado, hay que recrearlo y reejecutar el pipeline).
-3. Autenticarse (*Cuenta de organización* o token) y *Actualizar*.
-4. *Archivo → Guardar como* → `Dashboard_TechVentas.pbix`.
-
-> El proyecto se escribió a mano y **no se ha podido abrir en Power BI Desktop** (no hay Desktop en macOS). Si Desktop protesta por algún visual, se rehace en un minuto arrastrando campos como en la guía.
+**Cómo obtener el `.pbix` desde Windows.** La carpeta [`powerbi/`](powerbi/README.md) contiene dos proyectos `.pbip` (uno con los datos incrustados y otro conectado a Databricks), el SQL que recrea las tablas Gold, los CSV y las instrucciones. Los proyectos **no se han podido abrir en Power BI Desktop** (no existe en macOS).
 
 Diferencias respecto a la guía: se usa Power BI web y no Desktop; los visuales se colocaron con el panel *Formato → General → Propiedades*. En la web `mes` y `trimestre` son numéricos, por eso `mes` hay que pasarlo al eje con *Mover a → Eje X* y el segmentador de trimestre sale como rango. La tarjeta de transacciones muestra "1 mil" por el redondeo del formato automático.
 
