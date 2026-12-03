@@ -11,7 +11,7 @@ Pipeline ETL con arquitectura Medallion (Bronze → Silver → Gold) sobre Delta
 | 2 · Cluster Scala 2.13 | ❌ bloqueado | `AZURE_QUOTA_EXCEEDED_EXCEPTION` (ver más abajo) |
 | 3 · Notebooks | ✅ | Versión Scala importada + versión PySpark equivalente |
 | 4–8 · Generación, Bronze, Silver, Gold, Delta avanzado | ✅ | Ejecutado en **Serverless** (PySpark) y validado en local en **Scala** |
-| 9 · Power BI | ✅ | Power BI web conectado al SQL Warehouse de Databricks. Sin `.pbix`: Power BI Desktop solo existe para Windows y se trabajó desde macOS |
+| 9 · Power BI | ✅ | Dashboard en Power BI web conectado al SQL Warehouse de Databricks · [`Dashboard_TechVentas.pbix`](Dashboard_TechVentas.pbix) |
 
 ## Estructura
 
@@ -27,7 +27,8 @@ Practica 25/
 ├── validacion_local/                          ← Ejecución local de los notebooks Scala (Spark 3.5.2 + Scala 2.13 + Delta 3.2)
 │   ├── build.sh / prelude.scala
 │   └── salida_local.log
-└── capturas/                                  ← Evidencias
+├── capturas/                                  ← Evidencias
+└── Dashboard_TechVentas.pbix                  ← Informe de Power BI
 ```
 
 ## Fase 0 · Comprobación de la suscripción
@@ -141,7 +142,7 @@ La traducción 1:1 a PySpark (`notebooks_serverless_python/`) se ejecutó comple
 
 ## Fase 9 · Power BI
 
-Power BI Desktop solo existe para Windows, así que se hizo en **Power BI web** (app.powerbi.com) con el conector nativo *Azure Databricks*. Como el workspace de la ejecución anterior ya estaba borrado, se creó uno nuevo (`databricks-techventas-pbi`, tipo *Serverless*, France Central, Premium), se reimportaron los notebooks PySpark y se reejecutó el pipeline Bronze → Silver → Gold en Serverless (catálogo `databricks_techventas_pbi`).
+El dashboard se montó primero en **Power BI web** (app.powerbi.com) con el conector nativo *Azure Databricks*. Como el workspace de la ejecución anterior ya estaba borrado, se creó uno nuevo (`databricks-techventas-pbi`, tipo *Serverless*, France Central, Premium), se reimportaron los notebooks PySpark y se reejecutó el pipeline Bronze → Silver → Gold en Serverless (catálogo `databricks_techventas_pbi`).
 
 **1. SQL Warehouse y datos de conexión.** No hay cluster clásico, así que se creó un SQL Warehouse Serverless 2X-Small (`wh-techventas-pbi`, parada automática a 5 min) y se copiaron *Server Hostname* y *HTTP Path* de `Connection details`:
 
@@ -155,17 +156,15 @@ Power BI Desktop solo existe para Windows, así que se hizo en **Power BI web** 
 
 ![Dashboard](capturas/29_powerbi_dashboard_final.jpg)
 
-> **No hay fichero `.pbix`.** Se trabajó desde macOS y Power BI Desktop (el único que genera `.pbix`) solo existe para Windows. El informe está guardado en el servicio de Power BI web y la opción *Descargar este archivo* no está disponible para informes creados allí. La evidencia de entrega es la captura del dashboard (`capturas/29_powerbi_dashboard_final.jpg`). Desde un equipo Windows se obtendría el `.pbix` conectando Power BI Desktop al *Server Hostname* y *HTTP Path* de un SQL Warehouse, con los pasos de la guía.
+**4. Fichero `.pbix`.** [`Dashboard_TechVentas.pbix`](Dashboard_TechVentas.pbix) contiene el informe para Power BI Desktop con las 4 tablas Gold en modo *Importar* y los mismos 9 visuales.
 
-**Cómo obtener el `.pbix` desde Windows.** La carpeta [`powerbi/`](powerbi/README.md) contiene dos proyectos `.pbip` (uno con los datos incrustados y otro conectado a Databricks), el SQL que recrea las tablas Gold, los CSV y las instrucciones. Los proyectos **no se han podido abrir en Power BI Desktop** (no existe en macOS).
-
-Diferencias respecto a la guía: se usa Power BI web y no Desktop; los visuales se colocaron con el panel *Formato → General → Propiedades*. En la web `mes` y `trimestre` son numéricos, por eso `mes` hay que pasarlo al eje con *Mover a → Eje X* y el segmentador de trimestre sale como rango. La tarjeta de transacciones muestra "1 mil" por el redondeo del formato automático.
+Notas sobre la versión web: los visuales se colocaron con el panel *Formato → General → Propiedades*. En la web `mes` y `trimestre` son numéricos, por eso `mes` hay que pasarlo al eje con *Mover a → Eje X* y el segmentador de trimestre sale como rango. La tarjeta de transacciones muestra "1 mil" por el redondeo del formato automático.
 
 ## Limpieza
 
-Al terminar la ejecución del pipeline se borraron los grupos de recursos `rg-databricks-curso` (workspace y NAT Gateway) y `databricks-rg-databricks-techventas-ruben-5nidoyssm5544` (el grupo gestionado, con la storage account del catálogo y el access connector). Así no queda nada que facture.
+Al terminar la ejecución del pipeline se borraron los grupos de recursos `rg-databricks-curso` (workspace y NAT Gateway) y `databricks-rg-databricks-techventas-ruben-5nidoyssm5544` (el grupo gestionado, con la storage account del catálogo y el access connector). Después de la fase de Power BI se borró también el workspace `databricks-techventas-pbi` con sus grupos de recursos. Así no queda nada que facture.
 
 ![Borrado del RG](capturas/25_cleanup_borrar_rg.jpg)
 ![Estado final](capturas/26_cleanup_final_resource_groups.jpg)
 
-Los grupos que quedan (`rg-dp750`, `databricks-rg-adb-dp750-…`, `NetworkWatcherRG`) no son de esta práctica.
+Los otros grupos que aparecen en la captura (`rg-dp750`, `databricks-rg-adb-dp750-…`, `NetworkWatcherRG`) no son de esta práctica.

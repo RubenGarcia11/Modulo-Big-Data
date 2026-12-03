@@ -1,8 +1,8 @@
 # Informe Ejecutivo — Arquitectura Medallion Polyglot (PySpark + Scala)
 
-**Empresa:** Iberian Cloud Logistics & E-Commerce S.L.
-**Alumno:** Rubén García
-**Notebook asociado:** `Caso_Practico_Medallion_Polyglot_v3.ipynb`
+**Empresa:** Iberian Cloud Logistics & E-Commerce S.L.  
+**Alumno:** Rubén García  
+**Entregables:** `Caso_Practico_Medallion_Polyglot_v3.ipynb` (notebook ejecutado), `Dashboard_Iberian_Logistics.pbix` (cuadro de mando) y este informe
 
 ---
 
@@ -172,7 +172,7 @@ Se ejecutó `OPTIMIZE … ZORDER BY` sobre las tres tablas, que quedaron compact
 
 ## 9. Cuadro de mando en Power BI
 
-El cuadro de mando (`Dashboard_Iberian_Logistics`) importa las tres tablas Gold y se organiza en tres páginas:
+El cuadro de mando (`Dashboard_Iberian_Logistics.pbix`) importa las tres tablas Gold y se organiza en tres páginas:
 
 | Página | Tabla de origen | Contenido |
 |---|---|---|
