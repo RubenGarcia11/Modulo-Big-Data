@@ -18,6 +18,7 @@ Repositorio central de **documentación, proyectos y prácticas** de la asignatu
 ## 📌 Índice
 - [💻 Prácticas](#-prácticas)
 - [🐍 Python para Big Data Engineering](#-python-para-big-data-engineering)
+- [🏁 Proyecto final](#-proyecto-final)
 - [🎓 Certificaciones](#-certificaciones)
 - [🧪 Charlas técnicas](#-charlas-técnicas)
 - [🛠️ Tecnologías](#️-tecnologías)
@@ -42,6 +43,18 @@ Repositorio central de **documentación, proyectos y prácticas** de la asignatu
 | **12** | **Modelo estrella** | Modelado dimensional con Docker, scripts y tests. | ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white) | [🔗](practicas/Practica%2012/readme.md) |
 | **13** | **Sprints de Python** | Estructuras de datos, comprehensions, funciones y recursión. | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) | [🔗](practicas/Practica%2013/README.md) |
 | **14** | **Smart Agriculture IoT** | Simulador de sensores IoT que genera eventos JSON Lines. | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) | [🔗](practicas/Practica%2014/smart-agriculture-iot-simulator/README.md) |
+| **15** | **OOP: métodos y clases** | Ejercicios intermedios y ejemplos de las clases 18 y 19. | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) | [🔗](practicas/Practica%2015/README.md) |
+| **16** | **OOP y programación funcional** | Herencia, polimorfismo, modelo de examen y ETL modular de hoteles. | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) | [🔗](practicas/Practica%2016/) |
+| **18** | **Programación modular** | Módulos, importaciones y paquetes (clase 22). | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) | [🔗](practicas/Practica%2018/ejemplos_clase_22/README.md) |
+| **20** | **Ingesta EL con ADF** | SQL, Cosmos DB y Blob Storage hacia ADLS Gen2. | ![Data Factory](https://img.shields.io/badge/-Data_Factory-0078D4?style=flat-square&logo=microsoft-azure&logoColor=white) | [🔗](practicas/Practica%2020/README.md) |
+| **21** | **Formatos de datos** | Arquitecturas Lambda y Kappa, y formatos de fichero. | ![PySpark](https://img.shields.io/badge/-PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) | [🔗](practicas/Practica%2021/README.md) |
+| **22** | **Instalación de Spark** | Spark en macOS y clúster en Docker. | ![Spark](https://img.shields.io/badge/-Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) | [🔗](practicas/Practica%2022/Instalacion-Spark-macOS.md) |
+| **23** | **Microsoft Fabric** | Medallón, modelo estrella, Direct Lake, Power BI y pipeline. | ![Fabric](https://img.shields.io/badge/-Fabric-117865?style=flat-square) | [🔗](practicas/Practica%2023%20Fabric/README.md) |
+| **24** | **PySpark DataFrames** | Arquitectura Spark, agregaciones, joins y ventanas. | ![PySpark](https://img.shields.io/badge/-PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) | [🔗](practicas/Practica%2024/) |
+| **25** | **ETL en Databricks** | Pipeline Medallón con Scala sobre Delta Lake y Unity Catalog. | ![Databricks](https://img.shields.io/badge/-Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white) | [🔗](practicas/Practica%2025/README.md) |
+| **26** | **Dengeki Senmetsusen** | Lakehouse Medallón, Power BI y Machine Learning (NébulaPlay). | ![PySpark](https://img.shields.io/badge/-PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) | [🔗](practicas/Practica%2026/README.md) |
+| **27** | **Structured Streaming** | Del batch al streaming con PySpark. | ![PySpark](https://img.shields.io/badge/-PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) | [🔗](practicas/Practica%2027/structured_streaming.ipynb) |
+| **28** | **Kafka y optimizaciones** | Streaming con Kafka, shuffles, particionado y persistencia. | ![Kafka](https://img.shields.io/badge/-Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white) | [🔗](practicas/Practica%2028/README.md) |
 
 ---
 
@@ -53,6 +66,18 @@ Curso con teoría, ejercicios (básicos, intermedios y avanzados) y casos de est
 |---|---|
 | **18** | [Clases y objetos](python_big_data_engineering/clase_18_clases_objetos/README.md) |
 | **19** | [Detalles de clases y objetos](python_big_data_engineering/clase_19_detalles_clases_objetos/) |
+| **20** | [Herencia y polimorfismo](python_big_data_engineering/clase_20/clase-20-herencia-y-polimorfismo.md) |
+
+---
+
+## 🏁 Proyecto final
+
+**Iberian Cloud Logistics & E-Commerce:** pipeline Medallón políglota (PySpark + Scala) sobre Delta Lake, con tres datamarts y cuadro de mando en Power BI.
+
+- [Informe ejecutivo](PROYECTO%20FINAL/Informe_Ejecutivo.md)
+- [Notebook ejecutado](PROYECTO%20FINAL/Caso_Practico_Medallion_Polyglot_v3.ipynb)
+- [Dashboard de Power BI](PROYECTO%20FINAL/Dashboard_Iberian_Logistics.pbix)
+- [Evidencias](PROYECTO%20FINAL/evidencias/)
 
 ---
 
@@ -70,6 +95,7 @@ Laboratorios prácticos enfocados en los objetivos de examen de Microsoft Data.
 | **[Lab 5](DP800/DP800-Lab-5/README.md)** | Seguridad: Enmascaramiento y RLS. | `Data Masking` `RLS` |
 | **[Lab 6](DP800/DP800-Lab-6/readme.md)** | Optimización del rendimiento de consultas. | `Query Plans` |
 | **[Lab 7](DP800/DP800-Lab-7/readme.md)** | CI/CD con proyectos de base de datos SQL. | `CI/CD` `SQL Projects` |
+| **[Lab 8](DP800/DP800-Lab-8/)** | API de catálogo de productos con Data API builder. | `Data API builder` |
 
 ### 🔷 DP-750: Arquitectura y Analítica
 Laboratorios sobre Azure Databricks.
@@ -79,12 +105,32 @@ Laboratorios sobre Azure Databricks.
 | **[Lab 0](DP750/DP750-Lab-0/readme.md)** | Configuración del entorno Azure Databricks. |
 | **[Lab 1](DP750/DP750-Lab-1/readme.md)** | Explorar Azure Databricks. |
 | **[Lab 2](DP750/DP750-Lab-2/readme.md)** | Seleccionar y configurar el cómputo. |
+| **[Lab 3](DP750/DP750-Lab-3/README.md)** | Crear y organizar objetos en Unity Catalog. |
+| **[Lab 4](DP750/DP750-Lab-4/README.md)** | Proteger objetos: permisos, filtros de filas y máscaras. |
+| **[Lab 5](DP750/DP750-Lab-5/README.md)** | Gobierno: etiquetas, retención, linaje y auditoría. |
+| **[Lab 6](DP750/DP750-Lab-6/README.md)** | Modelado de datos: SCD2, Change Data Feed y time travel. |
+| **[Lab 7](DP750/DP750-Lab-7/README.md)** | Ingesta de datos: `COPY INTO` y Auto Loader. |
+| **[Lab 8](DP750/DP750-Lab-8/README.md)** | Limpieza, transformación y carga. |
+| **[Lab 9](DP750/DP750-Lab-9/README.md)** | Calidad de datos con expectations. |
+| **[Lab 10](DP750/DP750-Lab-10/readme.md)** | Diseño de pipelines de datos con Lakeflow Jobs. |
+| **[Lab 11](DP750/DP750-Lab-11/readme.md)** | Lakeflow Jobs: triggers, notificaciones y reintentos. |
+| **[Lab 12](DP750/DP750-Lab-12/readme.md)** | Ciclo de vida: tests y bundles. |
+| **[Lab 13](DP750/DP750-Lab-13/readme.md)** | Supervisión y optimización (bloqueado por cuota de CPU). |
 
 ---
 
 ## 🧪 Charlas técnicas
 
 - [Terraform](EjerciciosCharlasTecnicas/terraform/README.md): ejercicios de la presentación de infraestructura como código.
+- [Dagster](EjerciciosCharlasTecnicas/Dagster/README.md): orquestación de datos con Dagster y Polars.
+- [DuckDB](EjerciciosCharlasTecnicas/DuckDB/README.md): de CSV a base de datos DuckDB y Parquet.
+- [dbt + DuckDB](EjerciciosCharlasTecnicas/dbtDuckDb/README.md): caso práctico de modelado con dbt.
+- [Snowflake](EjerciciosCharlasTecnicas/snowflake/README.md): cinco ejercicios sobre TPC-H.
+- [Snowflake + dbt](EjerciciosCharlasTecnicas/dbtsnowflake/README.md): puzzle de un data mart de ventas.
+- [Supabase](EjerciciosCharlasTecnicas/Manual_practico_Supabase_Pipeline_ELT_completo/README.md): pipeline ELT completo.
+- [Edificios inteligentes](EjerciciosCharlasTecnicas/EdificiosInteligentes/README.md): demo local de SCADA, IoT y Big Data.
+- [Data Clean Room](EjerciciosCharlasTecnicas/DCR/ejercicio.md): cruce de datos sin revelar información personal.
+- [jqGrid](EjerciciosCharlasTecnicas/Demo%20JqGrid/Documentacion_jqGrid.md): consolidación de clientes desde JSON y XML.
 
 ---
 
@@ -92,8 +138,9 @@ Laboratorios sobre Azure Databricks.
 
 - **Lenguajes:** Python 3.12, Scala 2.12, SQL (T-SQL, PL/pgSQL).
 - **Bases de Datos:** PostgreSQL 18, MS SQL Server 2025+, Azure SQL.
-- **Cloud & Ecosistema:** Microsoft Azure, Microsoft Fabric, Databricks.
-- **Herramientas:** VS Code, IntelliJ, JupyterLab, pgAdmin, SSMS, sbt, Pandas, NumPy.
+- **Cloud & Ecosistema:** Microsoft Azure, Microsoft Fabric, Databricks, Azure Data Factory, Snowflake, Supabase.
+- **Procesamiento y orquestación:** Apache Spark (PySpark), Delta Lake, Apache Kafka, Dagster, dbt, DuckDB.
+- **Herramientas:** VS Code, IntelliJ, JupyterLab, pgAdmin, SSMS, sbt, Pandas, NumPy, Power BI, Docker, Terraform.
 
 ---
 
